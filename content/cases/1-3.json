@@ -1,0 +1,52 @@
+{
+  "id": "1-3",
+  "title": "سنگ توخالی",
+  "day": 1,
+  "visitor": {
+    "name": "عباس",
+    "role": "بقال",
+    "portrait": "abbas-grocer"
+  },
+  "presents": [
+    {
+      "id": "abbas-rice",
+      "kind": "goods",
+      "label": "کیسهٔ برنج",
+      "texture": "goods-sack_rice",
+      "panTexture": "goods-heap_rice",
+      "nominalMass": 1,
+      "trueMass": 0.94
+    },
+    {
+      "id": "abbas-stone",
+      "kind": "weight",
+      "label": "سنگ یک‌منیِ عباس",
+      "texture": "weight-stone",
+      "nominalMass": 1,
+      "trueMass": 0.94,
+      "knock": "hollow"
+    }
+  ],
+  "claim": "یک مَن تمام، به روح پدرم قسم.",
+  "tell": "در برابر سنگ یک‌منیِ رسمی، کفهٔ او کمی بالا می‌رود. ضربه زدن به سنگ صدای توخالی می‌دهد.",
+  "correctVerdicts": [
+    "fine"
+  ],
+  "consequences": {
+    "approve": {
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "crier": [
+        {
+          "day": 2,
+          "line": "کار و بار عباس بقال سکه است؛ مشتری‌هایش هم حسابی سرگرم گرسنه ماندن‌اند."
+        }
+      ]
+    }
+  },
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
+}

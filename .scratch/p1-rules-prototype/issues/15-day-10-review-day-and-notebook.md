@@ -1,0 +1,13 @@
+# 15 — Day 10: review day and the notebook
+
+**What to build:** Day 10 is a review day mixing cases from every Act I rule. During the day the player finds the booth drawer's hidden compartment and Mirza Hasan's notebook. Opening it shows its first pages of notes, and Act I ends with an "End of Act I" screen. The full Act I campaign (Days 1–10) is now playable from start to finish.
+
+**Blocked by:** 07 — Merchant scale and pan swap; 08 — Day 4: magnifier and seal registry; 09 — Day 5: exchange riba and Reject with advice; 10 — Day 6: gambling vs permitted contests; 11 — Day 7: debtors' ledger and Kazem's evening request; 12 — Day 8: bribes and tainted coins; 13 — Day 9: hoarding and warehouses
+
+**Status:** ready-for-agent
+
+- [ ] Day 10 content: 6–8 mixed cases covering R1–R9 and R14, about a third honest
+- [ ] The hidden compartment and the notebook (closed and open) appear on Day 10; reading it sets the story flag for Act II
+- [ ] An "End of Act I" screen follows Day 10's evening
+- [ ] Seam 1 test: a scripted all-correct playthrough of Days 1–10 reaches the End of Act I with no citations
+- [ ] Seam 2 test: every Act I case and day file passes validation

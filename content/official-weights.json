@@ -1,0 +1,6 @@
+[
+  {"id": "official-1-man", "kind": "weight", "label": "سنگ رسمی، یک مَن", "texture": "weight-official_1-man", "nominalMass": 1, "trueMass": 1, "knock": "solid"},
+  {"id": "official-half-man", "kind": "weight", "label": "سنگ رسمی، نیم مَن", "texture": "weight-official_half-man", "nominalMass": 0.5, "trueMass": 0.5, "knock": "solid"},
+  {"id": "official-quarter-man", "kind": "weight", "label": "سنگ رسمی، یک چارک", "texture": "weight-official_quarter-man", "nominalMass": 0.25, "trueMass": 0.25, "knock": "solid"},
+  {"id": "official-eighth-man", "kind": "weight", "label": "سنگ رسمی، نیم‌چارک", "texture": "weight-official_eighth-man", "nominalMass": 0.125, "trueMass": 0.125, "knock": "solid"}
+]
