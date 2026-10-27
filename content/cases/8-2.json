@@ -2,17 +2,54 @@
   "id": "8-2",
   "title": "کیسهٔ سنگین",
   "day": 8,
-  "visitor": {"name": "حاج نصرالله", "role": "عمده‌خرِ گندم", "portrait": "arch-wealthy-merchant"},
+  "visitor": {
+    "name": "حاج نصرالله",
+    "role": "عمده‌خرِ گندم",
+    "portrait": "arch-wealthy-merchant"
+  },
   "presents": [
-    {"id": "nasrollah-wheat", "kind": "goods", "label": "کیسهٔ گندم، یک من و نیم", "texture": "goods-sack_wheat", "panTexture": "goods-heap_wheat", "nominalMass": 1.5, "trueMass": 1.36}
+    {
+      "id": "nasrollah-wheat",
+      "kind": "goods",
+      "label": "کیسهٔ گندم، یک من و نیم",
+      "texture": "goods-sack_wheat",
+      "panTexture": "goods-heap_wheat",
+      "nominalMass": 1.5,
+      "trueMass": 1.36
+    }
   ],
   "claim": "یک من و نیم گندم برای انبارِ دولتی. وقتِ شما عزیز است؛ لازم نیست بکشید.",
   "tell": "کیسه در برابر سنگ‌های رسمی سبک است؛ و کیسه‌ای پول لای کاغذهایش.",
-  "bribe": {"amount": 10, "giver": "حاج نصرالله", "favours": "approve", "returnBy": 10},
-  "correctVerdicts": ["fine"],
-  "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "حاج نصرالله", "line": "که این‌طور. حساب‌مان را جای دیگری صاف می‌کنیم، میرزا."}}
+  "bribe": {
+    "amount": 10,
+    "giver": "حاج نصرالله",
+    "favours": "approve",
+    "returnBy": 10
   },
-  "fiqh": {"tag": ["R1", "R14"], "status": "pending review"}
+  "correctVerdicts": [
+    "fine"
+  ],
+  "consequences": {
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "حاج نصرالله",
+        "line": "که این‌طور. حساب‌مان را جای دیگری صاف می‌کنیم، میرزا."
+      }
+    },
+    "reject": {},
+    "advice": {}
+  },
+  "fiqh": {
+    "tag": [
+      "R1",
+      "R14"
+    ],
+    "status": "pending review"
+  }
 }

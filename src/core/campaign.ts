@@ -1,3 +1,4 @@
+import { canInspectWarehouse, hasTool, notebookHere, openQuestions, returnableBribes, stampableVerdicts, type DeepReadonly } from "./affordances";
 import { compareEvidence, evidenceAvailable, recordParties } from "./evidence";
 import { eveningExpenses, isIllOn, payFromPurse, settleEvening } from "./home";
 import { computeTilt } from "./scale";
@@ -8,6 +9,7 @@ import type {
   CampaignEvent,
   CampaignState,
   CaseDef,
+  Conditional,
   Content,
   CrierEntry,
   DeskItem,
@@ -16,8 +18,6 @@ import type {
   Tool,
   Verdict,
 } from "./types";
-
-type DeepReadonly<T> = { readonly [K in keyof T]: DeepReadonly<T[K]> };
 
 export interface Campaign {
   /** Read-only: the only way to change the campaign is send(). */
@@ -51,7 +51,7 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function has(tool: Tool) {
-    return state.unlocked.tools.includes(tool);
+    return hasTool(state, tool);
   }
 
   // ---- Days and phases --------------------------------------------------------
@@ -67,16 +67,14 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
     for (const effect of state.scheduledEffects.filter((e) => e.day === day)) applyHidden(effect.hidden);
     state.scheduledEffects = state.scheduledEffects.filter((e) => e.day > day);
 
-    const visitors = dayDef.visitors.flatMap((slot) => {
-      if (typeof slot === "string") return [slot];
-      if (slot.ifFlag && !state.flags[slot.ifFlag]) return [];
-      if (slot.unlessFlag && state.flags[slot.unlessFlag]) return [];
-      return [slot.case];
-    });
+    const applies = (slot: Conditional) =>
+      !(slot.ifFlag && !state.flags[slot.ifFlag]) && !(slot.unlessFlag && state.flags[slot.unlessFlag]);
+    const visitors = dayDef.visitors.flatMap((slot) => (typeof slot === "string" ? [slot] : applies(slot) ? [slot.case] : []));
+    const news = (dayDef.crier ?? []).flatMap((slot) => (typeof slot === "string" ? [slot] : applies(slot) ? [slot.line] : []));
 
     const lines: CrierEntry[] = [
       ...state.crierSchedule.filter((c) => c.day === day).map((c) => ({ kind: "consequence" as const, line: c.line })),
-      ...(dayDef.crier ?? []).map((line) => ({ kind: "news" as const, line })),
+      ...news.map((line) => ({ kind: "news" as const, line })),
       ...(dayDef.decrees ?? []).map((rule) => ({ kind: "decree" as const, line: content.rules[rule]!.decree })),
     ];
 
@@ -238,14 +236,11 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
       out.push({ type: "dialogue", speaker: request.from.name, line: request.refused });
     }
     state.evening!.requestAnswered = true;
-    state.flags[`loan-${request.id}`] = lend;
   }
 
   function returnPocketed(caseId: string, out: CampaignEvent[]): Refusal | void {
-    const bribe = state.bribes.find((b) => b.caseId === caseId && !b.returned);
-    if (!bribe) return new Refusal(`No pocketed bribe from case ${caseId}`);
-    if (state.day > bribe.returnBy) return new Refusal("Too late to return it");
-    if (state.purse.tainted < bribe.amount) return new Refusal("Not enough tainted coins left to return");
+    if (!returnableBribes(state).some((b) => b.caseId === caseId)) return new Refusal(`No returnable bribe from case ${caseId}`);
+    const bribe = state.bribes.find((b) => b.caseId === caseId && !b.returned)!;
     state.purse.tainted -= bribe.amount;
     state.hidden.integrity += TUNING.bribes.integrityPerPocket;
     bribe.returned = true;
@@ -325,12 +320,11 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function question(id: string, out: CampaignEvent[]): Refusal | void {
-    const discrepancy = (currentDef().discrepancies ?? []).find((d) => d.id === id);
-    if (!discrepancy?.exchange?.length || !state.revealed.includes(id)) return new Refusal(`Nothing to ask about ${id}`);
-    if (state.questioned.includes(id)) return new Refusal(`Already asked about ${id}`);
+    const discrepancy = openQuestions(content, state).find((d) => d.id === id);
+    if (!discrepancy) return new Refusal(`Nothing (more) to ask about ${id}`);
     state.questioned.push(id);
     state.hidden.evidence += 1;
-    for (const line of discrepancy.exchange) out.push({ type: "dialogue", ...line });
+    for (const line of discrepancy.exchange ?? []) out.push({ type: "dialogue", ...line });
   }
 
   function magnify(id: string, out: CampaignEvent[]): Refusal | void {
@@ -345,9 +339,8 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function inspectWarehouse(out: CampaignEvent[]): Refusal | void {
-    if (!has("warrant")) return new Refusal("No warrants yet");
+    if (!canInspectWarehouse(content, state)) return new Refusal("No storehouse to inspect");
     const def = currentDef();
-    if (!def.warehouse) return new Refusal("This case has no warehouse");
     state.atWarehouse = true;
     out.push({ type: "warehouseOpened", caseId: def.id });
   }
@@ -365,7 +358,7 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function openCompartment(out: CampaignEvent[]): Refusal | void {
-    if (!has("notebook") || !content.days[state.day]?.notebook || state.notebook !== "hidden") {
+    if (!notebookHere(content, state) || state.notebook !== "hidden") {
       return new Refusal("The drawer has no hidden compartment to open");
     }
     state.notebook = "found";
@@ -387,7 +380,7 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function stamp(verdict: Verdict, out: CampaignEvent[]): Refusal | void {
-    if (!state.unlocked.verdicts.includes(verdict)) return new Refusal(`The ${verdict} stamp is not on the desk yet`);
+    if (!stampableVerdicts(content, state).includes(verdict)) return new Refusal(`The ${verdict} stamp cannot be used here`);
     const def = currentDef();
     if (def.warehouse && !state.atWarehouse) return new Refusal("Inspect the warehouse before ruling on it");
     if (state.pouch) {

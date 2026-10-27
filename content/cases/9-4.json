@@ -2,22 +2,63 @@
   "id": "9-4",
   "title": "شیرِ لبنیاتی",
   "day": 9,
-  "visitor": {"name": "حسن", "role": "باربر و شیرفروشِ تازه‌کار", "portrait": "arch-porter"},
+  "visitor": {
+    "name": "حسن",
+    "role": "باربر و شیرفروشِ تازه‌کار",
+    "portrait": "arch-porter"
+  },
   "presents": [
-    {"id": "hasan-milk", "kind": "goods", "label": "سطل شیر", "texture": "goods-pail_milk", "nominalMass": 1, "trueMass": 1, "drop": "running"},
     {
-      "id": "dairy-note", "kind": "document", "label": "گواهیِ صنف لبنیات", "texture": "doc-receipt",
+      "id": "hasan-milk",
+      "kind": "goods",
+      "label": "سطل شیر",
+      "texture": "goods-pail_milk",
+      "nominalMass": 1,
+      "trueMass": 1,
+      "drop": "running"
+    },
+    {
+      "id": "dairy-note",
+      "kind": "document",
+      "label": "گواهیِ صنف لبنیات",
+      "texture": "doc-receipt",
       "heading": "گواهی",
-      "lines": ["شیرِ تازهٔ گاو، خالص", "به گواهیِ صنف لبنیات"],
-      "seal": {"guild": "guild-dairy", "forged": false}
+      "lines": [
+        "شیرِ تازهٔ گاو، خالص",
+        "به گواهیِ صنف لبنیات"
+      ],
+      "seal": {
+        "guild": "guild-dairy",
+        "forged": false
+      }
     }
   ],
   "claim": "شیرِ خالص، آقا، با گواهیِ صنف! قرضِ صراف را باید بدهم؛ تازه شیرفروش شده‌ام.",
   "tell": "مُهرِ گواهی اصل است، اما قطره روی لوح می‌دود: گواهی برای شیرِ دیگری بوده.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "حسن", "line": "گواهی را از همسایه قرض گرفتم... شیر را خودم آب بستم. ببخشید."}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "حسن",
+        "line": "گواهی را از همسایه قرض گرفتم... شیر را خودم آب بستم. ببخشید."
+      }
+    },
+    "reject": {},
+    "advice": {},
+    "order-to-sell": {
+      "citation": true
+    }
   },
-  "fiqh": {"tag": "R2", "status": "pending review"}
+  "fiqh": {
+    "tag": "R2",
+    "status": "pending review"
+  }
 }

@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { returnableBribes } from "../core/affordances";
 import type { FamilyId, FamilyMember } from "../core/types";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
@@ -131,7 +132,7 @@ export class HomeScene extends Phaser.Scene {
       const text = paragraph(this, at(228, 0).x, y, note, 180, { fontSize: "17px", color: "#5a2a10" });
       y += text.height + 10;
     }
-    for (const bribe of state.bribes.filter((b) => !b.returned && state.day <= b.returnBy)) {
+    for (const bribe of returnableBribes(state)) {
       const b = button(this, at(140, 0).x, y + 30, STRINGS.returnBribe(bribe.giver, bribe.amount), () => {
         const events = s.campaign.send({ type: "returnPocketed", caseId: bribe.caseId });
         if (events[0]?.type !== "actionRefused") b.destroy();

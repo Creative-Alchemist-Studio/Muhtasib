@@ -2,33 +2,90 @@
   "id": "3-1",
   "title": "چهل، پنجاه",
   "day": 3,
-  "visitor": {"name": "میرزا جعفر", "role": "صراف", "portrait": "arch-moneychanger"},
-  "companion": {"name": "حسن", "role": "باربر", "portrait": "arch-porter"},
+  "visitor": {
+    "name": "میرزا جعفر",
+    "role": "صراف",
+    "portrait": "arch-moneychanger"
+  },
+  "companion": {
+    "name": "حسن",
+    "role": "باربر",
+    "portrait": "arch-porter"
+  },
   "presents": [
     {
-      "id": "jafar-deed", "kind": "document", "label": "قرض‌نامهٔ حسن", "texture": "doc-loan-deed",
+      "id": "jafar-deed",
+      "kind": "document",
+      "label": "قرض‌نامهٔ حسن",
+      "texture": "doc-loan-deed",
       "heading": "قرض‌نامه",
-      "lines": ["قرض‌دهنده: میرزا جعفرِ صراف", "قرض‌گیرنده: حسنِ باربر", "مبلغ قرض: ۴۰ شاهی، نقد"],
-      "clauses": [{"id": "repay", "text": "بازپرداخت: ۵۰ شاهی، دو ماه پس از امروز."}],
-      "parties": [{"id": "jafar", "name": "میرزا جعفرِ صراف"}, {"id": "hasan", "name": "حسنِ باربر"}]
+      "lines": [
+        "قرض‌دهنده: میرزا جعفرِ صراف",
+        "قرض‌گیرنده: حسنِ باربر",
+        "مبلغ قرض: ۴۰ شاهی، نقد"
+      ],
+      "clauses": [
+        {
+          "id": "repay",
+          "text": "بازپرداخت: ۵۰ شاهی، دو ماه پس از امروز."
+        }
+      ],
+      "parties": [
+        {
+          "id": "jafar",
+          "name": "میرزا جعفرِ صراف"
+        },
+        {
+          "id": "hasan",
+          "name": "حسنِ باربر"
+        }
+      ]
     }
   ],
   "claim": "قرض‌نامه‌ای ساده، آقا. حسن چهل شاهی می‌گیرد و پنجاه پس می‌دهد. هر دو راضی هستیم.",
   "tell": "بازپرداخت از قرض بیشتر است: ده شاهی سودِ شرط‌شده.",
   "discrepancies": [
     {
-      "id": "jafar-excess", "between": ["jafar-deed#repay", "rule:loan-benefit"],
+      "id": "jafar-excess",
+      "between": [
+        "jafar-deed#repay",
+        "rule:loan-benefit"
+      ],
       "note": "ده شاهی بیشتر از قرض، از پیش شرط شده.",
       "exchange": [
-        {"speaker": "میرزا جعفر", "line": "ده شاهی‌اش مزدِ زحمتِ من است! پول که خودش راه نمی‌رود."},
-        {"speaker": "حسن", "line": "من... من فقط می‌خواستم پول دوای مادرم جور شود."}
+        {
+          "speaker": "میرزا جعفر",
+          "line": "ده شاهی‌اش مزدِ زحمتِ من است! پول که خودش راه نمی‌رود."
+        },
+        {
+          "speaker": "حسن",
+          "line": "من... من فقط می‌خواستم پول دوای مادرم جور شود."
+        }
       ]
     }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 5, "line": "حسنِ باربر بارِ دو نفر را می‌برد و هنوز به صرافِ محله بدهکار است."}]},
-    "fine": {"citation": true}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "crier": [
+        {
+          "day": 5,
+          "line": "حسنِ باربر بارِ دو نفر را می‌برد و هنوز به صرافِ محله بدهکار است."
+        }
+      ]
+    },
+    "fine": {
+      "citation": true
+    }
   },
-  "fiqh": {"tag": "R3", "status": "pending review"}
+  "fiqh": {
+    "tag": "R3",
+    "status": "pending review"
+  }
 }

@@ -2,22 +2,78 @@
   "id": "1-1",
   "title": "بقال پیر",
   "day": 1,
-  "visitor": {"name": "مش‌رحیم", "role": "بقال پیر", "portrait": "old-grocer"},
+  "visitor": {
+    "name": "مش‌رحیم",
+    "role": "بقال پیر",
+    "portrait": "old-grocer"
+  },
   "presents": [
-    {"id": "rahim-wheat", "kind": "goods", "label": "کیسهٔ گندم", "texture": "goods-sack_wheat", "panTexture": "goods-heap_wheat", "nominalMass": 1, "trueMass": 1},
-    {"id": "rahim-stone", "kind": "weight", "label": "سنگ یک‌منیِ مش‌رحیم", "texture": "weight-stone", "nominalMass": 1, "trueMass": 1, "knock": "solid"}
+    {
+      "id": "rahim-wheat",
+      "kind": "goods",
+      "label": "کیسهٔ گندم",
+      "texture": "goods-sack_wheat",
+      "panTexture": "goods-heap_wheat",
+      "nominalMass": 1,
+      "trueMass": 1
+    },
+    {
+      "id": "rahim-stone",
+      "kind": "weight",
+      "label": "سنگ یک‌منیِ مش‌رحیم",
+      "texture": "weight-stone",
+      "nominalMass": 1,
+      "trueMass": 1,
+      "knock": "solid"
+    }
   ],
   "claim": "سلام پسرم! محتسب تازه تویی؟ بیا، سنگ مرا بگذار توی یکی از کفه‌ها. نترس، خودم یادت می‌دهم.",
   "reactions": [
-    {"on": "placeOnPan", "nth": 1, "line": "آفرین. حالا سنگ رسمیِ یک‌منی را بگذار توی کفهٔ دیگر؛ همان که مُهر محتسب رویش است."},
-    {"on": "placeOnPan", "nth": 2, "line": "حالا شاهین را ببین. اگر تراز ماند، سنگ من راست می‌گوید. اگر کفهٔ من بالا رفت، من دزدم!"},
-    {"on": "tap", "nth": 1, "line": "تَق! صدای سنگِ پُر همین است. سنگ توخالی صدای دیگری دارد؛ گوشت را تیز کن."},
-    {"on": "removeFromPan", "nth": 1, "line": "گندمم را هم بکش اگر خواستی. بعد مُهر را بزن، پسرم: تأیید، رد، یا جریمه."}
+    {
+      "on": "placeOnPan",
+      "nth": 1,
+      "line": "آفرین. حالا سنگ رسمیِ یک‌منی را بگذار توی کفهٔ دیگر؛ همان که مُهر محتسب رویش است."
+    },
+    {
+      "on": "placeOnPan",
+      "nth": 2,
+      "line": "حالا شاهین را ببین. اگر تراز ماند، سنگ من راست می‌گوید. اگر کفهٔ من بالا رفت، من دزدم!"
+    },
+    {
+      "on": "tap",
+      "nth": 1,
+      "line": "تَق! صدای سنگِ پُر همین است. سنگ توخالی صدای دیگری دارد؛ گوشت را تیز کن."
+    },
+    {
+      "on": "removeFromPan",
+      "nth": 1,
+      "line": "گندمم را هم بکش اگر خواستی. بعد مُهر را بزن، پسرم: تأیید، رد، یا جریمه."
+    }
   ],
-  "correctVerdicts": ["approve"],
+  "correctVerdicts": [
+    "approve"
+  ],
   "consequences": {
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "مش‌رحیم", "line": "پسرم، من که سنگم را خودم نشانت دادم! خدا به دادِ بازار برسد."}},
-    "reject": {"citation": true, "reply": {"speaker": "مش‌رحیم", "line": "رد؟ چهل سال است با همین سنگ می‌فروشم. عیبی ندارد؛ یاد می‌گیری."}}
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "reply": {
+        "speaker": "مش‌رحیم",
+        "line": "پسرم، من که سنگم را خودم نشانت دادم! خدا به دادِ بازار برسد."
+      }
+    },
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "مش‌رحیم",
+        "line": "رد؟ چهل سال است با همین سنگ می‌فروشم. عیبی ندارد؛ یاد می‌گیری."
+      }
+    }
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

@@ -2,34 +2,95 @@
   "id": "4-1",
   "title": "مُهرِ وارونه",
   "day": 4,
-  "visitor": {"name": "میرزا تقی", "role": "دلال", "portrait": "arch-cloth-dealer"},
+  "visitor": {
+    "name": "میرزا تقی",
+    "role": "دلال",
+    "portrait": "arch-cloth-dealer"
+  },
   "presents": [
-    {"id": "taqi-cloth", "kind": "goods", "label": "طاقهٔ پارچهٔ نیلی", "texture": "goods-bolt_cloth", "nominalMass": 0.5, "trueMass": 0.5},
     {
-      "id": "taqi-certificate", "kind": "document", "label": "گواهیِ صنف بزاز", "texture": "doc-sale-deed",
+      "id": "taqi-cloth",
+      "kind": "goods",
+      "label": "طاقهٔ پارچهٔ نیلی",
+      "texture": "goods-bolt_cloth",
+      "nominalMass": 0.5,
+      "trueMass": 0.5
+    },
+    {
+      "id": "taqi-certificate",
+      "kind": "document",
+      "label": "گواهیِ صنف بزاز",
+      "texture": "doc-sale-deed",
       "heading": "گواهیِ صنف بزازان",
-      "lines": ["این طاقه، کرباسِ نیلیِ یزد، به رنگِ ثابت و پودِ درست است.", "دارنده: میرزا تقیِ دلال", "به گواهیِ صنف بزازان اصفهان"],
-      "seal": {"guild": "guild-cloth", "forged": true},
-      "detail": {"texture": "seal-guild-cloth_forged", "note": "ماکوی میانِ مُهر رو به سوی دیگر است."},
-      "parties": [{"id": "taqi", "name": "میرزا تقیِ دلال"}]
+      "lines": [
+        "این طاقه، کرباسِ نیلیِ یزد، به رنگِ ثابت و پودِ درست است.",
+        "دارنده: میرزا تقیِ دلال",
+        "به گواهیِ صنف بزازان اصفهان"
+      ],
+      "seal": {
+        "guild": "guild-cloth",
+        "forged": true
+      },
+      "detail": {
+        "texture": "seal-guild-cloth_forged",
+        "note": "ماکوی میانِ مُهر رو به سوی دیگر است."
+      },
+      "parties": [
+        {
+          "id": "taqi",
+          "name": "میرزا تقیِ دلال"
+        }
+      ]
     }
   ],
   "claim": "کرباسِ یزد، با گواهیِ خودِ صنف. رنگش تا قیامت نمی‌رود!",
   "tell": "در دفتر مُهرها، ماکوی مُهرِ صنف بزاز رو به سوی دیگر است. مُهر جعلی است.",
   "discrepancies": [
     {
-      "id": "taqi-forged-seal", "between": ["taqi-certificate", "registry:guild-cloth"],
+      "id": "taqi-forged-seal",
+      "between": [
+        "taqi-certificate",
+        "registry:guild-cloth"
+      ],
       "note": "ماکوی مُهر برعکسِ مُهرِ اصلیِ صنف است.",
       "exchange": [
-        {"speaker": "میرزا تقی", "line": "مُهر؟ خب... مُهرکَن شاید دستش لرزیده."},
-        {"speaker": "میرزا تقی", "line": "باشد، باشد! گواهی را از پسرخاله‌ام خریدم. پارچه که خوب است!"}
+        {
+          "speaker": "میرزا تقی",
+          "line": "مُهر؟ خب... مُهرکَن شاید دستش لرزیده."
+        },
+        {
+          "speaker": "میرزا تقی",
+          "line": "باشد، باشد! گواهی را از پسرخاله‌ام خریدم. پارچه که خوب است!"
+        }
       ]
     }
   ],
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 6, "line": "در بازار بزازها گواهیِ صنف را مثل نان می‌فروشند: هر کدام دو شاهی!"}]},
-    "fine": {"reply": {"speaker": "میرزا تقی", "line": "این دفتر مُهرها دیگر از کجا پیدا شد؟ دیروز که نبود!"}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "crier": [
+        {
+          "day": 6,
+          "line": "در بازار بزازها گواهیِ صنف را مثل نان می‌فروشند: هر کدام دو شاهی!"
+        }
+      ]
+    },
+    "fine": {
+      "reply": {
+        "speaker": "میرزا تقی",
+        "line": "این دفتر مُهرها دیگر از کجا پیدا شد؟ دیروز که نبود!"
+      }
+    },
+    "reject": {}
   },
-  "fiqh": {"tag": "R2", "status": "pending review"}
+  "fiqh": {
+    "tag": "R2",
+    "status": "pending review"
+  }
 }

@@ -2,15 +2,47 @@
   "id": "1-2",
   "title": "ادویه‌فروش درستکار",
   "day": 1,
-  "visitor": {"name": "حاج رضا", "role": "ادویه‌فروش", "portrait": "arch-spice-seller"},
+  "visitor": {
+    "name": "حاج رضا",
+    "role": "ادویه‌فروش",
+    "portrait": "arch-spice-seller"
+  },
   "presents": [
-    {"id": "reza-stone", "kind": "weight", "label": "سنگ نیم‌منیِ حاج رضا", "texture": "weight-stone", "nominalMass": 0.5, "trueMass": 0.5, "knock": "solid"}
+    {
+      "id": "reza-stone",
+      "kind": "weight",
+      "label": "سنگ نیم‌منیِ حاج رضا",
+      "texture": "weight-stone",
+      "nominalMass": 0.5,
+      "trueMass": 0.5,
+      "knock": "solid"
+    }
   ],
   "claim": "سنگ نیم‌منیِ من است، برای مُهر تأیید. سی سال است زیره و زردچوبه را با همین کشیده‌ام.",
-  "correctVerdicts": ["approve"],
+  "correctVerdicts": [
+    "approve"
+  ],
   "consequences": {
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "حاج رضا", "line": "جریمه؟ برای سنگی که از سنگ خودِ شما درست‌تر است؟"}},
-    "reject": {"citation": true, "reply": {"speaker": "حاج رضا", "line": "سنگم تراز است، آقا. فردا دوباره می‌آیم تا ببینید."}}
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "reply": {
+        "speaker": "حاج رضا",
+        "line": "جریمه؟ برای سنگی که از سنگ خودِ شما درست‌تر است؟"
+      }
+    },
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "حاج رضا",
+        "line": "سنگم تراز است، آقا. فردا دوباره می‌آیم تا ببینید."
+      }
+    }
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

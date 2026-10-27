@@ -2,17 +2,48 @@
   "id": "4-4",
   "title": "سنگِ بتونه‌شده",
   "day": 4,
-  "visitor": {"name": "عباس", "role": "بقال", "portrait": "abbas-grocer"},
+  "visitor": {
+    "name": "عباس",
+    "role": "بقال",
+    "portrait": "abbas-grocer"
+  },
   "presents": [
-    {"id": "abbas-new-stone", "kind": "weight", "label": "سنگ یک‌منیِ تازهٔ عباس", "texture": "weight-stone", "nominalMass": 1, "trueMass": 0.96, "knock": "solid",
-     "detail": {"texture": "weight-stone_hollow-detail", "note": "درزی باریک دورِ سنگ: تویش را پُر کرده و درش را بتونه کرده‌اند."}}
+    {
+      "id": "abbas-new-stone",
+      "kind": "weight",
+      "label": "سنگ یک‌منیِ تازهٔ عباس",
+      "texture": "weight-stone",
+      "nominalMass": 1,
+      "trueMass": 0.96,
+      "knock": "solid",
+      "detail": {
+        "texture": "weight-stone_hollow-detail",
+        "note": "درزی باریک دورِ سنگ: تویش را پُر کرده و درش را بتونه کرده‌اند."
+      }
+    }
   ],
   "claim": "سنگ تازه خریدم، آقای محتسب. بزنید، ببینید چه صدای پُری دارد!",
   "tell": "صدا پُر است چون تویش را با پشم انباشته‌اند؛ ذره‌بین درزِ بتونه را نشان می‌دهد و ترازو سبکی‌اش را.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "عباس", "line": "به روح پدرم... این دفعه دیگر واقعاً خبر نداشتم!"}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "عباس",
+        "line": "به روح پدرم... این دفعه دیگر واقعاً خبر نداشتم!"
+      }
+    },
+    "reject": {}
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

@@ -81,5 +81,18 @@ describe("Content validation", () => {
     const raw = withCase((c) => ((c as any).discrepancies = [{ id: "x", between: ["abbas-stone", "rule:loan-benefit"], note: "n" }]));
     expect(() => parseContent(raw)).toThrow(/1-3.*loan-benefit.*never decreed/);
   });
+
+  it("refuses a case that leaves a wrong verdict without an explicit consequence ({} means none)", () => {
+    expect(() => parseContent(withCase((c) => delete (c.consequences as any).reject))).toThrow(/1-3.*reject.*explicit consequence/);
+    expect(() => parseContent(withCase((c) => ((c.consequences as any).reject = {})))).not.toThrow();
+  });
+
+  it("refuses a story flag that is set but never read, or read but never set", () => {
+    expect(() => parseContent(withCase((c) => ((c.consequences.fine as any).flags = { abbasHumbled: true })))).toThrow(
+      /1-3.*abbasHumbled.*never read/,
+    );
+    const reads = { ...day1, visitors: [{ case: "1-3", ifFlag: "abbasHumbled" }] };
+    expect(() => parseContent({ cases: [abbas], days: [reads], officialWeights, rules })).toThrow(/day 1.*abbasHumbled.*never set/);
+  });
 });
 

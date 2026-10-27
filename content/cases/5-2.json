@@ -2,29 +2,94 @@
   "id": "5-2",
   "title": "گندمِ کهنه، گندمِ نو",
   "day": 5,
-  "visitor": {"name": "کدخدا غلامعلی", "role": "کشاورز", "portrait": "farmer-wheat"},
-  "companion": {"name": "اسماعیل", "role": "روستایی", "portrait": "arch-farmer"},
+  "visitor": {
+    "name": "کدخدا غلامعلی",
+    "role": "کشاورز",
+    "portrait": "farmer-wheat"
+  },
+  "companion": {
+    "name": "اسماعیل",
+    "role": "روستایی",
+    "portrait": "arch-farmer"
+  },
   "presents": [
-    {"id": "gholam-wheat", "kind": "goods", "label": "کیسهٔ گندمِ نو", "texture": "goods-sack_wheat", "panTexture": "goods-heap_wheat", "nominalMass": 1, "trueMass": 1},
     {
-      "id": "gholam-deed", "kind": "document", "label": "سند مبادله", "texture": "doc-exchange-deed",
+      "id": "gholam-wheat",
+      "kind": "goods",
+      "label": "کیسهٔ گندمِ نو",
+      "texture": "goods-sack_wheat",
+      "panTexture": "goods-heap_wheat",
+      "nominalMass": 1,
+      "trueMass": 1
+    },
+    {
+      "id": "gholam-deed",
+      "kind": "document",
+      "label": "سند مبادله",
+      "texture": "doc-exchange-deed",
       "heading": "سند مبادله",
-      "lines": ["طرف نخست: کدخدا غلامعلی", "طرف دوم: اسماعیلِ روستایی", "تحویل امروز"],
-      "clauses": [{"id": "terms", "text": "ده من گندمِ نو در برابر دوازده من گندمِ کهنه."}],
-      "parties": [{"id": "gholam", "name": "کدخدا غلامعلی"}, {"id": "esmail", "name": "اسماعیل"}]
+      "lines": [
+        "طرف نخست: کدخدا غلامعلی",
+        "طرف دوم: اسماعیلِ روستایی",
+        "تحویل امروز"
+      ],
+      "clauses": [
+        {
+          "id": "terms",
+          "text": "ده من گندمِ نو در برابر دوازده من گندمِ کهنه."
+        }
+      ],
+      "parties": [
+        {
+          "id": "gholam",
+          "name": "کدخدا غلامعلی"
+        },
+        {
+          "id": "esmail",
+          "name": "اسماعیل"
+        }
+      ]
     }
   ],
   "claim": "گندمِ نو بهتر است، آقا؛ معلوم است که دوازده منِ کهنه می‌ارزد.",
   "tell": "گندم با گندم، هم‌جنس و وزنی: باید برابر باشد.",
   "advice": "گندمِ کهنه‌ات را به پول بفروش، بعد با آن پول گندمِ نو بخر.",
   "discrepancies": [
-    {"id": "wheat-for-wheat", "between": ["gholam-deed#terms", "rule:exchange-same-kind"], "note": "ده من در برابر دوازده من، از یک جنس.",
-     "exchange": [{"speaker": "کدخدا غلامعلی", "line": "ولی گندمِ من نو است! نو و کهنه که یکی نیست."}]}
+    {
+      "id": "wheat-for-wheat",
+      "between": [
+        "gholam-deed#terms",
+        "rule:exchange-same-kind"
+      ],
+      "note": "ده من در برابر دوازده من، از یک جنس.",
+      "exchange": [
+        {
+          "speaker": "کدخدا غلامعلی",
+          "line": "ولی گندمِ من نو است! نو و کهنه که یکی نیست."
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject", "advice"],
+  "correctVerdicts": [
+    "reject",
+    "advice"
+  ],
   "consequences": {
-    "approve": {"citation": true},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+    "approve": {
+      "citation": true
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    }
   },
-  "fiqh": {"tag": ["R5", "R6"], "status": "pending review"}
+  "fiqh": {
+    "tag": [
+      "R5",
+      "R6"
+    ],
+    "status": "pending review"
+  }
 }

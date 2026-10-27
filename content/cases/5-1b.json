@@ -1,0 +1,19 @@
+{
+  "id": "5-1b",
+  "title": "دو برابرِ رشته‌های طلایی",
+  "day": 5,
+  "visitor": {"name": "مش‌قنبر", "role": "زعفران‌فروش", "portrait": "mash-ghanbar_neutral"},
+  "presents": [
+    {"id": "ghanbar-saffron-again", "kind": "goods", "label": "زعفرانِ مش‌قنبر، دو کوزه", "texture": "goods-jar_saffron-ghanbar", "panTexture": "goods-saffron_dyed", "nominalMass": 0.25, "trueMass": 0.25, "bleed": "fast"}
+  ],
+  "claim": "دفعهٔ پیش که پسندیدید! این بار دو کوزه آوردم. خاله‌ام حالا برای گل‌ها دوتایی آواز می‌خواند.",
+  "tell": "همان زعفرانِ رنگ‌کردهٔ روز دوم است: در آب یک‌باره ابر سرخ می‌دهد.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "fine": {"reply": {"speaker": "مش‌قنبر", "line": "حالا؟ دفعهٔ پیش که چیزی نگفتید! خاله‌ام اصلاً سر در نمی‌آورد.", "portrait": "mash-ghanbar_caught"}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 6, "line": "دیگِ نذریِ مسجدِ شاه سرخ شد و بوی رنگرزخانه گرفت. مش‌قنبر؟ می‌گویند خاله‌اش این بار سه‌تایی آواز می‌خواند!"}]},
+    "reject": {},
+    "advice": {}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

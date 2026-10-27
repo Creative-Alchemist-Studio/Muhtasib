@@ -2,26 +2,86 @@
   "id": "6-4",
   "title": "شرطِ تماشاگران",
   "day": 6,
-  "visitor": {"name": "سارو", "role": "ساربان", "portrait": "arch-caravan-driver"},
-  "companion": {"name": "خواجه آوانس", "role": "بازرگان ارمنی", "portrait": "arch-armenian-merchant"},
+  "visitor": {
+    "name": "سارو",
+    "role": "ساربان",
+    "portrait": "arch-caravan-driver"
+  },
+  "companion": {
+    "name": "خواجه آوانس",
+    "role": "بازرگان ارمنی",
+    "portrait": "arch-armenian-merchant"
+  },
   "presents": [
     {
-      "id": "sidebet-slip", "kind": "document", "label": "قرارِ شرط بر اسب", "texture": "doc-receipt",
+      "id": "sidebet-slip",
+      "kind": "document",
+      "label": "قرارِ شرط بر اسب",
+      "texture": "doc-receipt",
       "heading": "قرار",
-      "lines": ["سارو و خواجه آوانس، تماشاگرانِ اسب‌دوانیِ جمعه"],
-      "clauses": [{"id": "terms", "text": "اگر اسبِ کَهَر نخست برسد، خواجه آوانس پنج شاهی به سارو می‌دهد؛ وگرنه سارو پنج شاهی به خواجه."}],
-      "parties": [{"id": "saro", "name": "سارو"}, {"id": "avanes", "name": "خواجه آوانس"}]
+      "lines": [
+        "سارو و خواجه آوانس، تماشاگرانِ اسب‌دوانیِ جمعه"
+      ],
+      "clauses": [
+        {
+          "id": "terms",
+          "text": "اگر اسبِ کَهَر نخست برسد، خواجه آوانس پنج شاهی به سارو می‌دهد؛ وگرنه سارو پنج شاهی به خواجه."
+        }
+      ],
+      "parties": [
+        {
+          "id": "saro",
+          "name": "سارو"
+        },
+        {
+          "id": "avanes",
+          "name": "خواجه آوانس"
+        }
+      ]
     }
   ],
   "claim": "همان مسابقه است که حاج نصرالله جایزه‌اش را داده. اگر جایزه رواست، شرطِ ما هم رواست!",
   "tell": "جایزهٔ سوارکار رواست، اما تماشاگران که خودشان نمی‌تازند؛ شرطشان قمار است.",
   "discrepancies": [
-    {"id": "spectator-bet", "between": ["sidebet-slip#terms", "rule:prize-contests"], "note": "شرطِ تماشاگران بر همان مسابقه روا نیست.",
-     "exchange": [{"speaker": "سارو", "line": "ولی ما اسب‌ها را خوب می‌شناسیم! این هم مهارت است."}, {"speaker": "خواجه آوانس", "line": "می‌دانستم. گفتم که محتسب می‌فهمد."}]}
+    {
+      "id": "spectator-bet",
+      "between": [
+        "sidebet-slip#terms",
+        "rule:prize-contests"
+      ],
+      "note": "شرطِ تماشاگران بر همان مسابقه روا نیست.",
+      "exchange": [
+        {
+          "speaker": "سارو",
+          "line": "ولی ما اسب‌ها را خوب می‌شناسیم! این هم مهارت است."
+        },
+        {
+          "speaker": "خواجه آوانس",
+          "line": "می‌دانستم. گفتم که محتسب می‌فهمد."
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "approve": {"citation": true, "crier": [{"day": 7, "line": "پس از اسب‌دوانی، تماشاگرها سرِ شرط‌ها با چوب و چماق به جانِ هم افتادند. سوارکار جامش را برد و فرار کرد!"}]}
+    "approve": {
+      "citation": true,
+      "crier": [
+        {
+          "day": 7,
+          "line": "پس از اسب‌دوانی، تماشاگرها سرِ شرط‌ها با چوب و چماق به جانِ هم افتادند. سوارکار جامش را برد و فرار کرد!"
+        }
+      ]
+    },
+    "fine": {
+      "citation": true
+    },
+    "advice": {}
   },
-  "fiqh": {"tag": "R7", "status": "pending review"}
+  "fiqh": {
+    "tag": "R7",
+    "status": "pending review"
+  }
 }

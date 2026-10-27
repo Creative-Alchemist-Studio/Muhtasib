@@ -2,30 +2,104 @@
   "id": "5-3",
   "title": "گندم در برابر جو",
   "day": 5,
-  "visitor": {"name": "کدخدا غلامعلی", "role": "کشاورز", "portrait": "farmer-wheat"},
-  "companion": {"name": "مشدی باقر", "role": "کشاورز", "portrait": "farmer-barley"},
+  "visitor": {
+    "name": "کدخدا غلامعلی",
+    "role": "کشاورز",
+    "portrait": "farmer-wheat"
+  },
+  "companion": {
+    "name": "مشدی باقر",
+    "role": "کشاورز",
+    "portrait": "farmer-barley"
+  },
   "presents": [
-    {"id": "bagher-barley", "kind": "goods", "label": "کیسهٔ جو", "texture": "goods-sack_barley", "panTexture": "goods-heap_barley", "nominalMass": 1, "trueMass": 1},
     {
-      "id": "bagher-deed", "kind": "document", "label": "سند مبادلهٔ گندم و جو", "texture": "doc-exchange-deed",
+      "id": "bagher-barley",
+      "kind": "goods",
+      "label": "کیسهٔ جو",
+      "texture": "goods-sack_barley",
+      "panTexture": "goods-heap_barley",
+      "nominalMass": 1,
+      "trueMass": 1
+    },
+    {
+      "id": "bagher-deed",
+      "kind": "document",
+      "label": "سند مبادلهٔ گندم و جو",
+      "texture": "doc-exchange-deed",
       "heading": "سند مبادله",
-      "lines": ["طرف نخست: کدخدا غلامعلی", "طرف دوم: مشدی باقر", "تحویل امروز، دست به دست"],
-      "clauses": [{"id": "terms", "text": "ده من گندم در برابر دوازده من جو."}],
-      "parties": [{"id": "gholam", "name": "کدخدا غلامعلی"}, {"id": "bagher", "name": "مشدی باقر"}]
+      "lines": [
+        "طرف نخست: کدخدا غلامعلی",
+        "طرف دوم: مشدی باقر",
+        "تحویل امروز، دست به دست"
+      ],
+      "clauses": [
+        {
+          "id": "terms",
+          "text": "ده من گندم در برابر دوازده من جو."
+        }
+      ],
+      "parties": [
+        {
+          "id": "gholam",
+          "name": "کدخدا غلامعلی"
+        },
+        {
+          "id": "bagher",
+          "name": "مشدی باقر"
+        }
+      ]
     }
   ],
   "claim": "دانهٔ دیگر، بهای دیگر. همه همین کار را می‌کنند!",
   "tell": "در این حکم گندم و جو یک جنس‌اند؛ ده در برابر دوازده ربا است.",
   "advice": "گندمت را به پول بفروش، بعد با آن پول جو بخر.",
   "discrepancies": [
-    {"id": "wheat-for-barley", "between": ["bagher-deed#terms", "rule:exchange-same-kind"], "note": "گندم و جو در این حکم یک جنس‌اند.",
-     "exchange": [{"speaker": "مشدی باقر", "line": "یک جنس؟ جو را که به اسب می‌دهند، گندم را به آدم!"}, {"speaker": "کدخدا غلامعلی", "line": "حکم حکم است، باقر. لابد حکمتی دارد."}]}
+    {
+      "id": "wheat-for-barley",
+      "between": [
+        "bagher-deed#terms",
+        "rule:exchange-same-kind"
+      ],
+      "note": "گندم و جو در این حکم یک جنس‌اند.",
+      "exchange": [
+        {
+          "speaker": "مشدی باقر",
+          "line": "یک جنس؟ جو را که به اسب می‌دهند، گندم را به آدم!"
+        },
+        {
+          "speaker": "کدخدا غلامعلی",
+          "line": "حکم حکم است، باقر. لابد حکمتی دارد."
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject", "advice"],
+  "correctVerdicts": [
+    "reject",
+    "advice"
+  ],
   "consequences": {
-    "approve": {"citation": true},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "advice": {"reply": {"speaker": "مشدی باقر", "line": "بفروشم و بخرم؟ خب... این که کاری ندارد. چرا خودم به فکرش نرسیدم؟"}}
+    "approve": {
+      "citation": true
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "advice": {
+      "reply": {
+        "speaker": "مشدی باقر",
+        "line": "بفروشم و بخرم؟ خب... این که کاری ندارد. چرا خودم به فکرش نرسیدم؟"
+      }
+    }
   },
-  "fiqh": {"tag": ["R5", "R6"], "status": "pending review"}
+  "fiqh": {
+    "tag": [
+      "R5",
+      "R6"
+    ],
+    "status": "pending review"
+  }
 }

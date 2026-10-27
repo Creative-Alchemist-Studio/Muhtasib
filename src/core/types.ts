@@ -162,7 +162,14 @@ export interface CaseDef {
   fiqh: { tag: FiqhTag | FiqhTag[]; status: ReviewStatus };
 }
 
-export type VisitorSlot = string | { case: string; ifFlag?: string; unlessFlag?: string };
+/** Present only when a story flag is (or is not) set. */
+export interface Conditional {
+  ifFlag?: string;
+  unlessFlag?: string;
+}
+
+export type VisitorSlot = string | ({ case: string } & Conditional);
+export type CrierSlot = string | ({ line: string } & Conditional);
 
 /** Someone at Yusuf's door in the evening asking for a qard al-hasan. */
 export interface LoanRequest {
@@ -178,8 +185,8 @@ export interface DayDef {
   day: number;
   /** Case ids, in the order the visitors arrive; a slot may depend on a story flag. */
   visitors: VisitorSlot[];
-  /** Story hooks: rumours, prices, weather. */
-  crier?: string[];
+  /** Story hooks: rumours, prices, weather; a line may depend on a story flag. */
+  crier?: CrierSlot[];
   /** Rule ids the Crier announces; each adds a page to the rulebook. */
   decrees?: string[];
   eveningRequest?: LoanRequest;

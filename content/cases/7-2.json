@@ -2,41 +2,155 @@
   "id": "7-2",
   "title": "دو فروشِ درست",
   "day": 7,
-  "visitor": {"name": "حاج صمد", "role": "صراف و قرض‌دهنده", "portrait": "haj-samad_smiling"},
-  "companion": {"name": "کاظم", "role": "کوزه‌گر، برادرزنِ یوسف", "portrait": "kazem_neutral"},
+  "visitor": {
+    "name": "حاج صمد",
+    "role": "صراف و قرض‌دهنده",
+    "portrait": "haj-samad_smiling"
+  },
+  "companion": {
+    "name": "کاظم",
+    "role": "کوزه‌گر، برادرزنِ یوسف",
+    "portrait": "kazem_neutral"
+  },
   "presents": [
     {
-      "id": "samad-deed-a", "kind": "document", "label": "سند الف: فروش نسیه", "texture": "doc-loan-deed_samad",
+      "id": "samad-deed-a",
+      "kind": "document",
+      "label": "سند الف: فروش نسیه",
+      "texture": "doc-loan-deed_samad",
       "heading": "سند فروش",
-      "lines": ["فروشنده: حاج صمد", "خریدار: کاظمِ کوزه‌گر", "کالا: یک طاقه پارچه", "بها: ۶۰ شاهی، دو ماهِ دیگر"],
-      "clauses": [{"id": "margin", "margin": true, "text": "به شرطِ آنکه خریدار پارچه را همین امروز به ۵۰ شاهی نقد به اهلِ خانهٔ فروشنده بازفروشد."}],
-      "seal": {"guild": "samad", "forged": false},
-      "parties": [{"id": "samad", "name": "حاج صمد"}, {"id": "kazem", "name": "کاظمِ کوزه‌گر"}]
+      "lines": [
+        "فروشنده: حاج صمد",
+        "خریدار: کاظمِ کوزه‌گر",
+        "کالا: یک طاقه پارچه",
+        "بها: ۶۰ شاهی، دو ماهِ دیگر"
+      ],
+      "clauses": [
+        {
+          "id": "margin",
+          "margin": true,
+          "text": "به شرطِ آنکه خریدار پارچه را همین امروز به ۵۰ شاهی نقد به اهلِ خانهٔ فروشنده بازفروشد."
+        }
+      ],
+      "seal": {
+        "guild": "samad",
+        "forged": false
+      },
+      "parties": [
+        {
+          "id": "samad",
+          "name": "حاج صمد"
+        },
+        {
+          "id": "kazem",
+          "name": "کاظمِ کوزه‌گر"
+        }
+      ]
     },
     {
-      "id": "samad-deed-b", "kind": "document", "label": "سند ب: فروش نقد", "texture": "doc-sale-deed",
+      "id": "samad-deed-b",
+      "kind": "document",
+      "label": "سند ب: فروش نقد",
+      "texture": "doc-sale-deed",
       "heading": "سند فروش",
-      "lines": ["فروشنده: کاظمِ کوزه‌گر", "خریدار: یوسفعلی، پیشکارِ حاج صمد", "کالا: یک طاقه پارچه", "بها: ۵۰ شاهی، نقد، همین امروز"],
-      "parties": [{"id": "kazem", "name": "کاظمِ کوزه‌گر"}, {"id": "samad-servant", "name": "یوسفعلی، پیشکارِ حاج صمد"}]
+      "lines": [
+        "فروشنده: کاظمِ کوزه‌گر",
+        "خریدار: یوسفعلی، پیشکارِ حاج صمد",
+        "کالا: یک طاقه پارچه",
+        "بها: ۵۰ شاهی، نقد، همین امروز"
+      ],
+      "parties": [
+        {
+          "id": "kazem",
+          "name": "کاظمِ کوزه‌گر"
+        },
+        {
+          "id": "samad-servant",
+          "name": "یوسفعلی، پیشکارِ حاج صمد"
+        }
+      ]
     },
-    {"id": "samad-cloth", "kind": "goods", "label": "طاقهٔ پارچه", "texture": "goods-bolt_cloth", "nominalMass": 0.5, "trueMass": 0.5}
+    {
+      "id": "samad-cloth",
+      "kind": "goods",
+      "label": "طاقهٔ پارچه",
+      "texture": "goods-bolt_cloth",
+      "nominalMass": 0.5,
+      "trueMass": 0.5
+    }
   ],
   "claim": "دو فروشِ جدا، میرزا. من می‌فروشم، پیشکارم می‌خرد. هر دو حلال.",
   "tell": "حاشیهٔ سندِ الف بازخرید را شرط کرده؛ دفترِ بدهکاران نشان می‌دهد پارچه از صمد به کاظم و دوباره به خانهٔ صمد برمی‌گردد. کاظم ۵۰ می‌گیرد و ۶۰ بدهکار می‌شود.",
   "discrepancies": [
-    {"id": "buyback-clause", "between": ["samad-deed-a#margin", "rule:buyback"], "note": "بازخریدِ نقد به بهای کمتر، شرط شده است.",
-     "exchange": [
-       {"speaker": "حاج صمد", "line": "شرط؟ این فقط یادداشتی است برای پیشکارم، میرزا.", "portrait": "haj-samad_cold-smile"},
-       {"speaker": "کاظم", "line": "یوسف... پنجاه شاهی لازم داشتم. به خدا راهِ دیگری نبود.", "portrait": "kazem_ashamed"}
-     ]},
-    {"id": "ledger-link", "between": ["ledger:kazem", "ledger:samad-servant"], "note": "پارچه از حاج صمد به کاظم رفت و همان روز به خانهٔ حاج صمد برگشت.",
-     "exchange": [{"speaker": "حاج صمد", "line": "پیشکارِ من آدمِ خودش است. پارچه پسندید، خرید.", "portrait": "haj-samad_displeased"}]}
+    {
+      "id": "buyback-clause",
+      "between": [
+        "samad-deed-a#margin",
+        "rule:buyback"
+      ],
+      "note": "بازخریدِ نقد به بهای کمتر، شرط شده است.",
+      "exchange": [
+        {
+          "speaker": "حاج صمد",
+          "line": "شرط؟ این فقط یادداشتی است برای پیشکارم، میرزا.",
+          "portrait": "haj-samad_cold-smile"
+        },
+        {
+          "speaker": "کاظم",
+          "line": "یوسف... پنجاه شاهی لازم داشتم. به خدا راهِ دیگری نبود.",
+          "portrait": "kazem_ashamed"
+        }
+      ]
+    },
+    {
+      "id": "ledger-link",
+      "between": [
+        "ledger:kazem",
+        "ledger:samad-servant"
+      ],
+      "note": "پارچه از حاج صمد به کاظم رفت و همان روز به خانهٔ حاج صمد برگشت.",
+      "exchange": [
+        {
+          "speaker": "حاج صمد",
+          "line": "پیشکارِ من آدمِ خودش است. پارچه پسندید، خرید.",
+          "portrait": "haj-samad_displeased"
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "reject": {"flags": {"samadRebuffed": true}, "reply": {"speaker": "حاج صمد", "line": "دو بار، میرزا. من حساب نگه می‌دارم؛ تو هم نگه دار.", "portrait": "haj-samad_displeased"}},
-    "approve": {"citation": true, "flags": {"kazemIndebted": true}, "crier": [{"day": 9, "line": "کاظمِ کوزه‌گر دو کوره‌اش را فروخت تا قسطِ حاج صمد را بدهد. خانواده‌اش هنوز بدهکارند."}]},
-    "fine": {"citation": true}
+    "reject": {
+      "flags": {
+        "samadRebuffed": true
+      },
+      "reply": {
+        "speaker": "حاج صمد",
+        "line": "دو بار، میرزا. من حساب نگه می‌دارم؛ تو هم نگه دار.",
+        "portrait": "haj-samad_displeased"
+      }
+    },
+    "approve": {
+      "citation": true,
+      "flags": {
+        "kazemIndebted": true
+      },
+      "crier": [
+        {
+          "day": 9,
+          "line": "کاظمِ کوزه‌گر دو کوره‌اش را فروخت تا قسطِ حاج صمد را بدهد. خانواده‌اش هنوز بدهکارند."
+        }
+      ]
+    },
+    "fine": {
+      "citation": true
+    },
+    "advice": {}
   },
-  "fiqh": {"tag": "R8", "status": "pending review"}
+  "fiqh": {
+    "tag": "R8",
+    "status": "pending review"
+  }
 }

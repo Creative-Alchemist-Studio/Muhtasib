@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { stampableVerdicts } from "../core/affordances";
 import type { Verdict } from "../core/types";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
@@ -25,7 +26,7 @@ export class WarehouseScene extends Phaser.Scene {
     paragraph(this, 1560, 120, warehouse.note, 1200, { fontSize: "30px", align: "center" });
 
     this.add.rectangle(960, 760, 1920, 260, 0x1a1008, 0.82);
-    const verdicts = s.campaign.state.unlocked.verdicts.filter((v) => v !== "advice");
+    const verdicts = stampableVerdicts(s.content, s.campaign.state);
     verdicts.forEach((verdict, i) => {
       const x = 960 + ((verdicts.length - 1) / 2 - i) * 280; // right to left
       const stamp = this.add.image(x, 730, `stamp_${verdict}`).setDisplaySize(120, 150).setInteractive({ useHandCursor: true });

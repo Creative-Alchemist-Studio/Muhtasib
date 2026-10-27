@@ -2,21 +2,55 @@
   "id": "9-2a",
   "title": "دو انبار: ابریشم",
   "day": 9,
-  "visitor": {"name": "خانم ملوک", "role": "بانوی توانگر", "portrait": "arch-wealthy-lady"},
+  "visitor": {
+    "name": "خانم ملوک",
+    "role": "بانوی توانگر",
+    "portrait": "arch-wealthy-lady"
+  },
   "presents": [
     {
-      "id": "silk-warrant", "kind": "document", "label": "حکمِ بازرسیِ انبارِ ابریشم", "texture": "warrant",
+      "id": "silk-warrant",
+      "kind": "document",
+      "label": "حکمِ بازرسیِ انبارِ ابریشم",
+      "texture": "warrant",
       "heading": "حکمِ بازرسی",
-      "lines": ["انبارِ خواجه آوانس، کوچهٔ جلفا", "شکایت: ابریشم انبار کرده و بهایش را بالا برده"],
-      "seal": {"guild": "muhtasib", "forged": false}
+      "lines": [
+        "انبارِ خواجه آوانس، کوچهٔ جلفا",
+        "شکایت: ابریشم انبار کرده و بهایش را بالا برده"
+      ],
+      "seal": {
+        "guild": "muhtasib",
+        "forged": false
+      }
     }
   ],
   "claim": "خواجه آوانس انبارش را پر از ابریشم کرده و نمی‌فروشد! بهای چادرِ عروسیِ دخترم دو برابر شده.",
-  "warehouse": {"kind": "silk", "background": "bg-warehouse_silk", "note": "طاقه‌های ابریشم تا سقف چیده شده؛ کالایی تجملی، نه خوراکِ مردم."},
-  "correctVerdicts": ["approve"],
-  "consequences": {
-    "order-to-sell": {"citation": true, "reply": {"speaker": "خانم ملوک", "line": "آفرین! حالا ابریشم ارزان می‌شود... نمی‌شود؟"}},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  "warehouse": {
+    "kind": "silk",
+    "background": "bg-warehouse_silk",
+    "note": "طاقه‌های ابریشم تا سقف چیده شده؛ کالایی تجملی، نه خوراکِ مردم."
   },
-  "fiqh": {"tag": "R9", "status": "pending review"}
+  "correctVerdicts": [
+    "approve"
+  ],
+  "consequences": {
+    "order-to-sell": {
+      "citation": true,
+      "reply": {
+        "speaker": "خانم ملوک",
+        "line": "آفرین! حالا ابریشم ارزان می‌شود... نمی‌شود؟"
+      }
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "reject": {}
+  },
+  "fiqh": {
+    "tag": "R9",
+    "status": "pending review"
+  }
 }

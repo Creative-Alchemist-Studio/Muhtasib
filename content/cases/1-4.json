@@ -2,17 +2,53 @@
   "id": "1-4",
   "title": "سنگ ساییده",
   "day": 1,
-  "visitor": {"name": "یدالله", "role": "برنج‌فروش", "portrait": "arch-farmer"},
+  "visitor": {
+    "name": "یدالله",
+    "role": "برنج‌فروش",
+    "portrait": "arch-farmer"
+  },
   "presents": [
-    {"id": "yadollah-rice", "kind": "goods", "label": "کیسهٔ برنج", "texture": "goods-sack_rice", "panTexture": "goods-heap_rice", "nominalMass": 0.5, "trueMass": 0.45},
-    {"id": "yadollah-stone", "kind": "weight", "label": "سنگ نیم‌منیِ یدالله", "texture": "weight-stone_filed", "nominalMass": 0.5, "trueMass": 0.45, "knock": "solid"}
+    {
+      "id": "yadollah-rice",
+      "kind": "goods",
+      "label": "کیسهٔ برنج",
+      "texture": "goods-sack_rice",
+      "panTexture": "goods-heap_rice",
+      "nominalMass": 0.5,
+      "trueMass": 0.45
+    },
+    {
+      "id": "yadollah-stone",
+      "kind": "weight",
+      "label": "سنگ نیم‌منیِ یدالله",
+      "texture": "weight-stone_filed",
+      "nominalMass": 0.5,
+      "trueMass": 0.45,
+      "knock": "solid"
+    }
   ],
   "claim": "نیم من برنج طارم، کشیده با سنگ خودم. سنگ پدری است؛ قدیمی و نجیب.",
   "tell": "لبهٔ سنگ ساییده شده؛ در برابر سنگ رسمیِ نیم‌منی، کفهٔ او بالا می‌رود.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "یدالله", "line": "ساییده؟ خب... پدرم هم کمی ساییده بودش. خدا بیامرزدش."}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "یدالله",
+        "line": "ساییده؟ خب... پدرم هم کمی ساییده بودش. خدا بیامرزدش."
+      }
+    },
+    "reject": {}
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

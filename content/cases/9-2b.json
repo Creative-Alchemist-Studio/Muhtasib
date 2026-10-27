@@ -38,9 +38,6 @@
       "hidden": {
         "evidence": 1
       },
-      "flags": {
-        "nasrollahOrderedToSell": true
-      },
       "crier": [
         {
           "day": 10,
@@ -50,9 +47,6 @@
     },
     "approve": {
       "citation": true,
-      "flags": {
-        "grainIgnored": true
-      },
       "breadPrice": {
         "delta": 2,
         "days": 3
@@ -69,9 +63,6 @@
     },
     "reject": {
       "citation": true,
-      "flags": {
-        "grainIgnored": true
-      },
       "breadPrice": {
         "delta": 2,
         "days": 3

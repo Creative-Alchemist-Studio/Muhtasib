@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TUNING } from "./tuning";
-import { atBooth, atCase, rule } from "../test/play";
+import { atBooth, atCase, newCampaign, openBooth, reachCase, rule } from "../test/play";
 import type { CampaignEvent } from "./types";
 
 const ofType = <T extends CampaignEvent["type"]>(events: CampaignEvent[], type: T) =>
@@ -129,8 +129,13 @@ describe("Day 5: exchange riba and Reject with advice", () => {
     expect(ofType(rule(campaign, "approve"), "wageEarned")).toHaveLength(1);
   });
 
-  it("Mash Ghanbar's safflower bleeds at once in the bowl", () => {
-    const campaign = atCase(5, "5-1");
+  it("Mash Ghanbar, caught on Day 2, brings safflower that bleeds at once in the bowl", () => {
+    const campaign = newCampaign();
+    openBooth(campaign, 2);
+    reachCase(campaign, "2-1");
+    rule(campaign, "fine");
+    openBooth(campaign, 5);
+    reachCase(campaign, "5-1");
 
     expect(campaign.send({ type: "testInBowl", item: "ghanbar-safflower" })).toContainEqual(
       expect.objectContaining({ type: "bleed", profile: "fast" }),

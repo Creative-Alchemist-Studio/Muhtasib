@@ -2,36 +2,116 @@
   "id": "3-4",
   "title": "صاحبخانهٔ مهربان",
   "day": 3,
-  "visitor": {"name": "حاج صمد", "role": "صراف و قرض‌دهنده", "portrait": "haj-samad_smiling"},
-  "companion": {"name": "ناصر", "role": "خیاط جوان", "portrait": "naser-tailor"},
+  "visitor": {
+    "name": "حاج صمد",
+    "role": "صراف و قرض‌دهنده",
+    "portrait": "haj-samad_smiling"
+  },
+  "companion": {
+    "name": "ناصر",
+    "role": "خیاط جوان",
+    "portrait": "naser-tailor"
+  },
   "presents": [
     {
-      "id": "naser-deed", "kind": "document", "label": "قرض‌نامهٔ ناصر", "texture": "doc-loan-deed_samad",
+      "id": "naser-deed",
+      "kind": "document",
+      "label": "قرض‌نامهٔ ناصر",
+      "texture": "doc-loan-deed_samad",
       "heading": "قرض‌نامه",
-      "lines": ["قرض‌دهنده: حاج صمد", "قرض‌گیرنده: ناصرِ خیاط", "مبلغ قرض: ۴۰ شاهی", "بازپرداخت: ۴۰ شاهی، سه ماه پس از امروز"],
-      "clauses": [{"id": "margin", "margin": true, "text": "قرض‌گیرنده دکانش را در مدت قرض، ماهی یک شاهی به برادرزادهٔ قرض‌دهنده اجاره می‌دهد."}],
-      "seal": {"guild": "samad", "forged": false},
-      "parties": [{"id": "samad", "name": "حاج صمد"}, {"id": "naser", "name": "ناصرِ خیاط"}]
+      "lines": [
+        "قرض‌دهنده: حاج صمد",
+        "قرض‌گیرنده: ناصرِ خیاط",
+        "مبلغ قرض: ۴۰ شاهی",
+        "بازپرداخت: ۴۰ شاهی، سه ماه پس از امروز"
+      ],
+      "clauses": [
+        {
+          "id": "margin",
+          "margin": true,
+          "text": "قرض‌گیرنده دکانش را در مدت قرض، ماهی یک شاهی به برادرزادهٔ قرض‌دهنده اجاره می‌دهد."
+        }
+      ],
+      "seal": {
+        "guild": "samad",
+        "forged": false
+      },
+      "parties": [
+        {
+          "id": "samad",
+          "name": "حاج صمد"
+        },
+        {
+          "id": "naser",
+          "name": "ناصرِ خیاط"
+        }
+      ]
     }
   ],
   "claim": "قرض‌الحسنه است، میرزا. چهل می‌دهم، چهل می‌گیرم. یک شاهی هم سود نمی‌خواهم.",
   "tell": "بازپرداخت دقیق است، اما بندِ حاشیه سودی شرط‌شده است: اجارهٔ ارزانِ دکان.",
   "discrepancies": [
     {
-      "id": "samad-lease", "between": ["naser-deed#margin", "rule:loan-benefit"],
+      "id": "samad-lease",
+      "between": [
+        "naser-deed#margin",
+        "rule:loan-benefit"
+      ],
       "note": "اجارهٔ یک‌شاهیِ دکان، شرطِ قرض است.",
       "exchange": [
-        {"speaker": "ناصر", "line": "حاج‌آقا گفت این فقط یک لطف است به برادرزاده‌اش..."},
-        {"speaker": "حاج صمد", "line": "لطف است، میرزا. جوان‌ها باید کمک هم باشند، نه؟", "portrait": "haj-samad_smiling"},
-        {"speaker": "حاج صمد", "line": "قرض بی‌سود است. اجاره، اجاره است. دو کار جدا.", "portrait": "haj-samad_cold-smile"}
+        {
+          "speaker": "ناصر",
+          "line": "حاج‌آقا گفت این فقط یک لطف است به برادرزاده‌اش..."
+        },
+        {
+          "speaker": "حاج صمد",
+          "line": "لطف است، میرزا. جوان‌ها باید کمک هم باشند، نه؟",
+          "portrait": "haj-samad_smiling"
+        },
+        {
+          "speaker": "حاج صمد",
+          "line": "قرض بی‌سود است. اجاره، اجاره است. دو کار جدا.",
+          "portrait": "haj-samad_cold-smile"
+        }
       ]
     }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "reject": {"flags": {"samadRebuffed": true}, "reply": {"speaker": "حاج صمد", "line": "تازه‌کاری، میرزا. یک روز با هم چای می‌خوریم.", "portrait": "haj-samad_cold-smile"}},
-    "approve": {"hidden": {"bazaarTrust": -1}, "flags": {"naserLostShop": true}, "crier": [{"day": 6, "line": "دکانِ ناصرِ خیاط حالا پارچه‌های برادرزادهٔ حاج صمد را می‌فروشد. ناصر؟ در پستو برای مزد می‌دوزد."}]},
-    "fine": {"citation": true, "reply": {"speaker": "حاج صمد", "line": "جریمه؟ برای قرض‌الحسنه؟ دوستانم در دربار خواهند خندید.", "portrait": "haj-samad_displeased"}}
+    "reject": {
+      "flags": {
+        "samadRebuffed": true
+      },
+      "reply": {
+        "speaker": "حاج صمد",
+        "line": "تازه‌کاری، میرزا. یک روز با هم چای می‌خوریم.",
+        "portrait": "haj-samad_cold-smile"
+      }
+    },
+    "approve": {
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "crier": [
+        {
+          "day": 6,
+          "line": "دکانِ ناصرِ خیاط حالا پارچه‌های برادرزادهٔ حاج صمد را می‌فروشد. ناصر؟ در پستو برای مزد می‌دوزد."
+        }
+      ]
+    },
+    "fine": {
+      "citation": true,
+      "reply": {
+        "speaker": "حاج صمد",
+        "line": "جریمه؟ برای قرض‌الحسنه؟ دوستانم در دربار خواهند خندید.",
+        "portrait": "haj-samad_displeased"
+      }
+    }
   },
-  "fiqh": {"tag": "R3", "status": "pending review"}
+  "fiqh": {
+    "tag": "R3",
+    "status": "pending review"
+  }
 }

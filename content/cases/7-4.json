@@ -2,27 +2,87 @@
   "id": "7-4",
   "title": "قرض و خدمت",
   "day": 7,
-  "visitor": {"name": "میرزا جعفر", "role": "صراف", "portrait": "arch-moneychanger"},
-  "companion": {"name": "قاسم", "role": "باربر", "portrait": "arch-porter"},
+  "visitor": {
+    "name": "میرزا جعفر",
+    "role": "صراف",
+    "portrait": "arch-moneychanger"
+  },
+  "companion": {
+    "name": "قاسم",
+    "role": "باربر",
+    "portrait": "arch-porter"
+  },
   "presents": [
     {
-      "id": "jafar-service-deed", "kind": "document", "label": "قرض‌نامهٔ قاسم", "texture": "doc-loan-deed",
+      "id": "jafar-service-deed",
+      "kind": "document",
+      "label": "قرض‌نامهٔ قاسم",
+      "texture": "doc-loan-deed",
       "heading": "قرض‌نامه",
-      "lines": ["قرض‌دهنده: میرزا جعفرِ صراف", "قرض‌گیرنده: قاسمِ باربر", "مبلغ قرض: ۳۰ شاهی", "بازپرداخت: ۳۰ شاهی، سه ماهِ دیگر"],
-      "clauses": [{"id": "service", "margin": true, "text": "در مدت قرض، قرض‌گیرنده هر جمعه بارهای صراف را رایگان می‌برد."}],
-      "parties": [{"id": "jafar", "name": "میرزا جعفرِ صراف"}, {"id": "ghasem", "name": "قاسمِ باربر"}]
+      "lines": [
+        "قرض‌دهنده: میرزا جعفرِ صراف",
+        "قرض‌گیرنده: قاسمِ باربر",
+        "مبلغ قرض: ۳۰ شاهی",
+        "بازپرداخت: ۳۰ شاهی، سه ماهِ دیگر"
+      ],
+      "clauses": [
+        {
+          "id": "service",
+          "margin": true,
+          "text": "در مدت قرض، قرض‌گیرنده هر جمعه بارهای صراف را رایگان می‌برد."
+        }
+      ],
+      "parties": [
+        {
+          "id": "jafar",
+          "name": "میرزا جعفرِ صراف"
+        },
+        {
+          "id": "ghasem",
+          "name": "قاسمِ باربر"
+        }
+      ]
     }
   ],
   "claim": "این بار سی می‌دهم و سی می‌گیرم! یک شاهی هم بیشتر نه. یاد گرفتم، آقا.",
   "tell": "عدد برابر است، اما بارکشیِ رایگان سودی شرط‌شده است.",
   "discrepancies": [
-    {"id": "service-benefit", "between": ["jafar-service-deed#service", "rule:loan-benefit"], "note": "کارِ رایگان هم سود است.",
-     "exchange": [{"speaker": "میرزا جعفر", "line": "بارکشی که پول نیست، آقا!"}, {"speaker": "قاسم", "line": "هر جمعه... یعنی سه ماه بی‌مزد."}]}
+    {
+      "id": "service-benefit",
+      "between": [
+        "jafar-service-deed#service",
+        "rule:loan-benefit"
+      ],
+      "note": "کارِ رایگان هم سود است.",
+      "exchange": [
+        {
+          "speaker": "میرزا جعفر",
+          "line": "بارکشی که پول نیست، آقا!"
+        },
+        {
+          "speaker": "قاسم",
+          "line": "هر جمعه... یعنی سه ماه بی‌مزد."
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"citation": true}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "citation": true
+    },
+    "advice": {}
   },
-  "fiqh": {"tag": "R3", "status": "pending review"}
+  "fiqh": {
+    "tag": "R3",
+    "status": "pending review"
+  }
 }

@@ -2,22 +2,66 @@
   "id": "6-3",
   "title": "جایزهٔ سوارکار",
   "day": 6,
-  "visitor": {"name": "حاج نصرالله", "role": "عمده‌خرِ گندم", "portrait": "arch-wealthy-merchant"},
+  "visitor": {
+    "name": "حاج نصرالله",
+    "role": "عمده‌خرِ گندم",
+    "portrait": "arch-wealthy-merchant"
+  },
   "presents": [
-    {"id": "race-prize", "kind": "goods", "label": "زین‌پوش و جام نقره", "texture": "goods-prize_race", "nominalMass": 0.25, "trueMass": 0.25},
     {
-      "id": "race-notice", "kind": "document", "label": "اعلانِ اسب‌دوانی", "texture": "doc-race-notice",
+      "id": "race-prize",
+      "kind": "goods",
+      "label": "زین‌پوش و جام نقره",
+      "texture": "goods-prize_race",
+      "nominalMass": 0.25,
+      "trueMass": 0.25
+    },
+    {
+      "id": "race-notice",
+      "kind": "document",
+      "label": "اعلانِ اسب‌دوانی",
+      "texture": "doc-race-notice",
       "heading": "اسب‌دوانیِ میدان نقش جهان",
-      "lines": ["روز جمعه، پس از نماز ظهر", "از دروازهٔ دولت تا عالی‌قاپو"],
-      "clauses": [{"id": "prize", "text": "سوارکاری که نخست برسد، این زین‌پوش و جامِ نقره را از حاج نصرالله جایزه می‌گیرد."}],
-      "seal": {"guild": "qadi", "forged": false}
+      "lines": [
+        "روز جمعه، پس از نماز ظهر",
+        "از دروازهٔ دولت تا عالی‌قاپو"
+      ],
+      "clauses": [
+        {
+          "id": "prize",
+          "text": "سوارکاری که نخست برسد، این زین‌پوش و جامِ نقره را از حاج نصرالله جایزه می‌گیرد."
+        }
+      ],
+      "seal": {
+        "guild": "qadi",
+        "forged": false
+      }
     }
   ],
   "claim": "جایزه از جیبِ خودم است، برای برندهٔ اسب‌دوانی. شیخ مرتضی هم مُهرش کرده.",
-  "correctVerdicts": ["approve"],
+  "correctVerdicts": [
+    "approve"
+  ],
   "consequences": {
-    "reject": {"citation": true, "reply": {"speaker": "حاج نصرالله", "line": "جایزهٔ سوارکار را رد می‌کنید؟ پیغمبرِ خدا هم مسابقهٔ اسب گذاشته بود!"}},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "حاج نصرالله",
+        "line": "جایزهٔ سوارکار را رد می‌کنید؟ پیغمبرِ خدا هم مسابقهٔ اسب گذاشته بود!"
+      }
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "advice": {
+      "citation": true
+    }
   },
-  "fiqh": {"tag": "R7", "status": "pending review"}
+  "fiqh": {
+    "tag": "R7",
+    "status": "pending review"
+  }
 }

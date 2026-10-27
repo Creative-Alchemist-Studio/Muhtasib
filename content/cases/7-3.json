@@ -2,18 +2,60 @@
   "id": "7-3",
   "title": "ترازوی کجِ دوباره",
   "day": 7,
-  "visitor": {"name": "صفرعلی", "role": "گندم‌فروش دوره‌گرد", "portrait": "arch-farmer"},
+  "visitor": {
+    "name": "صفرعلی",
+    "role": "گندم‌فروش دوره‌گرد",
+    "portrait": "arch-farmer"
+  },
   "presents": [
-    {"id": "safar-new-stone", "kind": "weight", "label": "سنگ نیم‌منیِ صفرعلی", "texture": "weight-stone", "nominalMass": 0.5, "trueMass": 0.5, "knock": "solid", "startsOn": "left"},
-    {"id": "safar-barley", "kind": "goods", "label": "کیسهٔ جو", "texture": "goods-sack_barley", "panTexture": "goods-heap_barley", "nominalMass": 0.5, "trueMass": 0.46, "startsOn": "right"}
+    {
+      "id": "safar-new-stone",
+      "kind": "weight",
+      "label": "سنگ نیم‌منیِ صفرعلی",
+      "texture": "weight-stone",
+      "nominalMass": 0.5,
+      "trueMass": 0.5,
+      "knock": "solid",
+      "startsOn": "left"
+    },
+    {
+      "id": "safar-barley",
+      "kind": "goods",
+      "label": "کیسهٔ جو",
+      "texture": "goods-sack_barley",
+      "panTexture": "goods-heap_barley",
+      "nominalMass": 0.5,
+      "trueMass": 0.46,
+      "startsOn": "right"
+    }
   ],
   "claim": "ترازوی تازه خریدم، آقا! این یکی از خودِ مسگرخانه است. ببینید، صافِ صاف.",
   "tell": "این بار بازوی راست بلندتر است و جو را در کفهٔ راست گذاشته. جابه‌جایی رازش را فاش می‌کند.",
-  "scale": {"leftArm": 1, "rightArm": 1.09},
-  "correctVerdicts": ["fine"],
-  "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "صفرعلی", "line": "این یکی را هم خر زده؟ باید خرم را عوض کنم."}}
+  "scale": {
+    "leftArm": 1,
+    "rightArm": 1.09
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "correctVerdicts": [
+    "fine"
+  ],
+  "consequences": {
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "صفرعلی",
+        "line": "این یکی را هم خر زده؟ باید خرم را عوض کنم."
+      }
+    },
+    "reject": {},
+    "advice": {}
+  },
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

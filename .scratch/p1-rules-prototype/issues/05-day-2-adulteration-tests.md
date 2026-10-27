@@ -16,3 +16,4 @@
 ## Comments
 
 - 2026-10-27 — Implemented. Day 2 has six cases (Case 2-1, Robab's milk, honest ghee, the foreign-saffron twist, a genuine-looking dyed saffron, and a hollow-stone reprise). The bleed is drawn as slow curling wisps vs. an instant filled cloud, the drop as a round bead vs. a spreading smear, each with a caption, then the generated end frame fades in.
+- 2026-10-27 — Mash Ghanbar now returns on Day 5 changed by how Day 2 went: caught, he tries safflower (5-1); let off, he brings twice the same dyed saffron (5-1b).

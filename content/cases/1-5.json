@@ -2,16 +2,44 @@
   "id": "1-5",
   "title": "جوِ کاروان",
   "day": 1,
-  "visitor": {"name": "رمضان", "role": "جوفروش", "portrait": "arch-caravan-driver"},
+  "visitor": {
+    "name": "رمضان",
+    "role": "جوفروش",
+    "portrait": "arch-caravan-driver"
+  },
   "presents": [
-    {"id": "ramazan-barley", "kind": "goods", "label": "کیسهٔ جو، یک من و نیم", "texture": "goods-sack_barley", "panTexture": "goods-heap_barley", "nominalMass": 1.5, "trueMass": 1.38}
+    {
+      "id": "ramazan-barley",
+      "kind": "goods",
+      "label": "کیسهٔ جو، یک من و نیم",
+      "texture": "goods-sack_barley",
+      "panTexture": "goods-heap_barley",
+      "nominalMass": 1.5,
+      "trueMass": 1.38
+    }
   ],
   "claim": "یک من و نیم جو، از کاروان امروز صبح. همین الان در کاروانسرا کشیدندش.",
   "tell": "در برابر سنگ یک‌منی و نیم‌منیِ رسمی، کیسه سبک‌تر است.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "رمضان", "line": "لابد شترها خورده‌اند! باشد، باشد، جریمه را می‌دهم."}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "رمضان",
+        "line": "لابد شترها خورده‌اند! باشد، باشد، جریمه را می‌دهم."
+      }
+    },
+    "reject": {}
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

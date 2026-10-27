@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { canInspectWarehouse, hasTool, notebookHere, openQuestions } from "../core/affordances";
 import { TUNING } from "../core/tuning";
 import type { Action, CampaignEvent, DeskItem, Pan, Tool, Verdict } from "../core/types";
 import { STRINGS } from "../strings/fa";
@@ -85,7 +86,7 @@ export class BoothScene extends Phaser.Scene {
   }
 
   private has(tool: Tool) {
-    return this.campaign.state.unlocked.tools.includes(tool);
+    return hasTool(this.campaign.state, tool);
   }
 
   create() {
@@ -203,7 +204,7 @@ export class BoothScene extends Phaser.Scene {
       });
     }
     if (this.has("drawer")) {
-      const notebookDay = !!this.content.days[this.campaign.state.day]?.notebook;
+      const notebookDay = notebookHere(this.content, this.campaign.state);
       const key = this.campaign.state.notebook !== "hidden" ? "drawer_hidden-compartment" : "drawer_closed";
       this.drawer = this.add.image(DRAWER.x, DRAWER.y, key).setDisplaySize(300, 110).setDepth(4.5);
       if (notebookDay) {
@@ -293,8 +294,7 @@ export class BoothScene extends Phaser.Scene {
   private readDocument(id: string) {
     const item = this.deskItem(id);
     if (!item) return;
-    const def = this.content.cases[this.campaign.state.currentCase?.id ?? ""];
-    const warrant = def?.warehouse && this.has("warrant") ? { label: STRINGS.executeWarrant, onClick: () => this.inspectWarehouse() } : undefined;
+    const warrant = canInspectWarehouse(this.content, this.campaign.state) ? { label: STRINGS.executeWarrant, onClick: () => this.inspectWarehouse() } : undefined;
     this.openOverlay(openDocument(this, item as DeskItem, this.picker(), warrant));
   }
 
@@ -573,12 +573,7 @@ export class BoothScene extends Phaser.Scene {
   private drawAskButtons() {
     this.askButtons.forEach((b) => b.destroy());
     this.askButtons = [];
-    const state = this.campaign.state;
-    const def = this.content.cases[state.currentCase?.id ?? ""];
-    const open = (def?.discrepancies ?? []).filter(
-      (d) => d.exchange?.length && state.revealed.includes(d.id) && !state.questioned.includes(d.id),
-    );
-    open.forEach((d, i) => {
+    openQuestions(this.content, this.campaign.state).forEach((d, i) => {
       const b = button(this, 330, 90 + i * 70, `${STRINGS.ask}: ${d.note}`, () => {
         this.send({ type: "question", discrepancy: d.id });
         this.drawAskButtons();

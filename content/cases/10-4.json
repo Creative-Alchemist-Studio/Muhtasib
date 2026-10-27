@@ -2,28 +2,94 @@
   "id": "10-4",
   "title": "کلیدِ دکان",
   "day": 10,
-  "visitor": {"name": "میرزا جعفر", "role": "صراف", "portrait": "arch-moneychanger"},
-  "companion": {"name": "رحمان", "role": "نجار", "portrait": "arch-craftswoman"},
+  "visitor": {
+    "name": "میرزا جعفر",
+    "role": "صراف",
+    "portrait": "arch-moneychanger"
+  },
+  "companion": {
+    "name": "رحمان",
+    "role": "نجار",
+    "portrait": "arch-craftswoman"
+  },
   "presents": [
-    {"id": "rahman-key", "kind": "goods", "label": "کلیدِ دکانِ نجاری", "texture": "goods-key_shop", "nominalMass": 0.125, "trueMass": 0.125},
     {
-      "id": "key-deed", "kind": "document", "label": "قرض‌نامهٔ نجار", "texture": "doc-loan-deed",
+      "id": "rahman-key",
+      "kind": "goods",
+      "label": "کلیدِ دکانِ نجاری",
+      "texture": "goods-key_shop",
+      "nominalMass": 0.125,
+      "trueMass": 0.125
+    },
+    {
+      "id": "key-deed",
+      "kind": "document",
+      "label": "قرض‌نامهٔ نجار",
+      "texture": "doc-loan-deed",
       "heading": "قرض‌نامه",
-      "lines": ["قرض‌دهنده: میرزا جعفرِ صراف", "قرض‌گیرنده: رحمانِ نجار", "مبلغ قرض: ۵۰ شاهی", "بازپرداخت: ۵۰ شاهی"],
-      "clauses": [{"id": "key", "margin": true, "text": "تا بازپرداخت، کلیدِ دکان نزدِ قرض‌دهنده است و او شب‌ها انبارِ خود را آنجا می‌گذارد."}],
-      "parties": [{"id": "jafar", "name": "میرزا جعفرِ صراف"}, {"id": "rahman", "name": "رحمانِ نجار"}]
+      "lines": [
+        "قرض‌دهنده: میرزا جعفرِ صراف",
+        "قرض‌گیرنده: رحمانِ نجار",
+        "مبلغ قرض: ۵۰ شاهی",
+        "بازپرداخت: ۵۰ شاهی"
+      ],
+      "clauses": [
+        {
+          "id": "key",
+          "margin": true,
+          "text": "تا بازپرداخت، کلیدِ دکان نزدِ قرض‌دهنده است و او شب‌ها انبارِ خود را آنجا می‌گذارد."
+        }
+      ],
+      "parties": [
+        {
+          "id": "jafar",
+          "name": "میرزا جعفرِ صراف"
+        },
+        {
+          "id": "rahman",
+          "name": "رحمانِ نجار"
+        }
+      ]
     }
   ],
   "claim": "پنجاه می‌دهم، پنجاه می‌گیرم. کلید فقط برای امنیت است!",
   "tell": "انبار کردنِ رایگان در دکانِ قرض‌گیرنده، سودِ شرط‌شده است.",
   "discrepancies": [
-    {"id": "key-benefit", "between": ["key-deed#key", "rule:loan-benefit"], "note": "انبارِ رایگانِ شبانه، سودی شرط‌شده است.",
-     "exchange": [{"speaker": "میرزا جعفر", "line": "امنیت است، آقا! امنیتِ پولِ من."}]}
+    {
+      "id": "key-benefit",
+      "between": [
+        "key-deed#key",
+        "rule:loan-benefit"
+      ],
+      "note": "انبارِ رایگانِ شبانه، سودی شرط‌شده است.",
+      "exchange": [
+        {
+          "speaker": "میرزا جعفر",
+          "line": "امنیت است، آقا! امنیتِ پولِ من."
+        }
+      ]
+    }
   ],
-  "correctVerdicts": ["reject"],
+  "correctVerdicts": [
+    "reject"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"citation": true}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "citation": true
+    },
+    "advice": {},
+    "order-to-sell": {
+      "citation": true
+    }
   },
-  "fiqh": {"tag": "R3", "status": "pending review"}
+  "fiqh": {
+    "tag": "R3",
+    "status": "pending review"
+  }
 }

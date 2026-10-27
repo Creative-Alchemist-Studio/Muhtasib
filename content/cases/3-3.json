@@ -2,17 +2,62 @@
   "id": "3-3",
   "title": "ترازوی درست",
   "day": 3,
-  "visitor": {"name": "بی‌بی گلین", "role": "سبزی‌فروش", "portrait": "arch-herb-seller"},
+  "visitor": {
+    "name": "بی‌بی گلین",
+    "role": "سبزی‌فروش",
+    "portrait": "arch-herb-seller"
+  },
   "presents": [
-    {"id": "golin-barley", "kind": "goods", "label": "کیسهٔ جو", "texture": "goods-sack_barley", "panTexture": "goods-heap_barley", "nominalMass": 0.5, "trueMass": 0.5, "startsOn": "left"},
-    {"id": "golin-stone", "kind": "weight", "label": "سنگ نیم‌منیِ بی‌بی گلین", "texture": "weight-stone", "nominalMass": 0.5, "trueMass": 0.5, "knock": "solid", "startsOn": "right"}
+    {
+      "id": "golin-barley",
+      "kind": "goods",
+      "label": "کیسهٔ جو",
+      "texture": "goods-sack_barley",
+      "panTexture": "goods-heap_barley",
+      "nominalMass": 0.5,
+      "trueMass": 0.5,
+      "startsOn": "left"
+    },
+    {
+      "id": "golin-stone",
+      "kind": "weight",
+      "label": "سنگ نیم‌منیِ بی‌بی گلین",
+      "texture": "weight-stone",
+      "nominalMass": 0.5,
+      "trueMass": 0.5,
+      "knock": "solid",
+      "startsOn": "right"
+    }
   ],
   "claim": "ترازوی شوهر خدابیامرزم است. هر چه می‌خواهی امتحانش کن، پسرم؛ من وقت دارم.",
-  "scale": {"leftArm": 1, "rightArm": 1},
-  "correctVerdicts": ["approve"],
-  "consequences": {
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "بی‌بی گلین", "line": "جریمه؟ ترازوی من از دلِ تو صاف‌تر است، پسرم."}},
-    "reject": {"citation": true, "reply": {"speaker": "بی‌بی گلین", "line": "عیبی ندارد. فردا هم می‌آیم، پس‌فردا هم."}}
+  "scale": {
+    "leftArm": 1,
+    "rightArm": 1
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "correctVerdicts": [
+    "approve"
+  ],
+  "consequences": {
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "reply": {
+        "speaker": "بی‌بی گلین",
+        "line": "جریمه؟ ترازوی من از دلِ تو صاف‌تر است، پسرم."
+      }
+    },
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "بی‌بی گلین",
+        "line": "عیبی ندارد. فردا هم می‌آیم، پس‌فردا هم."
+      }
+    }
+  },
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

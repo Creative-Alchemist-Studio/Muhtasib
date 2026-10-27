@@ -2,24 +2,89 @@
   "id": "10-5",
   "title": "سپاسِ نجار",
   "day": 10,
-  "visitor": {"name": "اوستا حمید", "role": "مسگر پیر", "portrait": "ostad-hamid_neutral"},
-  "companion": {"name": "مریم", "role": "مادر جوان", "portrait": "arch-young-mother"},
+  "visitor": {
+    "name": "اوستا حمید",
+    "role": "مسگر پیر",
+    "portrait": "ostad-hamid_neutral"
+  },
+  "companion": {
+    "name": "مریم",
+    "role": "مادر جوان",
+    "portrait": "arch-young-mother"
+  },
   "presents": [
     {
-      "id": "maryam-deed", "kind": "document", "label": "قرض‌نامهٔ مریم", "texture": "doc-loan-deed",
+      "id": "maryam-deed",
+      "kind": "document",
+      "label": "قرض‌نامهٔ مریم",
+      "texture": "doc-loan-deed",
       "heading": "قرض‌نامه",
-      "lines": ["قرض‌دهنده: اوستا حمیدِ مسگر", "قرض‌گیرنده: مریم، همسرِ رحمانِ نجار", "مبلغ قرض: ۲۰ شاهی", "بازپرداخت: ۲۰ شاهی، هر وقت توانست"],
-      "clauses": [{"id": "repay", "text": "امروز ۲۰ شاهی بازپس داده شد، و مریم یک کاسهٔ مسیِ کوچک هم از سرِ لطف آورد."}],
-      "seal": {"guild": "guild-copper", "forged": false},
-      "parties": [{"id": "hamid", "name": "اوستا حمیدِ مسگر"}, {"id": "maryam", "name": "مریم"}]
+      "lines": [
+        "قرض‌دهنده: اوستا حمیدِ مسگر",
+        "قرض‌گیرنده: مریم، همسرِ رحمانِ نجار",
+        "مبلغ قرض: ۲۰ شاهی",
+        "بازپرداخت: ۲۰ شاهی، هر وقت توانست"
+      ],
+      "clauses": [
+        {
+          "id": "repay",
+          "text": "امروز ۲۰ شاهی بازپس داده شد، و مریم یک کاسهٔ مسیِ کوچک هم از سرِ لطف آورد."
+        }
+      ],
+      "seal": {
+        "guild": "guild-copper",
+        "forged": false
+      },
+      "parties": [
+        {
+          "id": "hamid",
+          "name": "اوستا حمیدِ مسگر"
+        },
+        {
+          "id": "maryam",
+          "name": "مریم"
+        }
+      ]
     }
   ],
   "claim": "قرضِ همان روز است، محتسب. پسش داد، با یک کاسه. من چیزی نخواسته بودم.",
-  "correctVerdicts": ["approve"],
+  "correctVerdicts": [
+    "approve"
+  ],
   "consequences": {
-    "approve": {"reply": {"speaker": "اوستا حمید", "line": "ده روز پیش این را رد می‌کردی. حالا ببین.", "portrait": "ostad-hamid_approving"}},
-    "reject": {"citation": true, "reply": {"speaker": "اوستا حمید", "line": "باز هم؟ سپاسگزاری جرم نیست، محتسب.", "portrait": "ostad-hamid_disappointed"}},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+    "approve": {
+      "reply": {
+        "speaker": "اوستا حمید",
+        "line": "ده روز پیش این را رد می‌کردی. حالا ببین.",
+        "portrait": "ostad-hamid_approving"
+      }
+    },
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "اوستا حمید",
+        "line": "باز هم؟ سپاسگزاری جرم نیست، محتسب.",
+        "portrait": "ostad-hamid_disappointed"
+      }
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "advice": {
+      "citation": true
+    },
+    "order-to-sell": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    }
   },
-  "fiqh": {"tag": "R4", "status": "pending review"}
+  "fiqh": {
+    "tag": "R4",
+    "status": "pending review"
+  }
 }

@@ -2,24 +2,80 @@
   "id": "5-4",
   "title": "تخم‌مرغ به شمار",
   "day": 5,
-  "visitor": {"name": "گل‌بانو", "role": "روستایی", "portrait": "arch-egg-seller"},
-  "companion": {"name": "سکینه", "role": "همسایه", "portrait": "arch-young-mother"},
+  "visitor": {
+    "name": "گل‌بانو",
+    "role": "روستایی",
+    "portrait": "arch-egg-seller"
+  },
+  "companion": {
+    "name": "سکینه",
+    "role": "همسایه",
+    "portrait": "arch-young-mother"
+  },
   "presents": [
-    {"id": "golbanoo-eggs", "kind": "goods", "label": "سبد تخم‌مرغ", "texture": "goods-basket_eggs", "nominalMass": 0.5, "trueMass": 0.5},
     {
-      "id": "eggs-deed", "kind": "document", "label": "سند مبادلهٔ تخم‌مرغ", "texture": "doc-receipt",
+      "id": "golbanoo-eggs",
+      "kind": "goods",
+      "label": "سبد تخم‌مرغ",
+      "texture": "goods-basket_eggs",
+      "nominalMass": 0.5,
+      "trueMass": 0.5
+    },
+    {
+      "id": "eggs-deed",
+      "kind": "document",
+      "label": "سند مبادلهٔ تخم‌مرغ",
+      "texture": "doc-receipt",
       "heading": "مبادله",
-      "lines": ["گل‌بانو و سکینه، همسایه"],
-      "clauses": [{"id": "terms", "text": "ده تخم‌مرغِ درشت در برابر دوازده تخم‌مرغِ ریز."}],
-      "parties": [{"id": "golbanoo", "name": "گل‌بانو"}, {"id": "sakineh", "name": "سکینه"}]
+      "lines": [
+        "گل‌بانو و سکینه، همسایه"
+      ],
+      "clauses": [
+        {
+          "id": "terms",
+          "text": "ده تخم‌مرغِ درشت در برابر دوازده تخم‌مرغِ ریز."
+        }
+      ],
+      "parties": [
+        {
+          "id": "golbanoo",
+          "name": "گل‌بانو"
+        },
+        {
+          "id": "sakineh",
+          "name": "سکینه"
+        }
+      ]
     }
   ],
   "claim": "مرغ‌های من درشت می‌گذارند، مالِ سکینه ریز. ده تا می‌دهم، دوازده تا می‌گیرم.",
-  "correctVerdicts": ["approve"],
+  "correctVerdicts": [
+    "approve"
+  ],
   "consequences": {
-    "reject": {"citation": true, "reply": {"speaker": "گل‌بانو", "line": "تخم‌مرغ را که کسی نمی‌کشد، آقا! می‌شمارند."}},
-    "advice": {"citation": true, "reply": {"speaker": "گل‌بانو", "line": "بفروشم و بخرم؟ برای دو تا تخم‌مرغ؟"}},
-    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+    "reject": {
+      "citation": true,
+      "reply": {
+        "speaker": "گل‌بانو",
+        "line": "تخم‌مرغ را که کسی نمی‌کشد، آقا! می‌شمارند."
+      }
+    },
+    "advice": {
+      "citation": true,
+      "reply": {
+        "speaker": "گل‌بانو",
+        "line": "بفروشم و بخرم؟ برای دو تا تخم‌مرغ؟"
+      }
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    }
   },
-  "fiqh": {"tag": "R5", "status": "pending review"}
+  "fiqh": {
+    "tag": "R5",
+    "status": "pending review"
+  }
 }

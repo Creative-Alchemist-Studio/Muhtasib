@@ -2,18 +2,61 @@
   "id": "10-1",
   "title": "سنگِ آشنا",
   "day": 10,
-  "visitor": {"name": "قاسم", "role": "باربر", "portrait": "arch-porter"},
+  "visitor": {
+    "name": "قاسم",
+    "role": "باربر",
+    "portrait": "arch-porter"
+  },
   "presents": [
-    {"id": "ghasem-rice", "kind": "goods", "label": "کیسهٔ برنج", "texture": "goods-sack_rice", "panTexture": "goods-heap_rice", "nominalMass": 1, "trueMass": 0.93},
-    {"id": "ghasem-stone", "kind": "weight", "label": "سنگ یک‌منیِ قاسم", "texture": "weight-stone", "nominalMass": 1, "trueMass": 0.93, "knock": "hollow",
-     "detail": {"texture": "weight-stone_hollow-detail", "note": "درزِ بتونه‌شده دورِ سنگ: تویش خالی است."}}
+    {
+      "id": "ghasem-rice",
+      "kind": "goods",
+      "label": "کیسهٔ برنج",
+      "texture": "goods-sack_rice",
+      "panTexture": "goods-heap_rice",
+      "nominalMass": 1,
+      "trueMass": 0.93
+    },
+    {
+      "id": "ghasem-stone",
+      "kind": "weight",
+      "label": "سنگ یک‌منیِ قاسم",
+      "texture": "weight-stone",
+      "nominalMass": 1,
+      "trueMass": 0.93,
+      "knock": "hollow",
+      "detail": {
+        "texture": "weight-stone_hollow-detail",
+        "note": "درزِ بتونه‌شده دورِ سنگ: تویش خالی است."
+      }
+    }
   ],
   "claim": "سنگ را از عباسِ بقال خریدم، ارزان. برنجم یک من تمام است.",
   "tell": "سنگِ توخالیِ عباس دست‌به‌دست شده: سبک است و صدای توخالی می‌دهد.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
-    "fine": {"reply": {"speaker": "قاسم", "line": "عباس! می‌دانستم چیزی‌اش هست که این‌قدر ارزان داد."}}
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    },
+    "fine": {
+      "reply": {
+        "speaker": "قاسم",
+        "line": "عباس! می‌دانستم چیزی‌اش هست که این‌قدر ارزان داد."
+      }
+    },
+    "reject": {},
+    "advice": {},
+    "order-to-sell": {
+      "citation": true
+    }
   },
-  "fiqh": {"tag": "R1", "status": "pending review"}
+  "fiqh": {
+    "tag": "R1",
+    "status": "pending review"
+  }
 }

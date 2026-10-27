@@ -2,17 +2,64 @@
   "id": "2-1",
   "title": "رشته‌های طلاییِ مش‌قنبر",
   "day": 2,
-  "visitor": {"name": "مش‌قنبر", "role": "زعفران‌فروش", "portrait": "mash-ghanbar_neutral"},
+  "visitor": {
+    "name": "مش‌قنبر",
+    "role": "زعفران‌فروش",
+    "portrait": "mash-ghanbar_neutral"
+  },
   "presents": [
-    {"id": "ghanbar-saffron", "kind": "goods", "label": "زعفرانِ مش‌قنبر", "texture": "goods-jar_saffron-ghanbar", "panTexture": "goods-saffron_dyed", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "fast"}
+    {
+      "id": "ghanbar-saffron",
+      "kind": "goods",
+      "label": "زعفرانِ مش‌قنبر",
+      "texture": "goods-jar_saffron-ghanbar",
+      "panTexture": "goods-saffron_dyed",
+      "nominalMass": 0.125,
+      "trueMass": 0.125,
+      "bleed": "fast"
+    }
   ],
   "claim": "از قائنات! خاله‌ام زیر نور ماه چیده. برای تک‌تکِ گل‌ها آواز می‌خواند.",
   "tell": "در کاسهٔ آب، رشته‌ها یک‌باره ابری سرخ پس می‌دهند و خودشان بی‌رنگ می‌شوند.",
-  "correctVerdicts": ["fine"],
+  "correctVerdicts": [
+    "fine"
+  ],
   "consequences": {
-    "fine": {"flags": {"ghanbarCaught": true}, "reply": {"speaker": "مش‌قنبر", "line": "خاله‌ام دلش می‌شکند. او تا حالا هیچ‌وقت اشتباه نکرده بود!", "portrait": "mash-ghanbar_caught"}},
-    "reject": {"flags": {"ghanbarCaught": true}, "reply": {"speaker": "مش‌قنبر", "line": "خاله‌ام دلش می‌شکند. او تا حالا هیچ‌وقت اشتباه نکرده بود!", "portrait": "mash-ghanbar_indignant"}},
-    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 3, "line": "پلوی عروسیِ محلهٔ جلفا سرخ شد، ولی بوی زعفران نداد! مهمان‌ها هنوز دنبال مش‌قنبرند."}]}
+    "fine": {
+      "flags": {
+        "ghanbarCaught": true
+      },
+      "reply": {
+        "speaker": "مش‌قنبر",
+        "line": "خاله‌ام دلش می‌شکند. او تا حالا هیچ‌وقت اشتباه نکرده بود!",
+        "portrait": "mash-ghanbar_caught"
+      }
+    },
+    "reject": {
+      "flags": {
+        "ghanbarCaught": true
+      },
+      "reply": {
+        "speaker": "مش‌قنبر",
+        "line": "خاله‌ام دلش می‌شکند. او تا حالا هیچ‌وقت اشتباه نکرده بود!",
+        "portrait": "mash-ghanbar_indignant"
+      }
+    },
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      },
+      "crier": [
+        {
+          "day": 3,
+          "line": "پلوی عروسیِ محلهٔ جلفا سرخ شد، ولی بوی زعفران نداد! مهمان‌ها هنوز دنبال مش‌قنبرند."
+        }
+      ]
+    }
   },
-  "fiqh": {"tag": "R2", "status": "pending review"}
+  "fiqh": {
+    "tag": "R2",
+    "status": "pending review"
+  }
 }

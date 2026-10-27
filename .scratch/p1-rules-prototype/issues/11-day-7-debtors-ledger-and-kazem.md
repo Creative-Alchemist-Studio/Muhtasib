@@ -15,3 +15,4 @@
 ## Comments
 
 - 2026-10-27 — Implemented. The GDD puts the clause-less variant of Case 7-2 on Day 15; P1 has no Day 15, so it appears on Day 10 as Case 10-3 (Haj Samad and Naser), where Refer to qadi is correct. Ledger names are evidence ids (`ledger:<party>`) for compare mode, and the ledger lists every name seen since Day 1.
+- 2026-10-27 — If the Day 7 buyback is approved, Kazem comes back on Day 10 (10-4b) with a new loan from Haj Samad whose clause makes his kiln work for free; otherwise Day 10 has Mirza Jafar's key loan (10-4).

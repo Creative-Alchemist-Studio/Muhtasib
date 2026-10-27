@@ -1,0 +1,35 @@
+{
+  "id": "10-4b",
+  "title": "کورهٔ کاظم",
+  "day": 10,
+  "visitor": {"name": "حاج صمد", "role": "صراف و قرض‌دهنده", "portrait": "haj-samad_smiling"},
+  "companion": {"name": "کاظم", "role": "کوزه‌گر، برادرزنِ یوسف", "portrait": "kazem_ashamed"},
+  "presents": [
+    {
+      "id": "kiln-deed", "kind": "document", "label": "قرض‌نامهٔ کاظم", "texture": "doc-loan-deed_samad",
+      "heading": "قرض‌نامه",
+      "lines": ["قرض‌دهنده: حاج صمد", "قرض‌گیرنده: کاظمِ کوزه‌گر", "مبلغ قرض: ۲۰ شاهی، برای قسطِ پارچه", "بازپرداخت: ۲۰ شاهی، دو ماهِ دیگر"],
+      "clauses": [{"id": "kiln", "margin": true, "text": "در مدت قرض، کورهٔ قرض‌گیرنده کوزه‌های برادرزادهٔ قرض‌دهنده را رایگان می‌پزد."}],
+      "seal": {"guild": "samad", "forged": false},
+      "parties": [{"id": "samad", "name": "حاج صمد"}, {"id": "kazem", "name": "کاظمِ کوزه‌گر"}]
+    }
+  ],
+  "claim": "کاظم قسطش را نمی‌تواند بدهد، میرزا؛ من هم دست رد به سینه‌اش نمی‌زنم. بیست شاهی دیگر، بی‌یک شاهی سود.",
+  "tell": "بدهیِ پارچهٔ روز هفتم حالا قرضی تازه زاییده؛ کوره‌پزیِ رایگان سودی شرط‌شده است.",
+  "discrepancies": [
+    {"id": "kiln-benefit", "between": ["kiln-deed#kiln", "rule:loan-benefit"], "note": "کوره‌پزیِ رایگان، سودِ شرط‌شدهٔ قرض است.",
+     "exchange": [
+       {"speaker": "کاظم", "line": "یوسف، اگر امضا نکنم، فردا کوره‌ام را می‌برند.", "portrait": "kazem_pleading"},
+       {"speaker": "حاج صمد", "line": "کمکِ فامیلی است، میرزا. شما که برادرزنِ خودتان را می‌شناسید.", "portrait": "haj-samad_cold-smile"}
+     ]}
+  ],
+  "correctVerdicts": ["reject"],
+  "consequences": {
+    "reject": {"reply": {"speaker": "کاظم", "line": "رد کردی؟ خدایا... شاید هم بهتر شد. دیگر به او بدهکارتر نمی‌شوم.", "portrait": "kazem_relieved"}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
+    "fine": {"citation": true},
+    "advice": {},
+    "order-to-sell": {"citation": true}
+  },
+  "fiqh": {"tag": "R3", "status": "pending review"}
+}

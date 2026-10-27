@@ -45,16 +45,10 @@
       "hidden": {
         "evidence": 1,
         "standing": -1
-      },
-      "flags": {
-        "palaceGranaryOpened": true
       }
     },
     "approve": {
       "citation": true,
-      "flags": {
-        "grainIgnored": true
-      },
       "breadPrice": {
         "delta": 2,
         "days": 3
@@ -62,13 +56,13 @@
     },
     "reject": {
       "citation": true,
-      "flags": {
-        "grainIgnored": true
-      },
       "breadPrice": {
         "delta": 2,
         "days": 3
       }
+    },
+    "fine": {
+      "citation": true
     }
   },
   "fiqh": {

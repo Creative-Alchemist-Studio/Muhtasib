@@ -1,4 +1,5 @@
 import { ASSET_MANIFEST } from "../assets/manifest";
+import { verdictsForCase } from "../core/affordances";
 import { TUNING } from "../core/tuning";
 import { TOOL_UNLOCK_DAY, VERDICT_UNLOCK_DAY } from "../core/unlocks";
 import type { Action, CaseDef, Content, DayDef, ItemDef, RuleDef, Tool, Verdict } from "../core/types";
@@ -92,8 +93,29 @@ export function parseContent(raw: RawContent): Content {
     }
   }
 
+  checkStoryFlags(cases, days, errors);
+
   if (errors.length > 0) throw new Error(`Invalid content:\n${errors.join("\n")}`);
   return { cases, days, officialWeights: weights as ItemDef[], rules: ruleDefs };
+}
+
+/** A story flag must be both set by some verdict and read by some day, or it does nothing. */
+function checkStoryFlags(cases: Record<string, CaseDef>, days: Record<number, DayDef>, errors: string[]) {
+  const set = new Map<string, string>();
+  for (const c of Object.values(cases)) {
+    for (const consequence of Object.values(c.consequences)) {
+      for (const flag of Object.keys(consequence?.flags ?? {})) set.set(flag, c.id);
+    }
+  }
+  const read = new Map<string, number>();
+  for (const d of Object.values(days)) {
+    for (const slot of [...d.visitors, ...(d.crier ?? [])]) {
+      if (typeof slot === "string") continue;
+      for (const flag of [slot.ifFlag, slot.unlessFlag]) if (flag) read.set(flag, d.day);
+    }
+  }
+  for (const [flag, caseId] of set) if (!read.has(flag)) errors.push(`case ${caseId}: story flag ${flag} is never read by a day`);
+  for (const [flag, day] of read) if (!set.has(flag)) errors.push(`day ${day}: story flag ${flag} is never set by a case`);
 }
 
 function checkDay(d: unknown, ruleDefs: Record<string, RuleDef>, errors: string[]): d is DayDef {
@@ -106,13 +128,15 @@ function checkDay(d: unknown, ruleDefs: Record<string, RuleDef>, errors: string[
   for (const slot of d.visitors) {
     const ok =
       typeof slot === "string" ||
-      (isRecord(slot) &&
-        typeof slot.case === "string" &&
-        (slot.ifFlag === undefined || typeof slot.ifFlag === "string") &&
-        (slot.unlessFlag === undefined || typeof slot.unlessFlag === "string"));
+      (isRecord(slot) && typeof slot.case === "string" && isConditional(slot));
     if (!ok) errors.push(`${where}: a visitor is a case id or { case, ifFlag?, unlessFlag? }`);
   }
-  if (d.crier !== undefined && !isStringList(d.crier)) errors.push(`${where}: crier must be a list of lines`);
+  if (d.crier !== undefined) {
+    const ok =
+      Array.isArray(d.crier) &&
+      d.crier.every((slot: unknown) => typeof slot === "string" || (isRecord(slot) && typeof slot.line === "string" && isConditional(slot)));
+    if (!ok) errors.push(`${where}: a Crier line is text or { line, ifFlag?, unlessFlag? }`);
+  }
   if (d.decrees !== undefined && !isStringList(d.decrees)) errors.push(`${where}: decrees must be a list of rule ids`);
   for (const rule of isStringList(d.decrees) ? d.decrees : []) {
     if (!ruleDefs[rule]) errors.push(`${where}: decrees unknown rule ${rule}`);
@@ -253,6 +277,15 @@ function checkCase(c: unknown, where: string, ctx: CaseContext, errors: string[]
       errors.push(`${where}: verdict ${verdict} is not unlocked until day ${VERDICT_UNLOCK_DAY[verdict as Verdict]}`);
     }
   }
+  // Every stamp the player could wrongly use must say what it does, so no ruling is silently free.
+  const correct = isStringList(c.correctVerdicts) ? c.correctVerdicts : [];
+  if (!Number.isNaN(day)) {
+    for (const verdict of verdictsForCase({ warehouse: c.warehouse }, day)) {
+      if (verdict !== "refer" && !correct.includes(verdict) && !(verdict in consequences)) {
+        errors.push(`${where}: wrong verdict ${verdict} needs an explicit consequence ({} for none)`);
+      }
+    }
+  }
   if (isStringList(c.correctVerdicts) && c.correctVerdicts.includes("advice") && typeof c.advice !== "string") {
     errors.push(`${where}: Reject with advice is correct, so the case needs the advice text`);
   }
@@ -384,6 +417,10 @@ function checkTexture(key: unknown, where: string, errors: string[]) {
 
 function isRecord(value: unknown): value is Record<string, any> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isConditional(slot: Record<string, any>) {
+  return [slot.ifFlag, slot.unlessFlag].every((f) => f === undefined || typeof f === "string");
 }
 
 function isStringList(value: unknown): value is string[] {

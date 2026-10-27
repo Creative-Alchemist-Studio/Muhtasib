@@ -1,4 +1,5 @@
 // Compare mode: which evidence exists right now, and what two pieces reveal side by side.
+import { hasTool } from "./affordances";
 import type { CampaignEvent, CampaignState, CaseDef } from "./types";
 
 /**
@@ -11,8 +12,8 @@ export function evidenceAvailable(state: CampaignState, id: string): boolean {
   if (colon >= 0) {
     const [kind, rest] = [id.slice(0, colon), id.slice(colon + 1)];
     if (kind === "rule") return state.unlocked.rules.includes(rest);
-    if (kind === "registry") return state.unlocked.tools.includes("sealRegistry");
-    if (kind === "ledger") return state.unlocked.tools.includes("debtorsLedger") && state.ledgerNames.some((n) => n.id === rest);
+    if (kind === "registry") return hasTool(state, "sealRegistry");
+    if (kind === "ledger") return hasTool(state, "debtorsLedger") && state.ledgerNames.some((n) => n.id === rest);
     return false;
   }
   const [itemId, clauseId] = id.split("#");
