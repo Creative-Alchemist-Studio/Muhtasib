@@ -1,0 +1,17 @@
+{
+  "id": "8-3",
+  "title": "بقال پیر، دوباره",
+  "day": 8,
+  "visitor": {"name": "مش‌رحیم", "role": "بقال پیر", "portrait": "old-grocer"},
+  "presents": [
+    {"id": "rahim-rice", "kind": "goods", "label": "کیسهٔ برنج", "texture": "goods-sack_rice", "panTexture": "goods-heap_rice", "nominalMass": 1, "trueMass": 1},
+    {"id": "rahim-stone-2", "kind": "weight", "label": "سنگ یک‌منیِ مش‌رحیم", "texture": "weight-stone", "nominalMass": 1, "trueMass": 1, "knock": "solid"}
+  ],
+  "claim": "باز هم منم، پسرم! این بار برنج آورده‌ام. شنیدم کیسه‌ها روی میزت پیدا می‌شود... حواست باشد.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "reject": {"citation": true},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R1", "status": "pending review"}
+}

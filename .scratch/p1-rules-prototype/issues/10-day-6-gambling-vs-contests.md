@@ -4,8 +4,12 @@
 
 **Blocked by:** 06 — Documents, compare and questioning; Day 3 loan cases
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Day 6 content: a lottery case, a pigeon-bet case, the race-prize case and the side-bet case; fiqh R7 marked "pending review"
-- [ ] No dice, cards or betting mechanics appear in play; the player only judges
-- [ ] Seam 1 tests: the rider's prize is correctly approved and the spectators' side-bet correctly rejected
+- [x] Day 6 content: a lottery case, a pigeon-bet case, the race-prize case and the side-bet case; fiqh R7 marked "pending review"
+- [x] No dice, cards or betting mechanics appear in play; the player only judges
+- [x] Seam 1 tests: the rider's prize is correctly approved and the spectators' side-bet correctly rejected
+
+## Comments
+
+- 2026-10-27 — Implemented. Day 6 adds a returning visitor: Robab brings pure milk if her watered milk was caught on Day 2 (6-5) and watered milk again if not (6-6), using conditional visitor slots (`ifFlag` / `unlessFlag`).

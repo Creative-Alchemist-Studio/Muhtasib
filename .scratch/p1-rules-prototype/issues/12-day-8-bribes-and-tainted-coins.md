@@ -4,13 +4,17 @@
 
 **Blocked by:** 04 — Evening home ledger, saving and endings; 06 — Documents, compare and questioning; Day 3 loan cases
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] A case can attach a bribe pouch with an amount and a giver
-- [ ] Returning or pocketing is physical: drag back, or drag into the drawer
-- [ ] Tainted coins are counted separately from clean coins in the core and shown distinctly (by marking as well as colour) in the purse and ledger
-- [ ] Tainted coins can pay expenses; Integrity falls when they are pocketed or spent
-- [ ] Pocketed bribes can be returned until the story deadline set in the day data
-- [ ] Ruling against a giver whose bribe was pocketed drops Standing
-- [ ] Day 8 content: the first pouch from an honest visitor, plus one bribe from a cheat; fiqh R14 marked "pending review"
-- [ ] Seam 1 tests: pocketing adds tainted coins and lowers Integrity; returning leaves the purse unchanged; pocketing then rejecting drops Standing
+- [x] A case can attach a bribe pouch with an amount and a giver
+- [x] Returning or pocketing is physical: drag back, or drag into the drawer
+- [x] Tainted coins are counted separately from clean coins in the core and shown distinctly (by marking as well as colour) in the purse and ledger
+- [x] Tainted coins can pay expenses; Integrity falls when they are pocketed or spent
+- [x] Pocketed bribes can be returned until the story deadline set in the day data
+- [x] Ruling against a giver whose bribe was pocketed drops Standing
+- [x] Day 8 content: the first pouch from an honest visitor, plus one bribe from a cheat; fiqh R14 marked "pending review"
+- [x] Seam 1 tests: pocketing adds tainted coins and lowers Integrity; returning leaves the purse unchanged; pocketing then rejecting drops Standing
+
+## Comments
+
+- 2026-10-27 — Implemented. The return deadline is set per bribe in the case data (`bribe.returnBy`) rather than in the day file. A pouch still on the desk when the verdict is stamped goes back with the visitor. Tainted coins pay expenses after clean ones are spent, costing Integrity; unpaying refunds it.

@@ -1,0 +1,91 @@
+{
+  "id": "9-2b",
+  "title": "دو انبار: گندم",
+  "day": 9,
+  "visitor": {
+    "name": "اوستا کریم",
+    "role": "نانوا",
+    "portrait": "arch-baker"
+  },
+  "presents": [
+    {
+      "id": "grain-warrant",
+      "kind": "document",
+      "label": "حکمِ بازرسیِ انبارِ گندم",
+      "texture": "warrant",
+      "heading": "حکمِ بازرسی",
+      "lines": [
+        "انبارِ حاج نصرالله، پشتِ کاروانسرای شاه",
+        "شکایت: گندم انبار کرده، در حالی که صفِ نانوایی‌ها دراز است"
+      ],
+      "seal": {
+        "guild": "muhtasib",
+        "forged": false
+      }
+    }
+  ],
+  "claim": "انبارِ حاج نصرالله پر از گندم است، آقا، و صفِ دکانِ من تا سرِ کوچه. خودم دیدم کیسه‌ها را شب می‌برند تو.",
+  "warehouse": {
+    "kind": "grain",
+    "background": "bg-warehouse_grain",
+    "note": "کیسه‌های پرِ گندم تا سقف، در حالی که مردم پشتِ درِ نانوایی صف کشیده‌اند."
+  },
+  "correctVerdicts": [
+    "order-to-sell"
+  ],
+  "consequences": {
+    "order-to-sell": {
+      "hidden": {
+        "evidence": 1
+      },
+      "flags": {
+        "nasrollahOrderedToSell": true
+      },
+      "crier": [
+        {
+          "day": 10,
+          "line": "انبارِ حاج نصرالله به حکمِ محتسب باز شد! صفِ نانوایی‌ها کوتاه‌تر شده. حاج نصرالله؟ قهر کرده."
+        }
+      ]
+    },
+    "approve": {
+      "citation": true,
+      "flags": {
+        "grainIgnored": true
+      },
+      "breadPrice": {
+        "delta": 2,
+        "days": 3
+      },
+      "crier": [
+        {
+          "day": 10,
+          "line": "دیروز جلوی نانواییِ اوستا کریم دعوا شد؛ سه نفر سرِ آخرین سنگک کتک خوردند. بهای نان باز بالا رفت."
+        }
+      ]
+    },
+    "fine": {
+      "citation": true
+    },
+    "reject": {
+      "citation": true,
+      "flags": {
+        "grainIgnored": true
+      },
+      "breadPrice": {
+        "delta": 2,
+        "days": 3
+      },
+      "crier": [
+        {
+          "day": 10,
+          "line": "دیروز جلوی نانواییِ اوستا کریم دعوا شد؛ سه نفر سرِ آخرین سنگک کتک خوردند. بهای نان باز بالا رفت."
+        }
+      ]
+    }
+  },
+  "fiqh": {
+    "tag": "R9",
+    "status": "pending review"
+  }
+}

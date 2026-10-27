@@ -21,6 +21,6 @@ export class PreloadScene extends Phaser.Scene {
     const missing = Object.keys(ASSET_MANIFEST).filter((key) => !this.textures.exists(key));
     for (const key of missing) makePlaceholder(this, key, ASSET_MANIFEST[key]!);
     if (missing.length > 0) console.info(`Placeholders for missing art: ${missing.join(", ")}`);
-    this.scene.start("booth");
+    this.scene.start("menu");
   }
 }

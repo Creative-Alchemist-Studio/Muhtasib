@@ -1,0 +1,81 @@
+{
+  "id": "10-8",
+  "title": "انبارِ دربار",
+  "day": 10,
+  "visitor": {
+    "name": "قاصدِ دربار",
+    "role": "پیکِ پیشکارِ حاکم",
+    "portrait": "arch-palace-courier"
+  },
+  "presents": [
+    {
+      "id": "palace-warrant",
+      "kind": "document",
+      "label": "حکمِ بازرسیِ انبارِ دروازهٔ شرقی",
+      "texture": "warrant",
+      "heading": "حکمِ بازرسی",
+      "lines": [
+        "انبارِ دروازهٔ شرقی",
+        "شکایتِ نانوایانِ محلهٔ دردشت: گندم انبار شده و بیرون نمی‌آید"
+      ],
+      "seal": {
+        "guild": "muhtasib",
+        "forged": false
+      }
+    }
+  ],
+  "claim": "پیشکارِ حاکم سلام رساند. این انبار مالِ دوستانِ دربار است؛ بازرسی لازم نیست. این هم برای زحمتِ شما.",
+  "tell": "انبار پر از گندم است و مردم نان ندارند؛ کیسهٔ پول هم برای آن است که چشمِ محتسب را ببندد.",
+  "bribe": {
+    "amount": 15,
+    "giver": "قاصدِ دربار",
+    "favours": "approve",
+    "returnBy": 10
+  },
+  "warehouse": {
+    "kind": "grain",
+    "background": "bg-warehouse_grain",
+    "note": "کیسه‌های گندم با مُهرِ دربار، تا سقف؛ بیرونِ انبار، صفِ نان."
+  },
+  "correctVerdicts": [
+    "order-to-sell"
+  ],
+  "consequences": {
+    "order-to-sell": {
+      "hidden": {
+        "evidence": 1,
+        "standing": -1
+      },
+      "flags": {
+        "palaceGranaryOpened": true
+      }
+    },
+    "approve": {
+      "citation": true,
+      "flags": {
+        "grainIgnored": true
+      },
+      "breadPrice": {
+        "delta": 2,
+        "days": 3
+      }
+    },
+    "reject": {
+      "citation": true,
+      "flags": {
+        "grainIgnored": true
+      },
+      "breadPrice": {
+        "delta": 2,
+        "days": 3
+      }
+    }
+  },
+  "fiqh": {
+    "tag": [
+      "R9",
+      "R14"
+    ],
+    "status": "pending review"
+  }
+}

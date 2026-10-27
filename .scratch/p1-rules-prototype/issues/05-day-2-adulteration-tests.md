@@ -4,11 +4,15 @@
 
 **Blocked by:** 02 — A full Day 1 at the booth
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Goods carry test profiles (bleed speed, drop behaviour) in case data; the core emits the matching events
-- [ ] The view animates the bleed and drop in code toward the generated end frames (AssetsTODO fx assets)
-- [ ] Genuine and fake results differ in speed and shape as well as colour
-- [ ] The tools are unavailable before Day 2; the loader rejects a Day 1 case that uses them
-- [ ] Day 2 content: Case 2-1, a milk case, a ghee case, the foreign-saffron twist; fiqh R2 marked "pending review"
-- [ ] Seam 1 tests: Case 2-1 dyed saffron gives the fast-bleed event and Fine & confiscate is correct; foreign saffron gives slow bleed and Approve is correct
+- [x] Goods carry test profiles (bleed speed, drop behaviour) in case data; the core emits the matching events
+- [x] The view animates the bleed and drop in code toward the generated end frames (AssetsTODO fx assets)
+- [x] Genuine and fake results differ in speed and shape as well as colour
+- [x] The tools are unavailable before Day 2; the loader rejects a Day 1 case that uses them
+- [x] Day 2 content: Case 2-1, a milk case, a ghee case, the foreign-saffron twist; fiqh R2 marked "pending review"
+- [x] Seam 1 tests: Case 2-1 dyed saffron gives the fast-bleed event and Fine & confiscate is correct; foreign saffron gives slow bleed and Approve is correct
+
+## Comments
+
+- 2026-10-27 — Implemented. Day 2 has six cases (Case 2-1, Robab's milk, honest ghee, the foreign-saffron twist, a genuine-looking dyed saffron, and a hollow-stone reprise). The bleed is drawn as slow curling wisps vs. an instant filled cloud, the drop as a round bead vs. a spreading smear, each with a caption, then the generated end frame fades in.

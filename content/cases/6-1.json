@@ -1,0 +1,26 @@
+{
+  "id": "6-1",
+  "title": "بلیتِ بخت",
+  "day": 6,
+  "visitor": {"name": "ممد", "role": "پسرِ پادو", "portrait": "arch-errand-boy"},
+  "presents": [
+    {
+      "id": "mamad-ticket", "kind": "document", "label": "بلیتِ بخت", "texture": "doc-lottery-ticket",
+      "heading": "بلیتِ بخت",
+      "lines": ["بهای بلیت: یک شاهی"],
+      "clauses": [{"id": "terms", "text": "روز جمعه یک بلیت از کوزه بیرون می‌آید؛ دارنده‌اش صد شاهی می‌برد."}]
+    }
+  ],
+  "claim": "آقا، فقط یک شاهی! شاید صد شاهی ببرید. اربابم گفت پیش محتسب هم ثبتش کنم.",
+  "tell": "مالی که با بخت، بی‌کار و بی‌مهارت دست‌به‌دست می‌شود: قمار است.",
+  "discrepancies": [
+    {"id": "lottery", "between": ["mamad-ticket#terms", "rule:gambling"], "note": "برنده را بخت تعیین می‌کند، نه کار.",
+     "exchange": [{"speaker": "ممد", "line": "من فقط بلیت می‌فروشم، آقا! اربابم کوزه را دارد."}]}
+  ],
+  "correctVerdicts": ["reject"],
+  "consequences": {
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 7, "line": "نصفِ باربرهای بازار مزدِ هفته‌شان را بلیت خریدند. برنده؟ خواهرزادهٔ صاحبِ کوزه!"}]},
+    "fine": {"reply": {"speaker": "ممد", "line": "جریمه؟ اربابم پوستم را می‌کَنَد!"}}
+  },
+  "fiqh": {"tag": "R7", "status": "pending review"}
+}

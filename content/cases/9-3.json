@@ -1,0 +1,29 @@
+{
+  "id": "9-3",
+  "title": "جو به جو، دوباره",
+  "day": 9,
+  "visitor": {"name": "مشدی باقر", "role": "کشاورز", "portrait": "farmer-barley"},
+  "companion": {"name": "اسماعیل", "role": "روستایی", "portrait": "arch-farmer"},
+  "presents": [
+    {
+      "id": "barley-deed", "kind": "document", "label": "سند مبادلهٔ جو", "texture": "doc-exchange-deed",
+      "heading": "سند مبادله",
+      "lines": ["طرف نخست: مشدی باقر", "طرف دوم: اسماعیلِ روستایی", "تحویل امروز"],
+      "clauses": [{"id": "terms", "text": "پنج من جوِ تازه در برابر شش من جوِ پارسال."}],
+      "parties": [{"id": "bagher", "name": "مشدی باقر"}, {"id": "esmail", "name": "اسماعیل"}]
+    }
+  ],
+  "claim": "این بار جو با جو است، آقا! دیگر گندم و جو قاطی نیست.",
+  "tell": "جو با جو، هم‌جنس و وزنی؛ پنج در برابر شش ربا است.",
+  "advice": "جوِ پارسالت را به پول بفروش، بعد با آن پول جوِ تازه بخر.",
+  "discrepancies": [
+    {"id": "barley-for-barley", "between": ["barley-deed#terms", "rule:exchange-same-kind"], "note": "پنج در برابر شش، از یک جنس.",
+     "exchange": [{"speaker": "مشدی باقر", "line": "ای بابا! پس فروختن و خریدن را یادم بدهید، دیگر."}]}
+  ],
+  "correctVerdicts": ["reject", "advice"],
+  "consequences": {
+    "approve": {"citation": true},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": ["R5", "R6"], "status": "pending review"}
+}

@@ -1,0 +1,86 @@
+{
+  "id": "10-6",
+  "title": "گندم و جو، باز",
+  "day": 10,
+  "visitor": {
+    "name": "کدخدا غلامعلی",
+    "role": "کشاورز",
+    "portrait": "farmer-wheat"
+  },
+  "companion": {
+    "name": "مشدی باقر",
+    "role": "کشاورز",
+    "portrait": "farmer-barley"
+  },
+  "presents": [
+    {
+      "id": "equal-deed",
+      "kind": "document",
+      "label": "سند مبادلهٔ برابر",
+      "texture": "doc-exchange-deed",
+      "heading": "سند مبادله",
+      "lines": [
+        "طرف نخست: کدخدا غلامعلی",
+        "طرف دوم: مشدی باقر",
+        "تحویل امروز، دست به دست"
+      ],
+      "clauses": [
+        {
+          "id": "terms",
+          "text": "ده من گندم در برابر یازده من جو."
+        }
+      ],
+      "parties": [
+        {
+          "id": "gholam",
+          "name": "کدخدا غلامعلی"
+        },
+        {
+          "id": "bagher",
+          "name": "مشدی باقر"
+        }
+      ]
+    }
+  ],
+  "claim": "فقط یک من بیشتر، آقا! این بار انصاف دادیم.",
+  "correctVerdicts": [
+    "reject",
+    "advice"
+  ],
+  "consequences": {
+    "approve": {
+      "citation": true
+    },
+    "fine": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    }
+  },
+  "fiqh": {
+    "tag": [
+      "R5",
+      "R6"
+    ],
+    "status": "pending review"
+  },
+  "tell": "گندم و جو در این حکم یک جنس‌اند؛ حتی یک من بیشتر ربا است.",
+  "advice": "گندمت را به پول بفروش، بعد با آن پول جو بخر؛ هر قدر که پولت برسد.",
+  "discrepancies": [
+    {
+      "id": "wheat-barley-again",
+      "between": [
+        "equal-deed#terms",
+        "rule:exchange-same-kind"
+      ],
+      "note": "ده در برابر یازده، از یک جنس.",
+      "exchange": [
+        {
+          "speaker": "کدخدا غلامعلی",
+          "line": "یک من؟ برای یک من هم؟ پس راهش چیست؟"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "8-4",
+  "title": "چای و نخ",
+  "day": 8,
+  "visitor": {"name": "حاج صمد", "role": "صراف و قرض‌دهنده", "portrait": "haj-samad_smiling"},
+  "companion": {"name": "شیرین", "role": "گلدوز", "portrait": "arch-craftswoman"},
+  "presents": [
+    {"id": "samad-tea", "kind": "goods", "label": "استکانِ چای", "texture": "goods-tea-glass", "nominalMass": 0.125, "trueMass": 0.125},
+    {
+      "id": "thread-deed", "kind": "document", "label": "قرض‌نامهٔ شیرین", "texture": "doc-loan-deed_samad",
+      "heading": "قرض‌نامه",
+      "lines": ["قرض‌دهنده: حاج صمد", "قرض‌گیرنده: شیرینِ گلدوز", "مبلغ قرض: ۳۰ شاهی", "بازپرداخت: ۳۰ شاهی، چهار ماهِ دیگر"],
+      "clauses": [{"id": "thread", "margin": true, "text": "قرض‌گیرنده در مدت قرض، همهٔ نخ و ابریشمِ کارش را از دکانِ قرض‌دهنده، به بهای او، می‌خرد."}],
+      "seal": {"guild": "samad", "forged": false},
+      "parties": [{"id": "samad", "name": "حاج صمد"}, {"id": "shirin", "name": "شیرینِ گلدوز"}]
+    }
+  ],
+  "claim": "چای بخورید، میرزا؛ گرم است. قرضِ بی‌سود، مثل همیشه. ما که از شما چیزی پنهان نمی‌کنیم.",
+  "tell": "خریدِ اجباریِ نخ از دکانِ قرض‌دهنده، به بهای او: سودِ شرط‌شده.",
+  "discrepancies": [
+    {"id": "thread-benefit", "between": ["thread-deed#thread", "rule:loan-benefit"], "note": "خریدِ اجباری، به بهای قرض‌دهنده، سود است.",
+     "exchange": [
+       {"speaker": "حاج صمد", "line": "نخِ من بهترینِ بازار است. لطف می‌کنم!", "portrait": "haj-samad_smiling"},
+       {"speaker": "شیرین", "line": "نخِ حاج‌آقا دو برابرِ بازار است..."}
+     ]}
+  ],
+  "correctVerdicts": ["reject"],
+  "consequences": {
+    "reject": {"flags": {"samadRebuffed": true}, "reply": {"speaker": "حاج صمد", "line": "چایتان سرد شد، میرزا.", "portrait": "haj-samad_cold-smile"}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
+    "fine": {"citation": true}
+  },
+  "fiqh": {"tag": "R3", "status": "pending review"}
+}

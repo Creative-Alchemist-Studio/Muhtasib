@@ -1,0 +1,17 @@
+{
+  "id": "2-4",
+  "title": "زعفرانِ غریب",
+  "day": 2,
+  "visitor": {"name": "خواجه آوانس", "role": "بازرگان ارمنی از جلفا", "portrait": "arch-armenian-merchant"},
+  "presents": [
+    {"id": "avanes-saffron", "kind": "goods", "label": "زعفرانِ کشمیری", "texture": "goods-saffron_foreign", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "slow"}
+  ],
+  "claim": "زعفرانِ کشمیر است، از کاروانِ هند. می‌دانم به چشمتان تیره و کوتاه است؛ ولی امتحانش کنید.",
+  "tell": "ظاهرش عجیب است، اما در آب آرام‌آرام رشته‌های طلایی می‌دهد: اصل است.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "خواجه آوانس", "line": "شما به چشمتان اعتماد کردید، نه به کاسهٔ آب. حیف."}},
+    "reject": {"citation": true, "reply": {"speaker": "خواجه آوانس", "line": "زعفرانِ اصل را پس می‌زنید چون شبیهِ زعفرانِ شما نیست؟"}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

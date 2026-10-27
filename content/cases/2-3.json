@@ -1,0 +1,16 @@
+{
+  "id": "2-3",
+  "title": "روغن حیوانی",
+  "day": 2,
+  "visitor": {"name": "گل‌بانو", "role": "روستایی", "portrait": "arch-egg-seller"},
+  "presents": [
+    {"id": "golbanoo-ghee", "kind": "goods", "label": "کوزهٔ روغن حیوانی", "texture": "goods-jar_ghee", "nominalMass": 0.5, "trueMass": 0.5, "drop": "holding"}
+  ],
+  "claim": "روغن گاو خودمان است، نیم من. از سر شیر گرفته‌ام؛ امتحانش کنید.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "گل‌بانو", "line": "جریمه؟ روغن من از روغن خودِ شما هم خالص‌تر است!"}},
+    "reject": {"citation": true, "reply": {"speaker": "گل‌بانو", "line": "این همه راه از ده آمدم... دست خالی برمی‌گردم."}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

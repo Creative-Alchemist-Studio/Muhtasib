@@ -4,9 +4,13 @@
 
 **Blocked by:** 06 — Documents, compare and questioning; Day 3 loan cases
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Reject with advice is available from Day 5, costs extra daylight, and raises Mercy and Bazaar Trust
-- [ ] The stamp and ink impression use their distinct emblem plus a text label
-- [ ] Day 5 content: Case 5-3, wheat for wheat, the eggs-by-count honest case, Mash Ghanbar's safflower; fiqh R5/R6 marked "pending review"
-- [ ] Seam 1 tests: for Case 5-3 both Reject and Reject with advice are correct, and only the latter raises Mercy; the egg exchange is correctly approved
+- [x] Reject with advice is available from Day 5, costs extra daylight, and raises Mercy and Bazaar Trust
+- [x] The stamp and ink impression use their distinct emblem plus a text label
+- [x] Day 5 content: Case 5-3, wheat for wheat, the eggs-by-count honest case, Mash Ghanbar's safflower; fiqh R5/R6 marked "pending review"
+- [x] Seam 1 tests: for Case 5-3 both Reject and Reject with advice are correct, and only the latter raises Mercy; the egg exchange is correctly approved
+
+## Comments
+
+- 2026-10-27 — Implemented. Reject with advice raises Mercy and Bazaar Trust only when it is a correct verdict (advising someone on a lawful deal is cited instead). Stamp emblems and ink impressions already carried a text label from ticket 01; the stamps now also show their label under each handle.

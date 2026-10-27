@@ -1,0 +1,16 @@
+{
+  "id": "10-2",
+  "title": "زعفرانِ راجه",
+  "day": 10,
+  "visitor": {"name": "راجه بهادر", "role": "بازرگان هندی", "portrait": "arch-indian-trader"},
+  "presents": [
+    {"id": "bahadur-saffron", "kind": "goods", "label": "زعفرانِ کشمیر", "texture": "goods-saffron_foreign", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "slow"}
+  ],
+  "claim": "زعفرانِ کشمیر، مانندِ زعفرانِ خواجه آوانس. تیره است، ولی دلش طلاست.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "reject": {"citation": true},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

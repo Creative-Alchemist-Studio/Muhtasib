@@ -12,7 +12,7 @@ const SENSITIVITY = 8;
  */
 export function computeTilt(scale: ScaleDef, desk: DeskItem[]): number {
   const torque = (pan: "left" | "right", arm: number) =>
-    desk.filter((item) => item.location === pan).reduce((sum, item) => sum + item.trueMass, 0) * arm;
+    desk.filter((item) => item.location === pan).reduce((sum, item) => sum + (item.trueMass ?? 0), 0) * arm;
   const left = torque("left", scale.leftArm);
   const right = torque("right", scale.rightArm);
   const total = left + right;

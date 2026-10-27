@@ -1,0 +1,25 @@
+{
+  "id": "4-2",
+  "title": "قرض‌گیرندهٔ سپاسگزار",
+  "day": 4,
+  "visitor": {"name": "اوستا حمید", "role": "مسگر پیر", "portrait": "ostad-hamid_neutral"},
+  "companion": {"name": "فاطمه", "role": "قالی‌باف", "portrait": "fatemeh-weaver"},
+  "presents": [
+    {
+      "id": "fatemeh-deed", "kind": "document", "label": "قرض‌نامهٔ فاطمه", "texture": "doc-loan-deed",
+      "heading": "قرض‌نامه",
+      "lines": ["قرض‌دهنده: اوستا حمیدِ مسگر", "قرض‌گیرنده: فاطمهٔ قالی‌باف", "مبلغ قرض: ۴۰ شاهی", "بازپرداخت: ۴۰ شاهی"],
+      "clauses": [{"id": "repay", "text": "بازپرداخت امروز: ۴۰ شاهی، و ۴ شاهیِ دیگر که فاطمه خودش روی میز گذاشت."}],
+      "seal": {"guild": "guild-copper", "forged": false},
+      "parties": [{"id": "hamid", "name": "اوستا حمیدِ مسگر"}, {"id": "fatemeh", "name": "فاطمهٔ قالی‌باف"}]
+    }
+  ],
+  "claim": "آن چهار شاهیِ اضافه تشکرِ من است. او هیچ چیزی نخواسته بود.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "approve": {"flags": {"hamidTrusts": true}, "reply": {"speaker": "اوستا حمید", "line": "می‌بینی؟ عدد همان است، شرط نیست. آفرین.", "portrait": "ostad-hamid_approving"}},
+    "reject": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "اوستا حمید", "line": "از کی تا حالا سپاسگزاری جرم شده، محتسب؟", "portrait": "ostad-hamid_disappointed"}},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "اوستا حمید", "line": "از کی تا حالا سپاسگزاری جرم شده، محتسب؟", "portrait": "ostad-hamid_disappointed"}}
+  },
+  "fiqh": {"tag": "R4", "status": "pending review"}
+}

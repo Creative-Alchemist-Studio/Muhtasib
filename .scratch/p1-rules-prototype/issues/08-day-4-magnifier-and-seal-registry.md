@@ -4,9 +4,13 @@
 
 **Blocked by:** 06 — Documents, compare and questioning; Day 3 loan cases
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Items can declare magnifier detail; magnifying them emits a detail event and the view shows it through the code-masked lens
-- [ ] Seals have an identity (guild, genuine or forged); comparing a seal with its registry entry reveals a forgery
-- [ ] Day 4 content: Case 4-2, a forged-seal case, and an honest sealed deed; fiqh R4 marked "pending review"
-- [ ] Seam 1 tests: rejecting Case 4-2 issues a citation and Ostad Hamid's line; approving it is correct; the forged seal is caught by the registry compare
+- [x] Items can declare magnifier detail; magnifying them emits a detail event and the view shows it through the code-masked lens
+- [x] Seals have an identity (guild, genuine or forged); comparing a seal with its registry entry reveals a forgery
+- [x] Day 4 content: Case 4-2, a forged-seal case, and an honest sealed deed; fiqh R4 marked "pending review"
+- [x] Seam 1 tests: rejecting Case 4-2 issues a citation and Ostad Hamid's line; approving it is correct; the forged seal is caught by the registry compare
+
+## Comments
+
+- 2026-10-27 — Implemented. Magnifying a sealed document with no authored detail shows its seal close up. Abbas returns on Day 4 (4-4) with a stone stuffed so it knocks solid; only the magnifier and the scale catch it. Case 4-5 is the twist's mirror: the same gift written into the deed as a condition.

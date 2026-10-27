@@ -1,0 +1,58 @@
+{
+  "id": "2-2",
+  "title": "شیرِ رباب",
+  "day": 2,
+  "visitor": {
+    "name": "رباب",
+    "role": "شیرفروش",
+    "portrait": "robab_neutral"
+  },
+  "presents": [
+    {
+      "id": "robab-milk",
+      "kind": "goods",
+      "label": "سطل شیر",
+      "texture": "goods-pail_milk",
+      "nominalMass": 1,
+      "trueMass": 1,
+      "drop": "running"
+    }
+  ],
+  "claim": "شیرِ صبح است، آقا. تازه و خالص، از بزهای خودم.",
+  "tell": "قطرهٔ شیر روی لوح پهن می‌شود و می‌دود: آب بسته است.",
+  "correctVerdicts": [
+    "fine"
+  ],
+  "consequences": {
+    "fine": {
+      "reply": {
+        "speaker": "رباب",
+        "line": "سه تا بچه دارم، آقا... بزها کم شیر می‌دهند. ببخشید.",
+        "portrait": "robab_ashamed"
+      },
+      "flags": {
+        "robabCaught": true
+      }
+    },
+    "reject": {
+      "reply": {
+        "speaker": "رباب",
+        "line": "پس امروز چه بفروشم؟",
+        "portrait": "robab_pleading"
+      },
+      "flags": {
+        "robabCaught": true
+      }
+    },
+    "approve": {
+      "citation": true,
+      "hidden": {
+        "bazaarTrust": -1
+      }
+    }
+  },
+  "fiqh": {
+    "tag": "R2",
+    "status": "pending review"
+  }
+}

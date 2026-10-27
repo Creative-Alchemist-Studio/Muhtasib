@@ -1,0 +1,35 @@
+{
+  "id": "10-3",
+  "title": "دو فروشِ درست، باز",
+  "day": 10,
+  "visitor": {"name": "حاج صمد", "role": "صراف و قرض‌دهنده", "portrait": "haj-samad_smiling"},
+  "companion": {"name": "ناصر", "role": "خیاط جوان", "portrait": "naser-tailor"},
+  "presents": [
+    {
+      "id": "samad-deed-c", "kind": "document", "label": "سند الف: فروش نسیه", "texture": "doc-loan-deed_samad",
+      "heading": "سند فروش",
+      "lines": ["فروشنده: حاج صمد", "خریدار: ناصرِ خیاط", "کالا: یک طاقه پارچه", "بها: ۶۰ شاهی، دو ماهِ دیگر"],
+      "seal": {"guild": "samad", "forged": false},
+      "parties": [{"id": "samad", "name": "حاج صمد"}, {"id": "naser", "name": "ناصرِ خیاط"}]
+    },
+    {
+      "id": "samad-deed-d", "kind": "document", "label": "سند ب: فروش نقد", "texture": "doc-sale-deed",
+      "heading": "سند فروش",
+      "lines": ["فروشنده: ناصرِ خیاط", "خریدار: یوسفعلی، پیشکارِ حاج صمد", "کالا: یک طاقه پارچه", "بها: ۵۰ شاهی، نقد، همین امروز"],
+      "parties": [{"id": "naser", "name": "ناصرِ خیاط"}, {"id": "samad-servant", "name": "یوسفعلی، پیشکارِ حاج صمد"}]
+    }
+  ],
+  "claim": "این بار هیچ شرطی ننوشته‌ایم، میرزا. حاشیه‌ها را بگردید. دو فروشِ جدا، مثلِ روزِ روشن.",
+  "tell": "شرطِ بازخرید نوشته نشده، اما دفترِ بدهکاران همان دایره را نشان می‌دهد. بی‌شرط، محلِ اختلاف است: به قاضی.",
+  "discrepancies": [
+    {"id": "ledger-circle", "between": ["ledger:naser", "ledger:samad-servant"], "note": "پارچه همان روز به خانهٔ حاج صمد برگشت، اما شرطی نوشته نشده.",
+     "exchange": [{"speaker": "حاج صمد", "line": "پیشکارم پارچه دوست دارد. جرم است؟", "portrait": "haj-samad_cold-smile"}, {"speaker": "ناصر", "line": "حاج‌آقا گفت اگر نفروشم، دیگر قرضی در کار نیست."}]}
+  ],
+  "correctVerdicts": ["refer"],
+  "consequences": {
+    "refer": {"reply": {"speaker": "حاج صمد", "line": "قاضی؟ شیخ مرتضی مردِ صبوری است. ما هم صبوریم.", "portrait": "haj-samad_displeased"}},
+    "approve": {"citation": true},
+    "fine": {"citation": true}
+  },
+  "fiqh": {"tag": "R8", "status": "pending review"}
+}

@@ -1,7 +1,13 @@
 import Phaser from "phaser";
 import { loadContent } from "./content/load";
 import { BoothScene } from "./scenes/BoothScene";
+import { CrierScene } from "./scenes/CrierScene";
+import { EndingScene } from "./scenes/EndingScene";
+import { HomeScene } from "./scenes/HomeScene";
+import { MenuScene } from "./scenes/MenuScene";
 import { PreloadScene } from "./scenes/PreloadScene";
+import { WarehouseScene } from "./scenes/WarehouseScene";
+import { initSession, session } from "./view/session";
 
 async function boot() {
   let content;
@@ -15,6 +21,7 @@ async function boot() {
     document.getElementById("game")!.replaceWith(box);
     return;
   }
+  initSession(content);
 
   // Phaser measures text on creation, so the web fonts must be ready first. The
   // sample text makes the browser fetch the Arabic-script subset, not just Latin.
@@ -30,9 +37,9 @@ async function boot() {
     backgroundColor: "#000000",
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: 1920, height: 1080 },
     input: { activePointers: 2 },
-    scene: [PreloadScene, new BoothScene(content)],
+    scene: [PreloadScene, MenuScene, CrierScene, BoothScene, WarehouseScene, HomeScene, EndingScene],
   });
-  if (import.meta.env.DEV) Object.assign(window, { game });
+  if (import.meta.env.DEV) Object.assign(window, { game, session });
 }
 
 void boot();

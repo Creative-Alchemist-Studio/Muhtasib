@@ -1,0 +1,17 @@
+{
+  "id": "2-5",
+  "title": "زعفرانِ خوش‌ظاهر",
+  "day": 2,
+  "visitor": {"name": "میرزا تقی", "role": "دلال", "portrait": "arch-cloth-dealer"},
+  "presents": [
+    {"id": "taqi-saffron", "kind": "goods", "label": "زعفرانِ سرگل", "texture": "goods-saffron_genuine", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "fast"}
+  ],
+  "claim": "سرگلِ ناب، ببینید چه رنگی دارد! به چشم خودتان اعتماد کنید.",
+  "tell": "به چشم بی‌عیب است، اما در آب یک‌باره ابر سرخ می‌دهد: رنگ‌کرده است.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
+    "fine": {"reply": {"speaker": "میرزا تقی", "line": "کاسهٔ آب؟ این دیگر از کجا پیدا شد؟"}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

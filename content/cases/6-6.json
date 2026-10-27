@@ -1,0 +1,17 @@
+{
+  "id": "6-6",
+  "title": "شیرِ رباب، باز",
+  "day": 6,
+  "visitor": {"name": "رباب", "role": "شیرفروش", "portrait": "robab_neutral"},
+  "presents": [
+    {"id": "robab-watered-milk", "kind": "goods", "label": "سطل شیر", "texture": "goods-pail_milk", "nominalMass": 1, "trueMass": 1, "drop": "running"}
+  ],
+  "claim": "شیرِ صبح است، آقا. دفعهٔ پیش که خودتان پسندیدید.",
+  "tell": "قطره روی لوح می‌دود: آب بیشتری از دفعهٔ پیش بسته است.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "fine": {"reply": {"speaker": "رباب", "line": "دفعهٔ پیش چیزی نگفتید... فکر کردم اشکالی ندارد.", "portrait": "robab_ashamed"}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

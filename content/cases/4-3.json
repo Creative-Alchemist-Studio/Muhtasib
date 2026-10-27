@@ -1,0 +1,23 @@
+{
+  "id": "4-3",
+  "title": "سندِ ادویه",
+  "day": 4,
+  "visitor": {"name": "حاج رضا", "role": "ادویه‌فروش", "portrait": "arch-spice-seller"},
+  "companion": {"name": "راجه بهادر", "role": "بازرگان هندی", "portrait": "arch-indian-trader"},
+  "presents": [
+    {
+      "id": "reza-deed", "kind": "document", "label": "سند فروش فلفل", "texture": "doc-sale-deed",
+      "heading": "سند فروش",
+      "lines": ["فروشنده: راجه بهادر، بازرگان هندی", "خریدار: حاج رضای ادویه‌فروش", "کالا: دو من فلفلِ سیاهِ مالابار", "بها: ۳۰ شاهی، نقد، تحویل امروز"],
+      "seal": {"guild": "guild-spice", "forged": false},
+      "parties": [{"id": "bahadur", "name": "راجه بهادر"}, {"id": "reza", "name": "حاج رضای ادویه‌فروش"}]
+    }
+  ],
+  "claim": "سند فروش فلفل، با مُهر صنف عطاران. لطفاً ثبتش کنید.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "reject": {"citation": true, "reply": {"speaker": "حاج رضا", "line": "مُهرش را با دفتر مقایسه کنید، آقا. همان است."}},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

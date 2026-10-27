@@ -1,0 +1,19 @@
+{
+  "id": "5-1",
+  "title": "گلِ کامل",
+  "day": 5,
+  "visitor": {"name": "مش‌قنبر", "role": "زعفران‌فروش", "portrait": "mash-ghanbar_neutral"},
+  "presents": [
+    {"id": "ghanbar-safflower", "kind": "goods", "label": "«زعفرانِ گل‌کامل»", "texture": "goods-safflower", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "fast"}
+  ],
+  "claim": "این بار گلِ کامل آوردم! چرا فقط رشته‌اش؟ زعفرانِ بیشتر در هر زعفران!",
+  "tell": "اینها گلبرگ‌های گلرنگ‌اند، نه رشتهٔ زعفران؛ در آب یک‌باره زرد می‌دهند.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "fine": {"reply": {"speaker": "مش‌قنبر", "line": "گلرنگ؟ خاله‌ام گفت اسمش «زعفرانِ کامل» است. خاله‌ام هیچ‌وقت دروغ نمی‌گوید!", "portrait": "mash-ghanbar_indignant"}},
+    "reject": {"reply": {"speaker": "مش‌قنبر", "line": "باشد. ولی دفعهٔ بعد... دفعهٔ بعد می‌بینید!", "portrait": "mash-ghanbar_caught"}},
+    "advice": {"reply": {"speaker": "مش‌قنبر", "line": "گلرنگ را به اسمِ خودش بفروشم؟ چه فکر عجیبی!", "portrait": "mash-ghanbar_caught"}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}, "crier": [{"day": 6, "line": "مش‌قنبر گلِ گلرنگ را به اسمِ زعفران به عطارِ شاه فروخته! آشپزخانهٔ کاخ زرد شده و هیچ‌کس نمی‌داند چرا."}]}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

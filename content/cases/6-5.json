@@ -1,0 +1,17 @@
+{
+  "id": "6-5",
+  "title": "شیرِ خالص",
+  "day": 6,
+  "visitor": {"name": "رباب", "role": "شیرفروش", "portrait": "robab_neutral"},
+  "presents": [
+    {"id": "robab-pure-milk", "kind": "goods", "label": "سطل شیر", "texture": "goods-pail_milk", "nominalMass": 1, "trueMass": 1, "drop": "holding"}
+  ],
+  "claim": "این بار خالص است، آقا. کمتر آوردم، ولی خالص. امتحانش کنید.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "approve": {"hidden": {"mercy": 1}, "reply": {"speaker": "رباب", "line": "خدا خیرتان بدهد. کمتر می‌فروشم، ولی سرم بالاست.", "portrait": "robab_grateful"}},
+    "reject": {"citation": true, "reply": {"speaker": "رباب", "line": "خالص هم که بیاورم، باز رد؟", "portrait": "robab_pleading"}},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

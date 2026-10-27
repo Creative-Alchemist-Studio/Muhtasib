@@ -4,10 +4,14 @@
 
 **Blocked by:** 07 — Merchant scale and pan swap; 08 — Day 4: magnifier and seal registry; 09 — Day 5: exchange riba and Reject with advice; 10 — Day 6: gambling vs permitted contests; 11 — Day 7: debtors' ledger and Kazem's evening request; 12 — Day 8: bribes and tainted coins; 13 — Day 9: hoarding and warehouses
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Day 10 content: 6–8 mixed cases covering R1–R9 and R14, about a third honest
-- [ ] The hidden compartment and the notebook (closed and open) appear on Day 10; reading it sets the story flag for Act II
-- [ ] An "End of Act I" screen follows Day 10's evening
-- [ ] Seam 1 test: a scripted all-correct playthrough of Days 1–10 reaches the End of Act I with no citations
-- [ ] Seam 2 test: every Act I case and day file passes validation
+- [x] Day 10 content: 6–8 mixed cases covering R1–R9 and R14, about a third honest
+- [x] The hidden compartment and the notebook (closed and open) appear on Day 10; reading it sets the story flag for Act II
+- [x] An "End of Act I" screen follows Day 10's evening
+- [x] Seam 1 test: a scripted all-correct playthrough of Days 1–10 reaches the End of Act I with no citations
+- [x] Seam 2 test: every Act I case and day file passes validation
+
+## Comments
+
+- 2026-10-27 — Implemented. Day 10 has eight cases covering R1–R9 and R14 (two honest; 10-6 is an unequal wheat-for-barley exchange so R6, Reject with advice, is reviewed too). The drawer's hidden compartment can be opened at the booth or the noon break; reading the notebook sets `act2Hook`. Day 7 is the leanest on honest visitors (one in four); the per-day check allows 20–60%.

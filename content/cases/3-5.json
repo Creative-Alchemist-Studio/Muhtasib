@@ -1,0 +1,24 @@
+{
+  "id": "3-5",
+  "title": "قرضِ اوستا",
+  "day": 3,
+  "visitor": {"name": "اوستا حمید", "role": "مسگر پیر", "portrait": "ostad-hamid_neutral"},
+  "companion": {"name": "مریم", "role": "مادر جوان", "portrait": "arch-young-mother"},
+  "presents": [
+    {
+      "id": "hamid-deed", "kind": "document", "label": "قرض‌نامهٔ مریم", "texture": "doc-loan-deed",
+      "heading": "قرض‌نامه",
+      "lines": ["قرض‌دهنده: اوستا حمیدِ مسگر", "قرض‌گیرنده: مریم، همسرِ رحمانِ نجار", "مبلغ قرض: ۲۰ شاهی", "بازپرداخت: ۲۰ شاهی، هر وقت توانست"],
+      "seal": {"guild": "guild-copper", "forged": false},
+      "parties": [{"id": "hamid", "name": "اوستا حمیدِ مسگر"}, {"id": "maryam", "name": "مریم"}]
+    }
+  ],
+  "claim": "بیست شاهی قرض، بیست شاهی پس. مُهرش کن که بعدها کسی حرف درنیاورد.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "approve": {"flags": {"hamidTrusts": true}, "reply": {"speaker": "اوستا حمید", "line": "خوب است. حسابِ روشن، دوستیِ روشن.", "portrait": "ostad-hamid_approving"}},
+    "reject": {"citation": true, "reply": {"speaker": "اوستا حمید", "line": "قرضِ بی‌سود را رد می‌کنی؟ دفترت را دوباره بخوان، جوان.", "portrait": "ostad-hamid_disappointed"}},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "اوستا حمید", "line": "جریمه؟ برای کار خیر؟", "portrait": "ostad-hamid_disappointed"}}
+  },
+  "fiqh": {"tag": "R3", "status": "pending review"}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "10-7",
+  "title": "شرطِ تیراندازی",
+  "day": 10,
+  "visitor": {"name": "سارو", "role": "ساربان", "portrait": "arch-caravan-driver"},
+  "companion": {"name": "ممد", "role": "پسرِ پادو", "portrait": "arch-errand-boy"},
+  "presents": [
+    {
+      "id": "archery-slip", "kind": "document", "label": "قرارِ شرط بر تیرانداز", "texture": "doc-receipt",
+      "heading": "قرار",
+      "lines": ["سارو و ممد، تماشاگرانِ مسابقهٔ تیراندازیِ میدان"],
+      "clauses": [{"id": "terms", "text": "اگر تیرِ پهلوان رستم به خال بخورد، ممد سه شاهی به سارو می‌دهد؛ وگرنه برعکس."}],
+      "parties": [{"id": "saro", "name": "سارو"}, {"id": "mamad", "name": "ممد"}]
+    }
+  ],
+  "claim": "تیراندازی که رواست، آقا! خودتان گفتید.",
+  "tell": "جایزهٔ تیرانداز رواست، شرطِ تماشاگر نه.",
+  "discrepancies": [
+    {"id": "archery-bet", "between": ["archery-slip#terms", "rule:prize-contests"], "note": "سارو و ممد تیر نمی‌اندازند؛ فقط شرط می‌بندند.",
+     "exchange": [{"speaker": "ممد", "line": "پس من هم تیراندازی یاد می‌گیرم!"}]}
+  ],
+  "correctVerdicts": ["reject"],
+  "consequences": {
+    "approve": {"citation": true}
+  },
+  "fiqh": {"tag": "R7", "status": "pending review"}
+}

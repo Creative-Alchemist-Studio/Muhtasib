@@ -1,0 +1,16 @@
+{
+  "id": "1-6",
+  "title": "یک مشت اضافه",
+  "day": 1,
+  "visitor": {"name": "راجه بهادر", "role": "بازرگان هندی", "portrait": "arch-indian-trader"},
+  "presents": [
+    {"id": "bahadur-rice", "kind": "goods", "label": "کیسهٔ برنج هندی", "texture": "goods-sack_rice", "panTexture": "goods-heap_rice", "nominalMass": 1, "trueMass": 1.04}
+  ],
+  "claim": "یک من برنج هندی. همیشه یک مشت رویش می‌ریزم تا مشتری دعایم کند.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}, "reply": {"speaker": "راجه بهادر", "line": "جریمه برای اینکه بیشتر داده‌ام؟ در دهلی چنین چیزی ندیده بودم."}},
+    "reject": {"citation": true, "reply": {"speaker": "راجه بهادر", "line": "کیسهٔ من سنگین‌تر است، نه سبک‌تر. باز هم می‌آیم."}}
+  },
+  "fiqh": {"tag": "R1", "status": "pending review"}
+}

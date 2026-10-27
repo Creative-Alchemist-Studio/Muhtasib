@@ -1,12 +1,16 @@
 import Phaser from "phaser";
-import { createCampaign, type Campaign } from "../core/campaign";
-import type { CampaignEvent, Content, DeskItem, Pan, Verdict } from "../core/types";
+import { TUNING } from "../core/tuning";
+import type { Action, CampaignEvent, DeskItem, Pan, Tool, Verdict } from "../core/types";
 import { STRINGS } from "../strings/fa";
+import { lightBeam, playBleed, playDrop } from "../view/effects";
+import { openDocument, openLedger, openLens, openNotebook, openRegistry, openRulebook, type EvidencePicker } from "../view/overlays";
 import { startBlinking } from "../view/portraits";
+import { session } from "../view/session";
 import { playKnock, playStamp } from "../view/sfx";
 import { bodyText, headerText } from "../view/text";
+import { addSettings, button, modal, paragraph } from "../view/ui";
 
-// Layout follows AssetsTODO §2: window zone 0–470 with the visitor bottom-anchored
+// Layout follows AssetsTODO §2: window zone 0–470 with visitors bottom-anchored
 // at the counter line, desk 470–1080 below.
 const COUNTER_LINE = 470;
 const PIVOT = { x: 960, y: 650 };
@@ -14,98 +18,141 @@ const BEAM_HALF = 290;
 const PAN_DROP_RADIUS = 190;
 const PAN_FLOOR = 178; // from the pan's hanging ring down to where goods rest
 const PRESENT_SLOTS = [
-  { x: 260, y: 790 },
-  { x: 480, y: 990 },
-  { x: 620, y: 1010 },
+  { x: 210, y: 800 },
+  { x: 440, y: 790 },
+  { x: 240, y: 1000 },
+  { x: 470, y: 1000 },
 ];
 const OFFICIAL_SLOTS = [
-  { x: 1500, y: 735 },
-  { x: 1630, y: 745 },
-  { x: 1735, y: 752 },
-  { x: 1825, y: 758 },
+  { x: 1300, y: 770 },
+  { x: 1440, y: 780 },
+  { x: 1560, y: 785 },
+  { x: 1660, y: 790 },
 ];
-const STAMP_Y = 935;
-const STAMP_SLOT_X = [1450, 1630, 1810];
-const STAMP_DROP_DISTANCE = 140;
+const BOOKS = { rulebook: { x: 80, y: 595 }, registry: { x: 190, y: 595 }, ledger: { x: 300, y: 595 } };
+const PURSE = { x: 410, y: 570 };
+const BOWL = { x: 1200, y: 600 };
+const SLATE = { x: 1400, y: 600 };
+const MAGNIFIER = { x: 1580, y: 610 };
+const DRAWER = { x: 760, y: 1020 };
+const POUCH = { x: 640, y: 585 };
+const STAMP_Y = 950;
+const STAMP_DROP_DISTANCE = 120;
 const CASE_END_PAUSE = 1600;
-const SPEECH_RIGHT = 1790; // speech is right-aligned, reading toward the visitor
+const SPEECH_RIGHT = 1840;
+const DOC_DESK_SCALE = 0.25;
+const DEPTH = { item: 10, dragged: 30, ui: 40, speech: 45, subtitle: 50 };
 
+/** The booth: visitors one at a time, every desk tool, the noon break and the day's end. */
 export class BoothScene extends Phaser.Scene {
-  private campaign!: Campaign;
-  private portrait!: Phaser.GameObjects.Image;
-  private stopBlinking = () => {};
+  private portraits: Phaser.GameObjects.Image[] = [];
+  private stopBlinking: (() => void)[] = [];
   private speakerText!: Phaser.GameObjects.Text;
   private speechText!: Phaser.GameObjects.Text;
+  private speechQueue: { speaker: string; line: string; portrait?: string }[] = [];
+  private speechTimer?: Phaser.Time.TimerEvent;
   private beam!: Phaser.GameObjects.Image;
   private pans!: Record<Pan, Phaser.GameObjects.Image>;
   private beamAngle = 0;
   private items = new Map<string, Phaser.GameObjects.Image>();
   private homes = new Map<string, { x: number; y: number }>();
   private impressions: Phaser.GameObjects.GameObject[] = [];
+  private caseObjects: Phaser.GameObjects.GameObject[] = [];
+  private askButtons: Phaser.GameObjects.GameObject[] = [];
   private purseText!: Phaser.GameObjects.Text;
   private subtitle!: Phaser.GameObjects.Text;
   private subtitleTimer?: Phaser.Time.TimerEvent;
+  private drawLight!: (t: number) => void;
+  private drawer?: Phaser.GameObjects.Image;
+  private pouch?: Phaser.GameObjects.Image;
+  private noonLayer?: Phaser.GameObjects.Container;
+  private overlay?: Phaser.GameObjects.Container;
+  private compareTray?: Phaser.GameObjects.Container;
+  private picks: { id: string; label: string }[] = [];
+  private comparing = false;
   private busy = false;
 
-  constructor(private readonly content: Content) {
+  constructor() {
     super("booth");
   }
 
+  private get campaign() {
+    return session().campaign;
+  }
+
+  private get content() {
+    return session().content;
+  }
+
+  private has(tool: Tool) {
+    return this.campaign.state.unlocked.tools.includes(tool);
+  }
+
   create() {
-    this.items.clear();
-    this.homes.clear();
+    this.items = new Map();
+    this.homes = new Map();
     this.impressions = [];
-    this.beamAngle = 0;
+    this.caseObjects = [];
+    this.askButtons = [];
+    this.speechQueue = [];
+    this.portraits = [];
+    this.stopBlinking = [];
+    this.picks = [];
+    this.comparing = false;
     this.busy = false;
+    this.beamAngle = this.campaign.state.tilt;
+    this.overlay = undefined;
+    this.noonLayer = undefined;
+    this.pouch = undefined;
     this.input.dragDistanceThreshold = 6;
-    this.campaign = createCampaign(this.content);
-    const arrival = this.campaign.beginDay(1);
 
     this.add.image(0, 0, "booth-bazaar-view").setOrigin(0).setDepth(0);
-    this.portrait = this.add.image(960, COUNTER_LINE, "__DEFAULT").setOrigin(0.5, 1).setDepth(1).setVisible(false);
+    this.add.image(0, 470, "crowd-passersby_autumn").setOrigin(0, 1).setDepth(0.5).setAlpha(0.8);
+    for (let i = 0; i < 2; i++) {
+      this.portraits.push(this.add.image(960, COUNTER_LINE, "__DEFAULT").setOrigin(0.5, 1).setDepth(1).setVisible(false));
+    }
     this.add.image(0, 0, "booth-window-frame").setOrigin(0).setDepth(2);
     this.add.image(0, COUNTER_LINE, "desk-surface").setOrigin(0).setDepth(3);
     this.add.image(0, 430, "booth-counter").setOrigin(0).setDepth(4);
+    this.drawLight = lightBeam(this, 3.5);
 
-    this.speakerText = this.add
-      .text(SPEECH_RIGHT, 70, "", headerText({ fontSize: "44px" }))
-      .setOrigin(1, 0)
-      .setDepth(5)
-      .setShadow(2, 2, "#000", 4);
+    this.speakerText = this.add.text(SPEECH_RIGHT, 30, "", headerText({ fontSize: "38px" })).setOrigin(1, 0).setDepth(DEPTH.speech).setShadow(2, 2, "#000", 4);
     this.speechText = this.add
-      .text(SPEECH_RIGHT, 190, "", bodyText({
-        fontSize: "34px",
-        align: "right",
-        backgroundColor: "#2a1a10cc",
-        padding: { x: 18, y: 12 },
-        wordWrap: { width: 560 },
-      }))
+      .text(SPEECH_RIGHT, 175, "", bodyText({ fontSize: "30px", backgroundColor: "#2a1a10dd", padding: { x: 18, y: 12 }, wordWrap: { width: 520 } }))
       .setOrigin(1, 0)
-      .setDepth(5)
-      .setVisible(false);
+      .setDepth(DEPTH.speech)
+      .setVisible(false)
+      .setInteractive({ useHandCursor: true });
+    this.speechText.on("pointerup", () => this.nextSpeech());
 
     this.buildScale();
-    this.campaign.state.unlockedVerdicts.forEach((verdict, i) => this.addStamp(verdict, i));
+    this.buildTools();
+    this.campaign.state.unlocked.verdicts.forEach((verdict, i) => this.addStamp(verdict, i));
 
-    this.add.image(110, 1000, "purse-yusuf").setDepth(5).setDisplaySize(130, 130);
-    this.purseText = this.add
-      .text(185, 1000, "", bodyText({ fontSize: "32px" }))
-      .setOrigin(0, 0.5)
-      .setDepth(5)
-      .setShadow(2, 2, "#000", 4);
     this.subtitle = this.add
-      .text(960, 1050, "", bodyText({
-        fontSize: "30px",
-        color: "#ffffff",
-        backgroundColor: "#000000b0",
-        padding: { x: 14, y: 6 },
-      }))
+      .text(960, 1070, "", bodyText({ fontSize: "28px", color: "#ffffff", backgroundColor: "#000000c0", padding: { x: 14, y: 6 } }))
       .setOrigin(0.5, 1)
-      .setDepth(50)
+      .setDepth(DEPTH.subtitle)
       .setVisible(false);
+    addSettings(this, 1870, 545, () => this.scene.restart());
+    button(this, 1720, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } }).setDepth(DEPTH.ui);
+
+    this.events.off("wake");
+    this.events.on("wake", (_sys: unknown, data?: { events?: CampaignEvent[] }) => this.play(data?.events ?? []));
 
     this.updatePurse();
-    this.play(arrival);
+    this.drawLight(this.campaign.state.time / TUNING.daylight);
+    this.renderFromState();
+  }
+
+  /** Rebuilds the booth from the core's state: used on entry and after a restart (e.g. text size). */
+  private renderFromState() {
+    const state = this.campaign.state;
+    if (state.phase === "noon") this.showNoon();
+    if (state.currentCase) {
+      this.showCase();
+      this.say(state.currentCase.visitor.name, state.currentCase.claim);
+    }
   }
 
   // ---- Static desk furniture ------------------------------------------------
@@ -120,47 +167,97 @@ export class BoothScene extends Phaser.Scene {
     this.positionPans();
   }
 
+  /** The merchant's own balance replaces the official one while their case lasts. */
+  private dressScale() {
+    const merchant = !!this.content.cases[this.campaign.state.currentCase?.id ?? ""]?.scale;
+    this.beam.setTexture(merchant ? "merchant-scale-beam" : "scale-beam");
+    this.pans.left.setTexture(merchant ? "merchant-scale-pan" : "scale-pan");
+    this.pans.right.setTexture(merchant ? "merchant-scale-pan" : "scale-pan");
+  }
+
+  private buildTools() {
+    const book = (key: string, at: { x: number; y: number }, open: () => void) =>
+      this.add.image(at.x, at.y, key).setDisplaySize(100, 133).setDepth(5).setInteractive({ useHandCursor: true }).on("pointerup", open);
+
+    book("rulebook_closed", BOOKS.rulebook, () => this.openOverlay(openRulebook(this, this.content, this.campaign.state.unlocked.rules, this.picker())));
+    if (this.has("sealRegistry")) book("seal-registry_closed", BOOKS.registry, () => this.openOverlay(openRegistry(this, this.picker())));
+    if (this.has("debtorsLedger")) {
+      book("debtors-ledger_closed", BOOKS.ledger, () =>
+        this.openOverlay(openLedger(this, this.content, this.campaign.state.ledgerNames, this.picker())),
+      );
+    }
+
+    this.add.image(PURSE.x, PURSE.y, "purse-yusuf").setDisplaySize(84, 84).setDepth(5);
+    this.purseText = this.add.text(PURSE.x, PURSE.y + 44, "", bodyText({ fontSize: "22px" })).setOrigin(0.5, 0).setDepth(5).setShadow(2, 2, "#000", 4);
+
+    if (this.has("waterBowl")) this.add.image(BOWL.x, BOWL.y, "water-bowl").setDisplaySize(196, 140).setDepth(5);
+    if (this.has("dropSlate")) this.add.image(SLATE.x, SLATE.y, "drop-slate").setDisplaySize(182, 140).setDepth(5);
+    if (this.has("magnifier")) {
+      const lens = this.add.image(MAGNIFIER.x, MAGNIFIER.y, "magnifier").setDisplaySize(99, 144).setDepth(20).setInteractive({ draggable: true });
+      lens.on("drag", (_p: Phaser.Input.Pointer, x: number, y: number) => lens.setPosition(x, y));
+      lens.on("dragend", (pointer: Phaser.Input.Pointer) => {
+        dropAt(lens, pointer);
+        const target = this.itemUnder(lens.x, lens.y + 40);
+        this.tweens.add({ targets: lens, x: MAGNIFIER.x, y: MAGNIFIER.y, duration: 250 });
+        if (target && !this.busy) this.send({ type: "magnify", item: target });
+      });
+    }
+    if (this.has("drawer")) {
+      const notebookDay = !!this.content.days[this.campaign.state.day]?.notebook;
+      const key = this.campaign.state.notebook !== "hidden" ? "drawer_hidden-compartment" : "drawer_closed";
+      this.drawer = this.add.image(DRAWER.x, DRAWER.y, key).setDisplaySize(300, 110).setDepth(4.5);
+      if (notebookDay) {
+        this.drawer.setInteractive({ useHandCursor: true }).on("pointerup", () => this.openCompartment());
+        if (this.campaign.state.notebook !== "hidden") this.showNotebook();
+      }
+    }
+  }
+
   private addStamp(verdict: Verdict, slot: number) {
-    const home = { x: STAMP_SLOT_X[slot] ?? 1450 + slot * 180, y: STAMP_Y };
-    const stamp = this.add.image(home.x, home.y, `stamp_${verdict}`).setDepth(20).setInteractive({ draggable: true });
+    const home = { x: 1860 - slot * 135, y: STAMP_Y };
+    const stamp = this.add.image(home.x, home.y, `stamp_${verdict}`).setDisplaySize(112, 140).setDepth(20).setInteractive({ draggable: true });
     this.add
-      .text(home.x, home.y + 104, STRINGS.verdict[verdict], bodyText({ fontSize: "24px", align: "center" }))
+      .text(home.x, home.y + 74, STRINGS.verdict[verdict], bodyText({ fontSize: "19px", align: "center", wordWrap: { width: 130 } }))
       .setOrigin(0.5, 0)
       .setDepth(20)
       .setShadow(2, 2, "#000", 4);
 
-    stamp.on("dragstart", () => stamp.setDepth(40));
+    stamp.on("dragstart", () => stamp.setDepth(DEPTH.dragged));
     stamp.on("drag", (_p: Phaser.Input.Pointer, x: number, y: number) => stamp.setPosition(x, y));
-    stamp.on("dragend", () => {
+    stamp.on("dragend", (pointer: Phaser.Input.Pointer) => {
+      dropAt(stamp, pointer);
       const dropped = { x: stamp.x, y: stamp.y };
       this.tweens.add({ targets: stamp, x: home.x, y: home.y, duration: 250, onComplete: () => stamp.setDepth(20) });
-      if (this.busy) return;
-      if (Phaser.Math.Distance.BetweenPoints(dropped, home) < STAMP_DROP_DISTANCE) return;
+      if (this.busy || Phaser.Math.Distance.BetweenPoints(dropped, home) < STAMP_DROP_DISTANCE) return;
       this.stampAt(verdict, dropped);
     });
   }
 
   // ---- Input → core actions -------------------------------------------------
 
+  private send(action: Action): CampaignEvent[] {
+    const events = this.campaign.send(action);
+    this.play(events);
+    return events;
+  }
+
   private stampAt(verdict: Verdict, at: { x: number; y: number }) {
     const events = this.campaign.send({ type: "stamp", verdict });
-    if (events[0]?.type === "actionRefused") return;
-    const ink = this.add.image(at.x, at.y + 60, `ink_${verdict}`).setDepth(15).setScale(0.75).setAlpha(0);
+    if (events[0]?.type === "actionRefused") return this.play(events);
+    // Each impression has its own emblem plus a text label, so verdicts never rely on ink colour.
+    const ink = this.add.image(at.x, at.y + 50, `ink_${verdict}`).setDepth(15).setScale(0.6).setAlpha(0);
     const label = this.add
-      .text(at.x, at.y + 175, STRINGS.verdict[verdict], bodyText({
-        fontSize: "26px",
-        backgroundColor: "#00000088",
-        padding: { x: 8, y: 2 },
-      }))
+      .text(at.x, at.y + 150, STRINGS.verdict[verdict], bodyText({ fontSize: "26px", backgroundColor: "#00000088", padding: { x: 8, y: 2 } }))
       .setOrigin(0.5, 0)
       .setDepth(15);
     this.impressions.push(ink, label);
-    this.tweens.add({ targets: ink, alpha: 0.92, scale: 0.7, duration: 90 });
+    this.tweens.add({ targets: ink, alpha: 0.92, scale: 0.55, duration: 90 });
     this.play(events);
   }
 
   private makeItem(item: DeskItem, home: { x: number; y: number }) {
-    const sprite = this.add.image(home.x, home.y, item.texture).setDepth(10).setInteractive({ draggable: true });
+    const sprite = this.add.image(home.x, home.y, item.texture).setDepth(DEPTH.item).setInteractive({ draggable: true });
+    if (item.kind === "document") sprite.setScale(DOC_DESK_SCALE);
     this.items.set(item.id, sprite);
     this.homes.set(item.id, home);
 
@@ -168,21 +265,66 @@ export class BoothScene extends Phaser.Scene {
     sprite.on("pointerdown", () => (dragged = false));
     sprite.on("dragstart", () => {
       dragged = true;
-      sprite.setDepth(30);
+      sprite.setDepth(DEPTH.dragged);
     });
     sprite.on("drag", (_p: Phaser.Input.Pointer, x: number, y: number) => sprite.setPosition(x, y));
-    sprite.on("dragend", () => {
-      sprite.setDepth(10);
+    sprite.on("dragend", (pointer: Phaser.Input.Pointer) => {
+      dropAt(sprite, pointer);
+      sprite.setDepth(DEPTH.item);
       if (this.busy) return this.layoutItems();
-      const pan = this.panUnder(sprite.x, sprite.y);
       const current = this.deskItem(item.id)?.location;
-      if (pan) this.play(this.campaign.send({ type: "placeOnPan", item: item.id, pan }));
-      else if (current !== "desk") this.play(this.campaign.send({ type: "removeFromPan", item: item.id }));
+      if (this.near(sprite, BOWL, 110) && this.has("waterBowl")) this.send({ type: "testInBowl", item: item.id });
+      else if (this.near(sprite, SLATE, 100) && this.has("dropSlate")) this.send({ type: "testOnSlate", item: item.id });
+      else {
+        const pan = item.kind === "document" ? undefined : this.panUnder(sprite.x, sprite.y);
+        if (pan) this.send({ type: "placeOnPan", item: item.id, pan });
+        else if (current !== "desk") this.send({ type: "removeFromPan", item: item.id });
+      }
       this.layoutItems();
     });
     sprite.on("pointerup", () => {
       if (dragged || this.busy) return;
-      this.play(this.campaign.send({ type: "tap", item: item.id }));
+      if (this.comparing && item.kind !== "document") return this.pick(item.id, item.label);
+      if (item.kind === "document") return this.readDocument(item.id);
+      this.send({ type: "tap", item: item.id });
+    });
+  }
+
+  private readDocument(id: string) {
+    const item = this.deskItem(id);
+    if (!item) return;
+    const def = this.content.cases[this.campaign.state.currentCase?.id ?? ""];
+    const warrant = def?.warehouse && this.has("warrant") ? { label: STRINGS.executeWarrant, onClick: () => this.inspectWarehouse() } : undefined;
+    this.openOverlay(openDocument(this, item as DeskItem, this.picker(), warrant));
+  }
+
+  private inspectWarehouse() {
+    const events = this.campaign.send({ type: "inspectWarehouse" });
+    if (events[0]?.type === "actionRefused") return this.play(events);
+    this.closeOverlay();
+    this.play(events.filter((e) => e.type !== "warehouseOpened"));
+    this.scene.sleep();
+    this.scene.launch("warehouse");
+  }
+
+  private openCompartment() {
+    if (this.busy) return;
+    if (this.campaign.state.notebook === "hidden") {
+      const events = this.send({ type: "openCompartment" });
+      if (events[0]?.type === "actionRefused") return;
+      this.drawer?.setTexture("drawer_hidden-compartment");
+      this.showSubtitle(STRINGS.notebookFound, 3000);
+      this.showNotebook();
+    }
+  }
+
+  private showNotebook() {
+    const notebook = this.add.image(DRAWER.x, DRAWER.y - 70, "notebook_closed").setDisplaySize(104, 136).setDepth(DEPTH.item + 1);
+    notebook.setInteractive({ useHandCursor: true }).on("pointerup", () => {
+      const events = this.campaign.send({ type: "readNotebook" });
+      const read = events.find((e) => e.type === "notebookRead");
+      const pages = read?.type === "notebookRead" ? read.pages : (this.content.days[this.campaign.state.day]?.notebook?.pages ?? []);
+      this.openOverlay(openNotebook(this, pages));
     });
   }
 
@@ -192,8 +334,83 @@ export class BoothScene extends Phaser.Scene {
     );
   }
 
+  private near(sprite: { x: number; y: number }, at: { x: number; y: number }, radius: number) {
+    return Phaser.Math.Distance.BetweenPoints(sprite, at) < radius;
+  }
+
+  private itemUnder(x: number, y: number): string | undefined {
+    let best: string | undefined;
+    let bestDistance = Infinity;
+    for (const [id, sprite] of this.items) {
+      const d = Phaser.Math.Distance.Between(x, y, sprite.x, sprite.y);
+      if (d < Math.max(sprite.displayWidth, sprite.displayHeight) / 2 + 30 && d < bestDistance) {
+        best = id;
+        bestDistance = d;
+      }
+    }
+    return best;
+  }
+
   private deskItem(id: string) {
     return this.campaign.state.desk.find((item) => item.id === id);
+  }
+
+  // ---- Compare mode ---------------------------------------------------------
+
+  private picker(): EvidencePicker {
+    return { active: this.comparing, pick: (id, label) => this.pick(id, label) };
+  }
+
+  private toggleCompare() {
+    if (this.busy || !this.campaign.state.currentCase) return;
+    this.comparing = !this.comparing;
+    this.picks = [];
+    this.drawCompareTray();
+  }
+
+  private pick(id: string, label: string) {
+    if (!this.comparing || this.picks.some((p) => p.id === id)) return;
+    this.picks.push({ id, label });
+    this.drawCompareTray();
+    if (this.picks.length < 2) return;
+    const [a, b] = [this.picks[0]!, this.picks[1]!];
+    this.comparing = false;
+    this.picks = [];
+    this.closeOverlay();
+    this.drawCompareTray();
+    this.send({ type: "compare", a: a.id, b: b.id });
+  }
+
+  private drawCompareTray() {
+    this.compareTray?.destroy();
+    this.compareTray = undefined;
+    if (!this.comparing) return;
+    // Above the reading overlays, in the window's free left corner, so picks stay visible.
+    const tray = this.add.container(0, 0).setDepth(300);
+    const lines = [STRINGS.compareHint, ...this.picks.map((p, i) => `${i + 1}. ${p.label}`)];
+    const texts = lines.map((line, i) =>
+      this.add.text(700, 22 + i * 36, line, bodyText({ fontSize: "22px", wordWrap: { width: 640 } })).setOrigin(1, 0),
+    );
+    const height = texts.reduce((sum, t) => sum + t.height, 0) + 70;
+    tray.add(this.add.rectangle(40, 10, 680, height, 0x1a2a40, 0.94).setOrigin(0));
+    let y = 22;
+    for (const t of texts) {
+      t.setY(y);
+      y += t.height + 4;
+    }
+    tray.add(texts);
+    tray.add(button(this, 100, height - 12, STRINGS.compareCancel, () => this.toggleCompare(), { fontSize: "20px", padding: { x: 10, y: 4 } }));
+    this.compareTray = tray;
+  }
+
+  private openOverlay(panel: Phaser.GameObjects.Container) {
+    this.overlay?.destroy();
+    this.overlay = panel;
+  }
+
+  private closeOverlay() {
+    if (this.overlay?.active) this.overlay.destroy();
+    this.overlay = undefined;
   }
 
   // ---- Core events → view ---------------------------------------------------
@@ -205,31 +422,79 @@ export class BoothScene extends Phaser.Scene {
       const event = events[i]!;
       switch (event.type) {
         case "visitorArrived":
-          this.showVisitor(event.visitor.portrait);
+          this.showCase();
           break;
         case "dialogue":
-          this.speak(event.speaker, event.line);
+          this.say(event.speaker, event.line, event.portrait);
           break;
         case "scaleTilted":
           this.tiltBeam(event.angle);
           break;
+        case "pansSwapped":
+          this.layoutItems();
+          break;
         case "knock":
           playKnock(event.sound);
           this.showSubtitle(STRINGS.knockSubtitle[event.sound]);
+          break;
+        case "bleed":
+          playBleed(this, BOWL.x, BOWL.y - 6, event.profile, DEPTH.item - 1);
+          this.showSubtitle(STRINGS.bleedCaption[event.profile], 3500);
+          break;
+        case "drop":
+          playDrop(this, SLATE.x, SLATE.y - 10, event.profile, DEPTH.item - 1);
+          this.showSubtitle(STRINGS.dropCaption[event.profile], 3500);
+          break;
+        case "magnified": {
+          const texture = event.texture ?? this.deskItem(event.item)?.texture ?? "__DEFAULT";
+          this.openOverlay(openLens(this, texture, event.note));
+          break;
+        }
+        case "discrepancyRevealed": {
+          const forged = event.id.startsWith("forged-seal:");
+          this.showSubtitle(forged ? STRINGS.forgedSeal : STRINGS.discrepancy(event.note), 4500);
+          this.drawAskButtons();
+          break;
+        }
+        case "sealMatched":
+          this.showSubtitle(STRINGS.sealMatched, 3000);
+          break;
+        case "noConflict":
+          this.showSubtitle(STRINGS.noConflict, 2500);
+          break;
+        case "bribeOffered":
+          this.showPouch();
+          break;
+        case "bribePocketed":
+          this.pouch?.destroy();
+          this.updatePurse();
+          this.showSubtitle(STRINGS.pocketed(event.amount), 2500);
+          break;
+        case "bribeReturned":
+          this.pouch?.destroy();
+          this.showSubtitle(STRINGS.returned(event.amount), 2500);
           break;
         case "verdictStamped":
           playStamp();
           this.cameras.main.shake(90, 0.003);
           this.showSubtitle(STRINGS.stampSubtitle);
           break;
+        case "advice":
+          this.say(this.campaign.state.currentCase?.visitor.name ?? "", event.line);
+          break;
         case "wageEarned":
           earned = true;
           this.updatePurse();
           this.showSubtitle(STRINGS.wageEarned(event.amount), 1500);
           break;
+        case "timeAdvanced":
+          this.drawLight(event.time / TUNING.daylight);
+          break;
         case "caseEnded": {
           if (!earned) this.showSubtitle(STRINGS.noWage, 1500);
           this.busy = true;
+          this.comparing = false;
+          this.drawCompareTray();
           const rest = events.slice(i + 1);
           this.time.delayedCall(CASE_END_PAUSE, () => {
             this.clearCase();
@@ -238,57 +503,134 @@ export class BoothScene extends Phaser.Scene {
           });
           return;
         }
-        case "dayEnded":
-          this.showDayEnd(event.day);
+        case "noonBreak":
+          this.showNoon();
           break;
+        case "dayEnded":
+          this.showDayEnd(event, events.find((e) => e.type === "sentHome"));
+          return;
+        case "endingReached":
+          session().route(this);
+          return;
         case "actionRefused":
           console.warn(`Refused ${event.action.type}: ${event.reason}`);
+          break;
+        default:
           break;
       }
     }
   }
 
-  private showVisitor(portrait: string) {
-    this.portrait.setTexture(portrait).setVisible(true).setAlpha(0).setY(COUNTER_LINE + 40);
-    this.tweens.add({ targets: this.portrait, alpha: 1, y: COUNTER_LINE, duration: 450, ease: "Sine.Out" });
-    this.stopBlinking();
-    this.stopBlinking = startBlinking(this, this.portrait, portrait);
+  private showCase() {
+    const state = this.campaign.state;
+    const current = state.currentCase;
+    if (!current) return;
+    const people = [current.visitor, ...(current.companion ? [current.companion] : [])];
+    const xs = people.length === 2 ? [760, 1160] : [960];
+    this.stopBlinking.forEach((stop) => stop());
+    this.stopBlinking = [];
+    this.portraits.forEach((portrait, i) => {
+      const person = people[i];
+      portrait.setVisible(!!person);
+      if (!person) return;
+      portrait.setTexture(person.portrait).setX(xs[i]!).setAlpha(0).setY(COUNTER_LINE + 40);
+      this.tweens.add({ targets: portrait, alpha: 1, y: COUNTER_LINE, duration: 450, ease: "Sine.Out" });
+      this.stopBlinking.push(startBlinking(this, portrait, person.portrait));
+    });
+    this.speechText.setWordWrapWidth(people.length === 2 ? 420 : 520);
 
+    this.dressScale();
     const official = new Set(this.content.officialWeights.map((item) => item.id));
-    const presents = this.campaign.state.desk.filter((item) => !official.has(item.id));
-    const officials = this.campaign.state.desk.filter((item) => official.has(item.id));
-    presents.forEach((item, i) => this.makeItem(item, PRESENT_SLOTS[i % PRESENT_SLOTS.length]!));
-    officials.forEach((item, i) => this.makeItem(item, OFFICIAL_SLOTS[i % OFFICIAL_SLOTS.length]!));
+    const presents = state.desk.filter((item) => !official.has(item.id));
+    const officials = state.desk.filter((item) => official.has(item.id));
+    presents.forEach((item, i) => this.makeItem(item as DeskItem, PRESENT_SLOTS[i % PRESENT_SLOTS.length]!));
+    officials.forEach((item, i) => this.makeItem(item as DeskItem, OFFICIAL_SLOTS[i % OFFICIAL_SLOTS.length]!));
+    this.beamAngle = state.tilt;
+    this.positionPans();
+    this.layoutItems();
+    if (state.pouch) this.showPouch();
+    this.drawAskButtons();
   }
 
-  private speak(speaker: string, line: string) {
-    const visitor = this.campaign.state.currentCase?.visitor;
-    this.speakerText.setText(visitor ? STRINGS.speaker(speaker, visitor.role) : speaker);
-    this.speechText.setText(STRINGS.quote(line)).setVisible(true);
+  private showPouch() {
+    this.pouch?.destroy();
+    const pouch = this.add.image(POUCH.x, POUCH.y, "bribe-pouch_closed").setDisplaySize(110, 110).setDepth(DEPTH.item + 2);
+    pouch.setInteractive({ draggable: true, useHandCursor: true });
+    pouch.on("pointerover", () => this.showSubtitle(STRINGS.pouchHint, 2500));
+    pouch.on("drag", (_p: Phaser.Input.Pointer, x: number, y: number) => pouch.setPosition(x, y));
+    pouch.on("dragend", (pointer: Phaser.Input.Pointer) => {
+      dropAt(pouch, pointer);
+      if (this.busy) return pouch.setPosition(POUCH.x, POUCH.y);
+      // Back across the desk toward the visitor returns it; into the drawer pockets it.
+      if (pouch.y < COUNTER_LINE + 20) this.send({ type: "returnBribe" });
+      else if (this.drawer && this.near(pouch, DRAWER, 160)) this.send({ type: "pocketBribe" });
+      else this.tweens.add({ targets: pouch, x: POUCH.x, y: POUCH.y, duration: 200 });
+    });
+    this.pouch = pouch;
+  }
+
+  /** One button per revealed discrepancy that has an exchange not yet asked about. */
+  private drawAskButtons() {
+    this.askButtons.forEach((b) => b.destroy());
+    this.askButtons = [];
+    const state = this.campaign.state;
+    const def = this.content.cases[state.currentCase?.id ?? ""];
+    const open = (def?.discrepancies ?? []).filter(
+      (d) => d.exchange?.length && state.revealed.includes(d.id) && !state.questioned.includes(d.id),
+    );
+    open.forEach((d, i) => {
+      const b = button(this, 330, 90 + i * 70, `${STRINGS.ask}: ${d.note}`, () => {
+        this.send({ type: "question", discrepancy: d.id });
+        this.drawAskButtons();
+      }, { fontSize: "20px", padding: { x: 12, y: 6 }, wordWrap: { width: 480 } });
+      this.askButtons.push(b.setDepth(DEPTH.speech));
+    });
+  }
+
+  private say(speaker: string, line: string, portrait?: string) {
+    this.speechQueue.push({ speaker, line, ...(portrait && { portrait }) });
+    if (!this.speechTimer) this.nextSpeech();
+  }
+
+  private nextSpeech() {
+    this.speechTimer?.remove();
+    this.speechTimer = undefined;
+    const next = this.speechQueue.shift();
+    if (!next) return;
+    const state = this.campaign.state.currentCase;
+    const people = state ? [state.visitor, ...(state.companion ? [state.companion] : [])] : [];
+    const person = people.find((p) => p.name === next.speaker);
+    this.speakerText.setText(person ? STRINGS.speaker(person.name, person.role) : next.speaker);
+    this.speechText.setText(STRINGS.quote(next.line)).setVisible(true);
+    if (next.portrait && person) this.portraits[people.indexOf(person)]?.setTexture(next.portrait);
+    if (this.speechQueue.length > 0) this.speechTimer = this.time.delayedCall(Math.max(2600, next.line.length * 70), () => this.nextSpeech());
   }
 
   private clearCase() {
-    this.stopBlinking();
-    this.tweens.add({ targets: this.portrait, alpha: 0, y: COUNTER_LINE + 40, duration: 350 });
+    this.stopBlinking.forEach((stop) => stop());
+    this.stopBlinking = [];
+    for (const portrait of this.portraits) this.tweens.add({ targets: portrait, alpha: 0, y: COUNTER_LINE + 40, duration: 350 });
+    this.speechQueue = [];
+    this.speechTimer?.remove();
+    this.speechTimer = undefined;
     this.speakerText.setText("");
     this.speechText.setVisible(false);
     for (const sprite of this.items.values()) sprite.destroy();
     this.items.clear();
     this.homes.clear();
-    for (const obj of this.impressions) obj.destroy();
+    [...this.impressions, ...this.caseObjects, ...this.askButtons].forEach((obj) => obj.destroy());
     this.impressions = [];
-    this.tiltBeam(this.campaign.state.tilt);
+    this.caseObjects = [];
+    this.askButtons = [];
+    this.pouch?.destroy();
+    this.closeOverlay();
+    this.tiltBeam(0);
+    this.dressScale();
   }
 
   private tiltBeam(angle: number) {
     this.tweens.killTweensOf(this);
-    this.tweens.add({
-      targets: this,
-      beamAngle: angle,
-      duration: 900,
-      ease: "Back.Out",
-      onUpdate: () => this.positionPans(),
-    });
+    this.tweens.add({ targets: this, beamAngle: angle, duration: 900, ease: "Back.Out", onUpdate: () => this.positionPans() });
     // A little sway on the pans as the beam settles.
     for (const pan of Object.values(this.pans)) {
       this.tweens.killTweensOf(pan);
@@ -325,22 +667,18 @@ export class BoothScene extends Phaser.Scene {
       const { x, y } = this.pans[pan];
       inPan.forEach((item, i) => {
         const sprite = this.items.get(item.id);
-        if (!sprite || sprite.depth === 30) return; // being dragged
+        if (!sprite || sprite.depth === DEPTH.dragged) return;
         this.tweens.killTweensOf(sprite);
         sprite.setTexture(item.panTexture ?? item.texture);
         const spread = (i - (inPan.length - 1) / 2) * 70;
-        sprite.setPosition(x + spread, y + PAN_FLOOR - sprite.height / 2);
+        sprite.setPosition(x + spread, y + PAN_FLOOR - sprite.displayHeight / 2);
       });
     }
   }
 
-  private purseTotal() {
-    const { clean, tainted } = this.campaign.state.purse;
-    return clean + tainted;
-  }
-
   private updatePurse() {
-    this.purseText.setText(STRINGS.purse(this.purseTotal()));
+    const { clean, tainted } = this.campaign.state.purse;
+    this.purseText.setText(STRINGS.purseSplit(clean, tainted));
   }
 
   private showSubtitle(text: string, ms = 2000) {
@@ -349,26 +687,45 @@ export class BoothScene extends Phaser.Scene {
     this.subtitleTimer = this.time.delayedCall(ms, () => this.subtitle.setVisible(false));
   }
 
-  private showDayEnd(day: number) {
-    this.add.rectangle(960, 540, 1920, 1080, 0x000000, 0.6).setDepth(90).setInteractive();
-    this.add
-      .text(960, 420, STRINGS.dayEnded(day), headerText({ fontSize: "64px" }))
-      .setOrigin(0.5)
-      .setDepth(91);
-    this.add
-      .text(960, 540, STRINGS.purse(this.purseTotal()), bodyText({ fontSize: "40px" }))
-      .setOrigin(0.5)
-      .setDepth(91);
-    const again = this.add
-      .text(960, 660, STRINGS.playAgain, bodyText({
-        fontSize: "36px",
-        color: "#2a1a10",
-        backgroundColor: "#f7e3b5",
-        padding: { x: 24, y: 12 },
-      }))
-      .setOrigin(0.5)
-      .setDepth(91)
-      .setInteractive({ useHandCursor: true });
-    again.on("pointerup", () => this.scene.restart());
+  // ---- Noon and sunset -------------------------------------------------------
+
+  private showNoon() {
+    this.noonLayer?.destroy();
+    const layer = this.add.container(0, 0).setDepth(DEPTH.speech + 1);
+    layer.add(this.add.image(0, 0, "booth-shutter-overlay").setOrigin(0));
+    layer.add(this.add.image(960, 900, "prop-noon-meal").setScale(0.8));
+    layer.add(this.add.rectangle(960, 225, 1000, 300, 0x1a1008, 0.8));
+    layer.add(this.add.text(960, 150, STRINGS.noon, headerText({ fontSize: "54px" })).setOrigin(0.5).setShadow(2, 2, "#000", 6));
+    layer.add(this.add.text(960, 260, STRINGS.noonHint, bodyText({ fontSize: "28px" })).setOrigin(0.5).setShadow(2, 2, "#000", 4));
+    layer.add(button(this, 960, 370, STRINGS.resume, () => {
+      layer.destroy();
+      this.noonLayer = undefined;
+      this.send({ type: "advance" });
+    }, { fontSize: "32px" }));
+    this.noonLayer = layer;
   }
+
+  private showDayEnd(event: Extract<CampaignEvent, { type: "dayEnded" }>, sentHome?: CampaignEvent) {
+    this.clearCase();
+    const panel = modal(this, 120);
+    panel.add(this.add.image(960, 540, "menu-panel").setDisplaySize(900, 860));
+    panel.add(this.add.text(960, 250, STRINGS.dayEnded(event.day), headerText({ fontSize: "46px", color: "#2a1a10" })).setOrigin(0.5));
+    const lines = [
+      ...(sentHome?.type === "sentHome" ? [STRINGS.sentHome(sentHome.caseIds.length)] : []),
+      STRINGS.dayWages(event.wages),
+      STRINGS.citations(event.citations.length),
+      ...event.citations.map((id) => `• ${this.content.cases[id]?.title ?? id}`),
+      ...(event.docked > 0 ? [STRINGS.docked(event.docked)] : []),
+    ];
+    panel.add(paragraph(this, 1260, 330, lines.join("\n"), 600, { fontSize: "28px", color: "#2a1a10", lineSpacing: 10 }));
+    panel.add(button(this, 960, 880, STRINGS.goHome, () => session().route(this), { fontSize: "34px" }));
+  }
+}
+
+/**
+ * Snaps a dragged object to where the pointer was released. A quick flick can end before the
+ * last move is applied, which would otherwise judge the drop short of where the player let go.
+ */
+function dropAt(object: Phaser.GameObjects.Image, pointer: Phaser.Input.Pointer) {
+  object.setPosition(pointer.worldX, pointer.worldY);
 }

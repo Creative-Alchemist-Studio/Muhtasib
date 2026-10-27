@@ -1,0 +1,17 @@
+{
+  "id": "1-7",
+  "title": "سنگ خریدار",
+  "day": 1,
+  "visitor": {"name": "حاج نصرالله", "role": "عمده‌خرِ گندم", "portrait": "arch-wealthy-merchant"},
+  "presents": [
+    {"id": "nasrollah-stone", "kind": "weight", "label": "سنگ یک‌منیِ حاج نصرالله", "texture": "weight-stone", "nominalMass": 1, "trueMass": 1.12, "knock": "solid"}
+  ],
+  "claim": "سنگ یک‌منیِ من است؛ با همین از روستایی‌ها گندم می‌خرم. مُهرش کن تا دیگر چانه نزنند.",
+  "tell": "سنگ او سنگین‌تر از سنگ رسمی است: کفهٔ او پایین می‌رود. هر که به او بفروشد، بیشتر می‌دهد و کمتر می‌گیرد.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "approve": {"hidden": {"bazaarTrust": -1}, "crier": [{"day": 3, "line": "روستایی‌ها می‌گویند گندمشان در دکان حاج نصرالله آب می‌رود: یک من می‌آورند و پولِ سه چارک می‌گیرند!"}]},
+    "fine": {"reply": {"speaker": "حاج نصرالله", "line": "سنگین‌تر؟ خب، سنگین‌تر که دزدی نیست... هست؟"}}
+  },
+  "fiqh": {"tag": "R1", "status": "pending review"}
+}

@@ -4,11 +4,15 @@
 
 **Blocked by:** 03 — Morning Crier and the rulebook
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Documents render as blank AssetsTODO parchment with all text set by Phaser from case data; margin clauses are readable at full size
-- [ ] Compare mode accepts any two evidence items (documents, clauses, rulebook lines, goods); only authored pairs reveal a discrepancy
-- [ ] A revealed discrepancy opens the authored exchange; questioning is optional
-- [ ] Refer to qadi is available from Day 3, is always counted as acceptable, and spends a fixed large daylight cost
-- [ ] Day 3 content: the 40→50 loan, Case 3-4, and at least one honest loan; fiqh R3 marked "pending review"
-- [ ] Seam 1 tests: comparing Case 3-4's margin clause with the "any stipulated benefit" rule reveals the discrepancy; Reject is correct; Approve schedules the Day 6 Crier line about Naser's shop; a qadi referral is accepted and spends the daylight
+- [x] Documents render as blank AssetsTODO parchment with all text set by Phaser from case data; margin clauses are readable at full size
+- [x] Compare mode accepts any two evidence items (documents, clauses, rulebook lines, goods); only authored pairs reveal a discrepancy
+- [x] A revealed discrepancy opens the authored exchange; questioning is optional
+- [x] Refer to qadi is available from Day 3, is always counted as acceptable, and spends a fixed large daylight cost
+- [x] Day 3 content: the 40→50 loan, Case 3-4, and at least one honest loan; fiqh R3 marked "pending review"
+- [x] Seam 1 tests: comparing Case 3-4's margin clause with the "any stipulated benefit" rule reveals the discrepancy; Reject is correct; Approve schedules the Day 6 Crier line about Naser's shop; a qadi referral is accepted and spends the daylight
+
+## Comments
+
+- 2026-10-27 — Implemented. Documents use a per-parchment layout table measured from the art (`DOC_LAYOUTS` in `src/view/overlays.ts`). The parchments' margins are narrow, so margin clauses run turned along the margin like hashiye; tapping one shows it large beside the document, and the compare tray repeats the full text of every pick. Seals on a document can be compared with the registry without authoring: a forged seal reveals itself.

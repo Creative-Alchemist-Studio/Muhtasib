@@ -1,0 +1,16 @@
+{
+  "id": "9-1",
+  "title": "گندمِ نانوا",
+  "day": 9,
+  "visitor": {"name": "اوستا کریم", "role": "نانوا", "portrait": "arch-baker"},
+  "presents": [
+    {"id": "karim-wheat", "kind": "goods", "label": "کیسهٔ گندم", "texture": "goods-sack_wheat", "panTexture": "goods-heap_wheat", "nominalMass": 1, "trueMass": 1}
+  ],
+  "claim": "همین یک من گندم را توانستم بخرم، آقا. همه‌اش را می‌خواهم سنگک کنم؛ فقط بکشیدش که مشتری‌ها شک نکنند.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "reject": {"citation": true},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R1", "status": "pending review"}
+}

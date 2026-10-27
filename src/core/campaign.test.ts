@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { createCampaign } from "./campaign";
-import { loadContent } from "../content/load";
-import type { Action } from "./types";
+import { content, reachCase } from "../test/play";
+import type { Action, CampaignEvent } from "./types";
 
-const content = loadContent();
-
+/** Day 1, played correctly up to Abbas at the window. */
 function startDay1() {
   const campaign = createCampaign(content);
-  const arrival = campaign.beginDay(1);
+  campaign.beginDay(1);
+  campaign.send({ type: "advance" });
+  reachCase(campaign, "1-2");
+  const arrival = campaign.send({ type: "stamp", verdict: "approve" });
   return { campaign, arrival };
 }
 
@@ -37,8 +39,7 @@ describe("Case 1-3, the hollow stone", () => {
     expect(tilt).toBeDefined();
     expect(campaign.state.tilt).toBeGreaterThan(0);
     // "Rises slightly": visible, but nowhere near the stop of an empty pan.
-    const fullTilt = createCampaign(content);
-    fullTilt.beginDay(1);
+    const { campaign: fullTilt } = startDay1();
     fullTilt.send({ type: "placeOnPan", item: "official-1-man", pan: "right" });
     expect(campaign.state.tilt).toBeGreaterThan(1);
     expect(campaign.state.tilt).toBeLessThan(fullTilt.state.tilt / 2);
@@ -73,12 +74,16 @@ describe("Case 1-3, the hollow stone", () => {
   it("knocks hollow when the stone is tapped, solid for the official weight", () => {
     const { campaign } = startDay1();
 
-    expect(campaign.send({ type: "tap", item: "abbas-stone" })).toEqual([
-      { type: "knock", item: "abbas-stone", sound: "hollow" },
-    ]);
-    expect(campaign.send({ type: "tap", item: "official-1-man" })).toEqual([
-      { type: "knock", item: "official-1-man", sound: "solid" },
-    ]);
+    expect(campaign.send({ type: "tap", item: "abbas-stone" })).toContainEqual({
+      type: "knock",
+      item: "abbas-stone",
+      sound: "hollow",
+    });
+    expect(campaign.send({ type: "tap", item: "official-1-man" })).toContainEqual({
+      type: "knock",
+      item: "official-1-man",
+      sound: "solid",
+    });
   });
 
   it("Fine & confiscate is correct: it earns the wage from the tuning table", () => {
@@ -88,7 +93,7 @@ describe("Case 1-3, the hollow stone", () => {
 
     expect(events).toContainEqual({ type: "verdictStamped", caseId: "1-3", verdict: "fine" });
     expect(events).toContainEqual({ type: "wageEarned", amount: 4 });
-    expect(campaign.state.purse).toEqual({ clean: 4, tainted: 0 });
+    expect(campaign.state.purse).toEqual({ clean: 22, tainted: 0 }); // 10 to start, three wages
     expect(campaign.state.hidden.bazaarTrust).toBe(0);
   });
 
@@ -99,7 +104,7 @@ describe("Case 1-3, the hollow stone", () => {
 
     expect(events).toContainEqual({ type: "verdictStamped", caseId: "1-3", verdict: "approve" });
     expect(events.some((e) => e.type === "wageEarned")).toBe(false);
-    expect(campaign.state.purse.clean).toBe(0);
+    expect(campaign.state.purse.clean).toBe(18);
     expect(campaign.state.hidden.bazaarTrust).toBe(-1);
     expect(campaign.state.crierSchedule).toContainEqual({
       day: 2,
@@ -113,20 +118,19 @@ describe("Case 1-3, the hollow stone", () => {
     const events = campaign.send({ type: "stamp", verdict: "reject" });
 
     expect(events).toContainEqual({ type: "verdictStamped", caseId: "1-3", verdict: "reject" });
-    expect(campaign.state.purse.clean).toBe(0);
+    expect(campaign.state.purse.clean).toBe(18);
     expect(campaign.state.hidden.bazaarTrust).toBe(0);
     expect(campaign.state.crierSchedule).toEqual([]);
   });
 
-  it("ends the case once stamped, and with no one left in the queue the day ends", () => {
+  it("ends the case once stamped and the next visitor steps up", () => {
     const { campaign } = startDay1();
 
     const events = campaign.send({ type: "stamp", verdict: "fine" });
 
     expect(events).toContainEqual({ type: "caseEnded", caseId: "1-3" });
-    expect(events).toContainEqual({ type: "dayEnded", day: 1 });
-    expect(campaign.state.currentCase).toBeNull();
-    expect(campaign.send({ type: "stamp", verdict: "fine" })[0]?.type).toBe("actionRefused");
+    expect(events.find((e): e is Extract<CampaignEvent, { type: "visitorArrived" }> => e.type === "visitorArrived")?.caseId).toBe("1-4");
+    expect(campaign.state.desk.map((item) => item.id)).not.toContain("abbas-stone");
   });
 
   it("refuses a verdict that is not unlocked yet on Day 1", () => {
@@ -154,12 +158,10 @@ describe("Determinism", () => {
   }
 
   it("replaying the same action log from the same start gives identical state and events", () => {
-    const first = createCampaign(content);
-    first.beginDay(1);
+    const { campaign: first } = startDay1();
     const firstEvents = play(first);
 
-    const second = createCampaign(content);
-    second.beginDay(1);
+    const { campaign: second } = startDay1();
     const secondEvents = play(second);
 
     expect(second.state).toEqual(first.state);
@@ -167,8 +169,7 @@ describe("Determinism", () => {
   });
 
   it("a campaign resumed from a snapshot plays on exactly like the original", () => {
-    const original = createCampaign(content);
-    original.beginDay(1);
+    const { campaign: original } = startDay1();
     original.send(log[0]!);
     const snapshot = JSON.parse(JSON.stringify(original.snapshot()));
 

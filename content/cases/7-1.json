@@ -1,0 +1,24 @@
+{
+  "id": "7-1",
+  "title": "نسیهٔ درست",
+  "day": 7,
+  "visitor": {"name": "اوستا حمید", "role": "مسگر پیر", "portrait": "ostad-hamid_neutral"},
+  "companion": {"name": "خانم ملوک", "role": "بانوی توانگر", "portrait": "arch-wealthy-lady"},
+  "presents": [
+    {
+      "id": "ewer-deed", "kind": "document", "label": "سند فروش نسیه", "texture": "doc-sale-deed",
+      "heading": "سند فروش",
+      "lines": ["فروشنده: اوستا حمیدِ مسگر", "خریدار: خانم ملوک", "کالا: دو آفتابهٔ مسیِ قلم‌زده", "بها: ۳۶ شاهی، دو ماهِ دیگر (نقدش ۳۰ شاهی است)"],
+      "seal": {"guild": "guild-copper", "forged": false},
+      "parties": [{"id": "hamid", "name": "اوستا حمیدِ مسگر"}, {"id": "malouk", "name": "خانم ملوک"}]
+    }
+  ],
+  "claim": "نسیه گران‌تر از نقد است؛ این را همه می‌دانند. خانم خودش نسیه خواست.",
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "approve": {"reply": {"speaker": "اوستا حمید", "line": "بهای نسیه با نقد فرق دارد، و این ربا نیست. خوب یاد گرفته‌ای.", "portrait": "ostad-hamid_approving"}},
+    "reject": {"citation": true, "reply": {"speaker": "اوستا حمید", "line": "فروشِ نسیه را با قرض یکی گرفتی، جوان.", "portrait": "ostad-hamid_disappointed"}},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R8", "status": "pending review"}
+}

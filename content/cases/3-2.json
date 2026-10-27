@@ -1,0 +1,19 @@
+{
+  "id": "3-2",
+  "title": "ترازوی کج",
+  "day": 3,
+  "visitor": {"name": "صفرعلی", "role": "گندم‌فروش دوره‌گرد", "portrait": "arch-farmer"},
+  "presents": [
+    {"id": "safar-wheat", "kind": "goods", "label": "کیسهٔ گندم", "texture": "goods-sack_wheat", "panTexture": "goods-heap_wheat", "nominalMass": 1, "trueMass": 0.91, "startsOn": "left"},
+    {"id": "safar-stone", "kind": "weight", "label": "سنگ یک‌منیِ صفرعلی", "texture": "weight-stone", "nominalMass": 1, "trueMass": 1, "knock": "solid", "startsOn": "right"}
+  ],
+  "claim": "ببینید، آقا: یک من گندم، با ترازوی خودم. شاهینش مثل خط کش صاف است!",
+  "tell": "بازوی چپِ ترازویش بلندتر است. کالا و سنگ را جابه‌جا کن: ترازو به سوی سنگ کج می‌شود.",
+  "scale": {"leftArm": 1.1, "rightArm": 1},
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}},
+    "fine": {"reply": {"speaker": "صفرعلی", "line": "بازویش کج است؟ لابد در راه به خر خورده!"}}
+  },
+  "fiqh": {"tag": "R1", "status": "pending review"}
+}

@@ -2,13 +2,17 @@ import { describe, expect, it } from "vitest";
 import { ASSET_MANIFEST } from "../assets/manifest";
 import { loadContent, parseContent, type RawContent } from "./load";
 import abbas from "../../content/cases/1-3.json";
-import day1 from "../../content/days/day-1.json";
+import day1File from "../../content/days/day-1.json";
 import officialWeights from "../../content/official-weights.json";
+import rules from "../../content/rules.json";
+
+// Day 1 trimmed to the one case these fixtures load.
+const day1 = { ...day1File, visitors: ["1-3"] };
 
 function withCase(edit: (c: any) => void): RawContent {
   const c = structuredClone(abbas);
   edit(c);
-  return { cases: [c], days: [day1], officialWeights };
+  return { cases: [c], days: [day1], officialWeights, rules };
 }
 
 describe("Content validation", () => {
@@ -46,7 +50,7 @@ describe("Content validation", () => {
   it("refuses a weight without a mass, and a day that lists an unknown case", () => {
     expect(() => parseContent(withCase((c) => delete c.presents[1].trueMass))).toThrow(/abbas-stone.*trueMass/);
 
-    const raw: RawContent = { cases: [abbas], days: [{ day: 1, visitors: ["1-3", "9-9"] }], officialWeights };
+    const raw: RawContent = { cases: [abbas], days: [{ day: 1, visitors: ["1-3", "9-9"] }], officialWeights, rules };
     expect(() => parseContent(raw)).toThrow(/day 1.*9-9/);
   });
 
@@ -61,10 +65,21 @@ describe("Content validation", () => {
   });
 
   it("refuses duplicate case ids, and item ids that clash with the official weights", () => {
-    expect(() => parseContent({ cases: [abbas, abbas], days: [day1], officialWeights })).toThrow(/case 1-3.*twice/);
-    expect(() => parseContent({ cases: [abbas], days: [day1, day1], officialWeights })).toThrow(/day 1.*twice/);
+    expect(() => parseContent({ cases: [abbas, abbas], days: [day1], officialWeights, rules })).toThrow(/case 1-3.*twice/);
+    expect(() => parseContent({ cases: [abbas], days: [day1, day1], officialWeights, rules })).toThrow(/day 1.*twice/);
     expect(() => parseContent(withCase((c) => (c.presents[1].id = "official-1-man")))).toThrow(
       /1-3.*official-1-man.*already/,
     );
   });
+
+  it("refuses a Day 1 case that needs the water bowl or drop slate, which arrive on Day 2", () => {
+    expect(() => parseContent(withCase((c) => ((c.presents[0] as any).bleed = "fast")))).toThrow(/1-3.*waterBowl.*day 2/);
+    expect(() => parseContent(withCase((c) => ((c.presents[0] as any).drop = "running")))).toThrow(/1-3.*dropSlate.*day 2/);
+  });
+
+  it("refuses a case whose evidence names a rule not yet decreed on its day", () => {
+    const raw = withCase((c) => ((c as any).discrepancies = [{ id: "x", between: ["abbas-stone", "rule:loan-benefit"], note: "n" }]));
+    expect(() => parseContent(raw)).toThrow(/1-3.*loan-benefit.*never decreed/);
+  });
 });
+

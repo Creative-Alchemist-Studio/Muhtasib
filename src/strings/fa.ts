@@ -1,4 +1,4 @@
-import type { Knock, Verdict } from "../core/types";
+import type { Bleed, Drop, Ending, ExpenseId, FamilyId, Knock, RuleTopic, StoryBeat, Verdict } from "../core/types";
 
 /** Persian digits for numbers shown to the player. */
 export const faNum = (n: number) => n.toLocaleString("fa-IR");
@@ -13,16 +13,151 @@ export const STRINGS = {
     "order-to-sell": "حکم فروش",
     refer: "ارجاع به قاضی",
   } satisfies Record<Verdict, string>,
+  /** In the warehouse, Approve means leaving the storehouse alone. */
+  warehouseApprove: "بدون اقدام",
   knockSubtitle: {
     solid: "[صدای ضربه‌ای محکم و توپُر]",
     hollow: "[صدای ضربه‌ای توخالی]",
   } satisfies Record<Knock, string>,
+  bleedCaption: {
+    slow: "[رشته‌های زرد و طلایی، آرام‌آرام در آب باز می‌شوند]",
+    fast: "[ابری سرخ، یک‌باره؛ رشته‌ها بی‌رنگ می‌شوند]",
+    none: "[در آب هیچ رنگی پس نمی‌دهد]",
+  } satisfies Record<Bleed | "none", string>,
+  dropCaption: {
+    holding: "[قطره گرد می‌ماند و شکلش را نگه می‌دارد]",
+    running: "[قطره پهن می‌شود و روی لوح می‌دود]",
+    none: "[قطره‌ای برای آزمودن نیست]",
+  } satisfies Record<Drop | "none", string>,
   stampSubtitle: "[صدای کوبیدن مُهر]",
   speaker: (name: string, role: string) => `${name}، ${role}`,
   quote: (line: string) => `«${line}»`,
   wageEarned: (amount: number) => `مزد: ${faNum(amount)} شاهی`,
   noWage: "برای این پرونده مزدی نگرفتی",
   purse: (coins: number) => `${faNum(coins)} شاهی`,
-  dayEnded: (day: number) => `غروب شد. روز ${faNum(day)} به پایان رسید.`,
-  playAgain: "بازی دوبارهٔ این روز",
+  coins: (n: number) => `${faNum(n)} شاهی`,
+  purseSplit: (clean: number, tainted: number) =>
+    tainted > 0 ? `${faNum(clean)} شاهی پاک · ${faNum(tainted)} شاهی ناپاک ✕` : `${faNum(clean)} شاهی`,
+
+  // Tools and compare mode
+  compare: "مقایسه",
+  compareHint: "دو مدرک را برگزین: کالا، سند، بند، برگِ دفتر، مُهر یا نام.",
+  compareCancel: "لغو",
+  noConflict: "تعارضی نیست.",
+  sealMatched: "مُهر با دفتر مُهرها یکی است.",
+  forgedSeal: "مُهر با مُهرِ اصلیِ صنف یکی نیست: جعلی است!",
+  discrepancy: (note: string) => `تعارض: ${note}`,
+  ask: "بپرس",
+  magnifierNothing: "چیزِ غیرعادی‌ای دیده نمی‌شود.",
+  close: "بستن",
+  rulebook: "دفتر احکام",
+  registry: "دفتر مُهرها",
+  ledger: "دفتر بدهکاران",
+  ledgerEmpty: "هنوز نامی در دفتر نیست.",
+  ledgerCases: (titles: string[]) => titles.join("، "),
+  topic: {
+    general: "عمومی",
+    weights: "سنگ و ترازو",
+    adulteration: "غش",
+    loans: "قرض",
+    exchange: "مبادله",
+    contests: "مسابقه و قمار",
+    sales: "فروش",
+    bribes: "رشوه",
+    hoarding: "احتکار",
+  } satisfies Record<RuleTopic, string>,
+  sealName: {
+    "guild-spice": "صنف عطاران",
+    "guild-cloth": "صنف بزازان",
+    "guild-grain": "صنف غله‌فروشان",
+    "guild-copper": "صنف مسگران",
+    "guild-dairy": "صنف لبنیات",
+    muhtasib: "محتسب",
+    qadi: "قاضی",
+    palace: "دربار",
+    samad: "حاج صمد",
+  } as Record<string, string>,
+  executeWarrant: "اجرای حکمِ بازرسی",
+  backToBooth: "بازگشت به حجره",
+  warehouseTitle: { grain: "انبار گندم", silk: "انبار ابریشم" },
+  pouchHint: "کیسه را به سوی پنجره بکش تا پس بدهی، یا در کشو بینداز.",
+  pocketed: (n: number) => `${faNum(n)} شاهی در کشو رفت.`,
+  returned: (n: number) => `کیسهٔ ${faNum(n)} شاهی پس داده شد.`,
+  refused: "نشد.",
+
+  // Time
+  noon: "اذانِ ظهر؛ بازار تعطیل است",
+  noonHint: "وقتِ نفس تازه کردن. دفترِ احکام را بی‌شتاب بخوان.",
+  resume: "از سر گرفتنِ کار",
+  sentHome: (n: number) => `غروب شد. ${faNum(n)} نفر بی‌نوبت به خانه رفتند.`,
+  dayEnded: (day: number) => `غروبِ روز ${faNum(day)}`,
+  dayWages: (wages: number) => `مزدِ امروز: ${faNum(wages)} شاهی`,
+  citations: (n: number) => (n === 0 ? "ناظر خطایی ندید." : `ناظر ${faNum(n)} خطا ثبت کرد:`),
+  docked: (n: number) => `سه خطا در یک روز: ${faNum(n)} شاهی از مزد کسر شد.`,
+  goHome: "رفتن به خانه",
+
+  // Morning
+  crierTitle: (day: number) => `صبحِ روز ${faNum(day)}`,
+  crierKind: { consequence: "پیامد", decree: "فرمان تازه", news: "خبر" },
+  decreeAdded: "برگی تازه به دفتر احکام افزوده شد.",
+  next: "بعدی",
+  toBooth: "رفتن به حجره",
+
+  // Evening
+  homeTitle: (day: number) => `شبِ روز ${faNum(day)}، خانه`,
+  income: "درآمد",
+  expenses: "هزینه‌ها",
+  expense: {
+    rent: "اجارهٔ خانه",
+    bread: "نان",
+    oil: "روغنِ چراغ",
+    medicine: "داروی بی‌بی‌خانم",
+    school: "شهریهٔ مکتبِ گلنار",
+  } satisfies Record<ExpenseId, string>,
+  pay: "پرداخت",
+  cost: "بها",
+  notes: "یادداشت",
+  paid: "پرداخت شد ✓",
+  family: { soraya: "ثریا", golnar: "گلنار", bibi: "بی‌بی‌خانم" } satisfies Record<FamilyId, string>,
+  need: { hunger: "گرسنگی", cold: "سرما", sickness: "بیماری" },
+  needLevel: ["خوب", "کمی", "سخت", "بسیار سخت", "از دست رفته"],
+  storyBeat: {
+    bibiFallsIll: "بی‌بی‌خانم بیمار شده؛ تا خوب شود دارو لازم دارد.",
+    bibiRecovers: "بی‌بی‌خانم بهتر شده و دوباره پشتِ چرخِ نخ‌ریسی نشسته.",
+    golnarMissesSchool: "گلنار امروز به مکتب نرفت. ملا گفته اگر شهریه نرسد، جایش را به دیگری می‌دهد.",
+    golnarLeavesSchool: "گلنار دیگر به مکتب نمی‌رود. لوحش را زیرِ بالش گذاشته.",
+  } satisfies Record<StoryBeat, string>,
+  sorayaNote: (unpaid: number) =>
+    unpaid === 0 ? "ثریا: «امشب همه سیر می‌خوابند. خدا را شکر.»" : "ثریا: «هر چه هست، باید با همین سر کنیم.»",
+  lend: (n: number) => `قرض بده (${faNum(n)} شاهی)`,
+  refuse: "نه",
+  taintedNote: "سکه‌های ناپاک (تیره و لب‌پریده) هم خرج می‌شوند؛ اما بازار فراموش نمی‌کند.",
+  returnBribe: (giver: string, amount: number) => `پس دادنِ ${faNum(amount)} شاهی به ${giver}`,
+  nextMorning: "خواب، و صبحِ فردا",
+
+  // Day 10
+  notebookFound: "زیرِ نمدِ کشو، جایی پنهان... دفترچه‌ای کهنه.",
+  notebookTitle: "دفترچهٔ میرزا حسن",
+
+  // Endings
+  ending: {
+    dismissed: { title: "برکنار", text: "خطاها بیش از اندازه شد. مُهر و دفتر را از یوسف گرفتند و درِ حجره را تخته کردند." },
+    "empty-table": { title: "سفرهٔ خالی", text: "فقر جای یکی از عزیزان را سرِ سفره خالی کرد. هیچ ترازویی این را جبران نمی‌کند." },
+    "act1-end": { title: "پایانِ پردهٔ نخست: ترازو", text: "ده روز گذشت. دفترچهٔ میرزا حسن در جیبِ یوسف است و زمستان در راه." },
+  } satisfies Record<Ending, { title: string; text: string }>,
+  endingStats: (accuracy: number, citations: number) => `درستیِ احکام: ${faNum(accuracy)} · خطاهای ثبت‌شده: ${faNum(citations)}`,
+  toMenu: "بازگشت به آغاز",
+
+  // Menu and settings
+  title: "محتسب",
+  continueGame: (day: number) => `ادامه، روز ${faNum(day)}`,
+  newGame: "بازیِ تازه",
+  debug: "انتخابِ روز (آزمایش)",
+  debugPreset: { fresh: "تازه", comfortable: "آسوده", struggling: "تنگدست", corrupt: "آلوده" } as Record<string, string>,
+  debugDay: (day: number) => `روز ${faNum(day)}`,
+  settings: "تنظیمات",
+  timePressure: (on: boolean) => `فشارِ زمان: ${on ? "روشن" : "خاموش"}`,
+  textSize: (scale: number) => `اندازهٔ نوشته: ${faNum(Math.round(scale * 100))}٪`,
+  smaller: "کوچک‌تر",
+  larger: "بزرگ‌تر",
 };

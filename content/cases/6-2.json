@@ -1,0 +1,28 @@
+{
+  "id": "6-2",
+  "title": "شرطِ کبوتر",
+  "day": 6,
+  "visitor": {"name": "درویش علی", "role": "کبوترباز", "portrait": "arch-dervish"},
+  "companion": {"name": "قاسم", "role": "باربر", "portrait": "arch-porter"},
+  "presents": [
+    {"id": "ali-pigeons", "kind": "goods", "label": "قفسِ کبوترها", "texture": "goods-cage_pigeons", "nominalMass": 0.25, "trueMass": 0.25},
+    {
+      "id": "pigeon-slip", "kind": "document", "label": "قرارِ شرط", "texture": "doc-receipt",
+      "heading": "قرار",
+      "lines": ["درویش علی و قاسمِ باربر"],
+      "clauses": [{"id": "terms", "text": "کبوترِ هر کدام زودتر به بام برگردد، ده شاهی از دیگری می‌برد."}],
+      "parties": [{"id": "dervish-ali", "name": "درویش علی"}, {"id": "ghasem", "name": "قاسمِ باربر"}]
+    }
+  ],
+  "claim": "مسابقه است، آقا، نه قمار! کبوترِ من مثل باد است.",
+  "tell": "کبوتربازی از مسابقه‌های روا نیست؛ شرطِ پولی بر آن قمار است.",
+  "discrepancies": [
+    {"id": "pigeon-bet", "between": ["pigeon-slip#terms", "rule:gambling"], "note": "پول با برگشتنِ کبوتر دست‌به‌دست می‌شود.",
+     "exchange": [{"speaker": "قاسم", "line": "ولی من که کبوترم را تمرین داده‌ام! مهارت است!"}, {"speaker": "درویش علی", "line": "مهارتِ کبوتر، نه مهارتِ تو، قاسم."}]}
+  ],
+  "correctVerdicts": ["reject"],
+  "consequences": {
+    "approve": {"citation": true}
+  },
+  "fiqh": {"tag": "R7", "status": "pending review"}
+}

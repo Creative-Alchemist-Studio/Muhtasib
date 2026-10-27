@@ -1,0 +1,17 @@
+{
+  "id": "8-5",
+  "title": "زعفرانِ آمیخته",
+  "day": 8,
+  "visitor": {"name": "حاج رضا", "role": "ادویه‌فروش", "portrait": "arch-spice-seller"},
+  "presents": [
+    {"id": "reza-saffron", "kind": "goods", "label": "زعفرانِ قائنات", "texture": "goods-saffron_genuine", "nominalMass": 0.125, "trueMass": 0.125, "bleed": "fast"}
+  ],
+  "claim": "زعفرانِ قائنات، نیم چارک، از بنکدارِ تازه‌ام. آن مش‌قنبر آبرویِ هر چه زعفران‌فروش است برده؛ امتحانش کنید.",
+  "tell": "حاج رضا خودش هم نمی‌داند: بنکدارش رشته‌های رنگ‌کرده قاطی کرده و در آب ابر سرخ پیدا می‌شود.",
+  "correctVerdicts": ["fine"],
+  "consequences": {
+    "fine": {"reply": {"speaker": "حاج رضا", "line": "سی سال... و حالا زعفرانِ رنگ‌کرده؟ آن بنکدار را خودم پیدا می‌کنم."}},
+    "approve": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R2", "status": "pending review"}
+}

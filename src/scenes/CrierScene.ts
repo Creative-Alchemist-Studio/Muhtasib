@@ -1,0 +1,55 @@
+import Phaser from "phaser";
+import { STRINGS } from "../strings/fa";
+import { session } from "../view/session";
+import { bodyText, headerText } from "../view/text";
+import { addSettings, button, paragraph } from "../view/ui";
+
+const PORTRAIT_BY_KIND = { consequence: "jarchi_gossiping", decree: "jarchi_proclaiming", news: "jarchi_laughing" } as const;
+
+/** The morning: the Jarchi reads yesterday's consequences, the news and new decrees, one line at a time. */
+export class CrierScene extends Phaser.Scene {
+  constructor() {
+    super("crier");
+  }
+
+  create() {
+    const s = session();
+    s.save();
+    const { day, morning } = s.campaign.state;
+    const lines = morning?.lines ?? [];
+
+    this.add.image(0, 0, "bg-crier-square").setOrigin(0).setDisplaySize(1920, 1080);
+    this.add.image(0, 1080, "crowd-crier_autumn").setOrigin(0, 1);
+    const jarchi = this.add.image(480, 1060, "jarchi_proclaiming").setOrigin(0.5, 1).setScale(0.95);
+    this.add.text(1560, 70, STRINGS.crierTitle(day), headerText({ fontSize: "56px" })).setOrigin(0.5, 0).setShadow(2, 2, "#000", 6);
+
+    this.add.rectangle(1300, 520, 940, 520, 0x2a1a10, 0.82).setStrokeStyle(4, 0xd9b26a);
+    const kind = this.add.text(1740, 300, "", bodyText({ fontSize: "28px", color: "#ffd98a" })).setOrigin(1, 0);
+    const text = paragraph(this, 1740, 360, "", 860, { fontSize: "36px", lineSpacing: 12 });
+    const note = this.add.text(1740, 730, "", bodyText({ fontSize: "24px", color: "#cfe8c0" })).setOrigin(1, 1);
+
+    let index = -1;
+    const nextButton = button(this, 1300, 860, STRINGS.next, () => show(index + 1));
+    const toBooth = button(this, 1300, 860, STRINGS.toBooth, () => {
+      s.campaign.send({ type: "advance" });
+      s.route(this);
+    }, { fontSize: "36px" }).setVisible(false);
+
+    const show = (i: number) => {
+      index = i;
+      const entry = lines[i];
+      const last = i >= lines.length - 1;
+      nextButton.setVisible(!last);
+      toBooth.setVisible(last);
+      if (!entry) return;
+      kind.setText(STRINGS.crierKind[entry.kind]);
+      text.setText(STRINGS.quote(entry.line));
+      note.setText(entry.kind === "decree" ? STRINGS.decreeAdded : "");
+      jarchi.setTexture(PORTRAIT_BY_KIND[entry.kind]);
+      this.tweens.add({ targets: jarchi, y: { from: 1075, to: 1060 }, duration: 260, ease: "Sine.Out" });
+    };
+    show(0);
+
+    addSettings(this, 1860, 60, () => this.scene.restart());
+  }
+}

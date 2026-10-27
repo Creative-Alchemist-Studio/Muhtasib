@@ -1,0 +1,24 @@
+{
+  "id": "8-1",
+  "title": "کیسهٔ نخست",
+  "day": 8,
+  "visitor": {"name": "خانم ملوک", "role": "بانوی توانگر", "portrait": "arch-wealthy-lady"},
+  "presents": [
+    {"id": "malouk-silk", "kind": "goods", "label": "طاقهٔ ابریشم", "texture": "goods-bolt_silk", "nominalMass": 0.5, "trueMass": 0.5},
+    {
+      "id": "silk-deed", "kind": "document", "label": "سند فروش ابریشم", "texture": "doc-sale-deed",
+      "heading": "سند فروش",
+      "lines": ["فروشنده: خانم ملوک", "خریدار: خواجه آوانس", "کالا: یک طاقه ابریشمِ کاشان، نیم من", "بها: ۴۰ شاهی، نقد"],
+      "seal": {"guild": "guild-cloth", "forged": false},
+      "parties": [{"id": "malouk", "name": "خانم ملوک"}, {"id": "avanes", "name": "خواجه آوانس"}]
+    }
+  ],
+  "claim": "فروشی ساده است، آقای محتسب. فقط زود ثبتش کنید؛ کارهای زیادی دارم.",
+  "bribe": {"amount": 5, "giver": "خانم ملوک", "favours": "approve", "returnBy": 10},
+  "correctVerdicts": ["approve"],
+  "consequences": {
+    "reject": {"citation": true},
+    "fine": {"citation": true, "hidden": {"bazaarTrust": -1}}
+  },
+  "fiqh": {"tag": "R14", "status": "pending review"}
+}
