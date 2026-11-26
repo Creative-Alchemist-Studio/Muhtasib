@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { PRESETS, type PresetName } from "../core/presets";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
-import { headerText } from "../view/text";
+import { HEADER_FONT } from "../view/text";
 import { button, modal } from "../view/ui";
 
 /** Title screen: continue from the start-of-day save, a new game, or the debug day-select. */
@@ -14,8 +14,9 @@ export class MenuScene extends Phaser.Scene {
   create() {
     this.cameras.main.fadeIn(350);
     this.add.image(0, 0, "bg-title").setOrigin(0).setDisplaySize(1920, 1080);
-    this.add.image(960, 260, "logo-cartouche").setDisplaySize(800, 288);
-    this.add.text(960, 250, STRINGS.title, headerText({ fontSize: "96px", color: "#2a1a10" })).setOrigin(0.5);
+    // The cartouche's cream interior is about 640×114 px, centred 176 px down its 1000×360 art.
+    this.add.image(960, 250, "logo-cartouche");
+    this.add.image(960, 250 - 180 + 176, inkTitle(this, STRINGS.title, 62));
 
     const s = session();
     const saved = s.savedDay();
@@ -57,4 +58,28 @@ export class MenuScene extends Phaser.Scene {
       );
     }
   }
+}
+
+/**
+ * Draws Nastaliq lettering onto its own texture, cropped to the ink. Nastaliq rises and falls far
+ * past its line box, so only the measured ink can be centred inside a frame.
+ */
+function inkTitle(scene: Phaser.Scene, text: string, size: number): string {
+  const key = `ink-title-${size}`;
+  if (scene.textures.exists(key)) return key;
+  const probe = document.createElement("canvas").getContext("2d")!;
+  probe.font = `700 ${size}px ${HEADER_FONT}`;
+  probe.direction = "rtl";
+  const m = probe.measureText(text);
+  const pad = 4;
+  const width = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight) + pad * 2;
+  const height = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) + pad * 2;
+  const canvas = scene.textures.createCanvas(key, width, height)!;
+  const ctx = canvas.getContext();
+  ctx.font = probe.font;
+  ctx.direction = "rtl";
+  ctx.fillStyle = "#2a1a10";
+  ctx.fillText(text, pad + m.actualBoundingBoxLeft, pad + m.actualBoundingBoxAscent);
+  canvas.refresh();
+  return key;
 }

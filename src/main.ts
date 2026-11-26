@@ -30,6 +30,7 @@ async function boot() {
   await Promise.allSettled([
     document.fonts.load('400 32px "Vazirmatn"', sample),
     document.fonts.load('400 48px "Noto Nastaliq Urdu"', sample),
+    document.fonts.load('700 48px "Noto Nastaliq Urdu"', sample),
   ]);
 
   const game = new Phaser.Game({
