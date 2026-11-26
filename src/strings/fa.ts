@@ -77,6 +77,7 @@ export const STRINGS = {
   ledgerEmpty: "هنوز نامی در دفتر نیست.",
   ledgerCases: (titles: string[]) => titles.join("، "),
   topic: {
+    verdicts: "حکم‌ها",
     general: "عمومی",
     weights: "سنگ و ترازو",
     adulteration: "غش",

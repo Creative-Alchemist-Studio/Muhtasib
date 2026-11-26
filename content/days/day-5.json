@@ -7,7 +7,8 @@
   "decrees": [
     "exchange-same-kind",
     "exchange-by-count",
-    "sell-then-buy"
+    "sell-then-buy",
+    "verdict-advice"
   ],
   "visitors": [
     {

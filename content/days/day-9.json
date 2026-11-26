@@ -13,7 +13,8 @@
     }
   ],
   "decrees": [
-    "hoarding"
+    "hoarding",
+    "verdict-order-to-sell"
   ],
   "visitors": [
     "9-1",

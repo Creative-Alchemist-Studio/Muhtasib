@@ -31,7 +31,7 @@ export type Ending = "dismissed" | "empty-table" | "act1-end";
 /** Home events the view words itself. */
 export type StoryBeat = "bibiFallsIll" | "bibiRecovers" | "golnarMissesSchool" | "golnarLeavesSchool";
 
-export type RuleTopic = "general" | "weights" | "adulteration" | "loans" | "exchange" | "contests" | "sales" | "bribes" | "hoarding";
+export type RuleTopic = "verdicts" | "general" | "weights" | "adulteration" | "loans" | "exchange" | "contests" | "sales" | "bribes" | "hoarding";
 
 export interface Person {
   name: string;
@@ -198,8 +198,8 @@ export interface RuleDef {
   id: string;
   topic: RuleTopic;
   text: string;
-  /** What the Crier says when the decree is announced. */
-  decree: string;
+  /** What the Crier says when the decree is announced; a page without one is added quietly. */
+  decree?: string;
 }
 
 export interface Content {

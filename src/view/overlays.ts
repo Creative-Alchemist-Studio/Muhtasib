@@ -154,6 +154,7 @@ export function openDocument(
 }
 
 const TAB_TINT: Record<RuleTopic, number> = {
+  verdicts: 0xf0a8a0,
   general: 0xd8cfb8,
   weights: 0x8fb3e0,
   adulteration: 0xf0c060,
@@ -183,23 +184,31 @@ export function openRulebook(scene: Phaser.Scene, content: Content, unlocked: re
   const page = scene.add.container(0, 0);
   panel.add(page);
 
-  const show = (topic: RuleTopic) => {
+  // A topic fills the right page, then the left, then turns to further spreads.
+  const show = (topic: RuleTopic, spread = 0) => {
     page.removeAll(true);
     page.add(scene.add.text(book.cartouche.right, book.cartouche.y, STRINGS.topic[topic], bodyText({ fontSize: "24px", color: INK })).setOrigin(0.5));
-    let side = book.right;
-    let y = side.y0;
+    const sides = [book.right, book.left];
+    let pageIndex = 0;
+    let y = book.right.y0;
     for (const rule of rules.filter((r) => r.topic === topic)) {
-      let text = paragraph(scene, side.x1, y, rule.text, side.x1 - side.x0, { fontSize: "23px", color: INK, lineSpacing: 6 });
-      if (y + text.height > book.y1 && side === book.right) {
-        text.destroy();
-        side = book.left;
-        y = side.y0;
-        text = paragraph(scene, side.x1, y, rule.text, side.x1 - side.x0, { fontSize: "23px", color: INK, lineSpacing: 6 });
+      const side = sides[pageIndex % 2]!;
+      const text = paragraph(scene, side.x1, y, rule.text, side.x1 - side.x0, { fontSize: "23px", color: INK, lineSpacing: 6 });
+      if (y + text.height > book.y1 && y > side.y0) {
+        pageIndex += 1;
+        y = book.right.y0;
+        const next = sides[pageIndex % 2]!;
+        text.setPosition(next.x1, y).setWordWrapWidth(next.x1 - next.x0);
       }
+      text.setVisible(Math.floor(pageIndex / 2) === spread);
       selectable(text, picker, `rule:${rule.id}`, rule.text);
       page.add(text);
       y += text.height + 22;
     }
+    const spreads = Math.floor(pageIndex / 2) + 1;
+    // Right to left: the next spread lies under the left-hand corner.
+    if (spread < spreads - 1) page.add(button(scene, 620, 770, `${STRINGS.nextPage} ‹`, () => show(topic, spread + 1), { fontSize: "22px" }));
+    if (spread > 0) page.add(button(scene, 1300, 770, `› ${STRINGS.prevPage}`, () => show(topic, spread - 1), { fontSize: "22px" }));
   };
 
   topics.forEach((topic, i) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { atBooth, atCase, newCampaign, openBooth, playBooth, rule, skipNoon } from "../test/play";
+import { atBooth, atCase, content, newCampaign, openBooth, playBooth, rule, skipNoon } from "../test/play";
 import type { CampaignEvent } from "./types";
 
 const ofType = <T extends CampaignEvent["type"]>(events: CampaignEvent[], type: T) =>
@@ -154,15 +154,29 @@ describe("The day's phases", () => {
 });
 
 describe("The morning Crier and the rulebook", () => {
-  it("Day 1's Crier reads the news and the decrees, which add rulebook pages", () => {
+  it("Day 1's Crier reads the news and the decrees, which add rulebook pages; a page with no announcement is added quietly", () => {
     const campaign = newCampaign();
 
     const events = campaign.beginDay(1);
 
     expect(ofType(events, "crier").map((e) => e.kind)).toEqual(["news", "news", "decree", "decree"]);
-    expect(ofType(events, "rulebookPage").map((e) => e.rule)).toEqual(["honest-measure", "fraud-fine"]);
-    expect(campaign.state.unlocked.rules).toEqual(["honest-measure", "fraud-fine"]);
+    expect(ofType(events, "rulebookPage").map((e) => e.rule)).toEqual(["honest-measure", "verdict-approve", "verdict-fine", "verdict-reject"]);
+    expect(campaign.state.unlocked.rules).toEqual(["honest-measure", "verdict-approve", "verdict-fine", "verdict-reject"]);
     expect(campaign.state.morning?.lines).toHaveLength(4);
+  });
+
+  it("the rulebook's Verdicts tab explains each stamp from the day it arrives", () => {
+    const verdictPages = (day: number) => {
+      const campaign = newCampaign();
+      campaign.beginDay(day);
+      return campaign.state.unlocked.rules.filter((id) => content.rules[id]?.topic === "verdicts");
+    };
+
+    const day1 = ["verdict-approve", "verdict-fine", "verdict-reject"];
+    expect(verdictPages(1)).toEqual(day1);
+    expect(verdictPages(3)).toEqual([...day1, "qadi-referral"]);
+    expect(verdictPages(5)).toEqual([...day1, "qadi-referral", "verdict-advice"]);
+    expect(verdictPages(9)).toEqual([...day1, "qadi-referral", "verdict-advice", "verdict-order-to-sell"]);
   });
 
   it("approving Case 1-3 puts the Abbas line in Day 2's Crier and costs Bazaar Trust", () => {
@@ -196,6 +210,6 @@ describe("The morning Crier and the rulebook", () => {
     playBooth(campaign);
     campaign.send({ type: "advance" });
 
-    expect(campaign.state.unlocked.rules).toEqual(expect.arrayContaining(["honest-measure", "fraud-fine", "ghish"]));
+    expect(campaign.state.unlocked.rules).toEqual(expect.arrayContaining(["honest-measure", "verdict-fine", "ghish"]));
   });
 });

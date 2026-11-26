@@ -75,7 +75,10 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
     const lines: CrierEntry[] = [
       ...state.crierSchedule.filter((c) => c.day === day).map((c) => ({ kind: "consequence" as const, line: c.line })),
       ...news.map((line) => ({ kind: "news" as const, line })),
-      ...(dayDef.decrees ?? []).map((rule) => ({ kind: "decree" as const, line: content.rules[rule]!.decree })),
+      ...(dayDef.decrees ?? []).flatMap((rule) => {
+        const decree = content.rules[rule]!.decree;
+        return decree ? [{ kind: "decree" as const, line: decree }] : [];
+      }),
     ];
 
     state = {

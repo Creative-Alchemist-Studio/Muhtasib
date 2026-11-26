@@ -30,7 +30,7 @@ const FIQH_TAGS = Array.from({ length: 14 }, (_, i) => `R${i + 1}`);
 const REVIEW_STATUSES = ["pending review", "approved", "revise"];
 const VERDICTS = Object.keys(VERDICT_UNLOCK_DAY) as Verdict[];
 const HIDDEN_VARIABLES = Object.keys(TUNING.startingHidden);
-const RULE_TOPICS = ["general", "weights", "adulteration", "loans", "exchange", "contests", "sales", "bribes", "hoarding"];
+const RULE_TOPICS = ["verdicts", "general", "weights", "adulteration", "loans", "exchange", "contests", "sales", "bribes", "hoarding"];
 const ACTION_TYPES: Action["type"][] = [
   "advance", "placeOnPan", "removeFromPan", "swapPans", "tap", "testInBowl", "testOnSlate", "magnify", "compare",
   "question", "inspectWarehouse", "pocketBribe", "returnBribe", "returnPocketed", "stamp", "payExpense", "lend",
@@ -44,8 +44,8 @@ export function parseContent(raw: RawContent): Content {
   const ruleDefs: Record<string, RuleDef> = {};
   if (!Array.isArray(raw.rules)) errors.push("rules: expected a list");
   for (const r of Array.isArray(raw.rules) ? raw.rules : []) {
-    if (!isRecord(r) || typeof r.id !== "string" || typeof r.text !== "string" || typeof r.decree !== "string") {
-      errors.push(`rule ${isRecord(r) ? String(r.id) : "?"}: needs an id, text and decree`);
+    if (!isRecord(r) || typeof r.id !== "string" || typeof r.text !== "string" || (r.decree !== undefined && typeof r.decree !== "string")) {
+      errors.push(`rule ${isRecord(r) ? String(r.id) : "?"}: needs an id and text (and the decree, if any, as text)`);
     } else if (!RULE_TOPICS.includes(r.topic)) errors.push(`rule ${r.id}: unknown topic ${String(r.topic)}`);
     else if (ruleDefs[r.id]) errors.push(`rule ${r.id}: defined twice`);
     else ruleDefs[r.id] = r as RuleDef;
