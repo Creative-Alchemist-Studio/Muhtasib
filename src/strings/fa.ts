@@ -211,6 +211,7 @@ export const STRINGS = {
   guidePages: [
     {
       title: "کارِ محتسب",
+      figures: [{ key: "old-grocer", caption: "مراجعه‌کننده" }, { key: "purse-yusuf", caption: "کیسهٔ تو" }, { key: "stamp_approve", caption: "مُهرِ حکم" }, { key: "rulebook_closed", caption: "دفترِ احکام" }],
       lines: [
         "هر روز مراجعه‌کنندگان یکی‌یکی پشتِ پنجره می‌آیند: با کالا، سنگ یا سند، و ادعایی.",
         "بسنج، بیازما، بخوان؛ سپس مُهرِ حکم را بزن.",
@@ -220,6 +221,7 @@ export const STRINGS = {
     },
     {
       title: "ترازو و سنگ",
+      figures: [{ key: "weight-official_1-man", caption: "سنگِ رسمی" }, { key: "weight-stone", caption: "سنگِ فروشنده" }, { key: "goods-sack_rice", caption: "کالا" }, { key: "scale-pan", caption: "کفهٔ ترازو" }],
       lines: [
         "کالا یا سنگِ مراجعه‌کننده را به یک کفه بکش و سنگ‌های رسمی را به کفهٔ دیگر؛ برچسبِ هر سنگ وزنش را می‌گوید.",
         "کفه‌ای که پایین می‌رود سنگین‌تر است. اگر کفهٔ او بالا رفت، کم داده است.",
@@ -229,6 +231,7 @@ export const STRINGS = {
     },
     {
       title: "مُهرها و حکم‌ها",
+      figures: [{ key: "stamp_approve", caption: "تأیید" }, { key: "stamp_fine", caption: "جریمه و ضبط" }, { key: "stamp_reject", caption: "رد" }, { key: "rulebook_closed", caption: "دفترِ احکام" }],
       lines: [
         "مُهر را بردار و روی میز رها کن.",
         "تأیید: همه چیز درست است. جریمه و ضبط: چیزی دروغ است: سنگ، کیسه، کالا یا مُهر.",
@@ -238,6 +241,7 @@ export const STRINGS = {
     },
     {
       title: "کاسهٔ آب و لوح",
+      figures: [{ key: "fx-saffron-bleed_slow", caption: "زعفرانِ اصل: آرام" }, { key: "fx-saffron-bleed_fast", caption: "رنگ‌کرده: یک‌باره" }, { key: "fx-milk-drop_holding", caption: "شیرِ خالص: گرد" }, { key: "fx-milk-drop_running", caption: "آب‌بسته: می‌دود" }],
       tool: "waterBowl",
       lines: [
         "زعفران را در کاسهٔ آب بینداز: زعفرانِ اصل آرام‌آرام رشته‌های زرد می‌دهد؛ رنگ‌کرده یک‌باره ابری سرخ.",
@@ -247,6 +251,7 @@ export const STRINGS = {
     },
     {
       title: "سند، مقایسه و قاضی",
+      figures: [{ key: "doc-loan-deed", caption: "سند" }, { key: "rulebook_closed", caption: "دفترِ احکام" }, { key: "merchant-scale-pan", caption: "ترازوی فروشنده" }, { key: "stamp_refer", caption: "ارجاع به قاضی" }],
       tool: "compare",
       lines: [
         "روی سند بزن تا بزرگ ببینی. بندهای حاشیه را از دست نده؛ رویشان بزن تا درشت شوند.",
@@ -257,6 +262,7 @@ export const STRINGS = {
     },
     {
       title: "ذره‌بین و دفترِ مُهرها",
+      figures: [{ key: "magnifier", caption: "ذره‌بین" }, { key: "seal-registry_closed", caption: "دفترِ مُهرها" }, { key: "seal-guild-cloth", caption: "مُهرِ اصل" }, { key: "seal-guild-cloth_forged", caption: "مُهرِ جعلی" }],
       tool: "magnifier",
       lines: [
         "ذره‌بین را روی هر چیز بکش تا از نزدیک ببینی: درزِ سنگ، مُهر، امضا.",
@@ -265,6 +271,7 @@ export const STRINGS = {
     },
     {
       title: "دفترِ بدهکاران",
+      figures: [{ key: "debtors-ledger_closed", caption: "دفترِ بدهکاران" }, { key: "kazem_neutral", caption: "یک نام…" }, { key: "samad-servant", caption: "…و نامی دیگر" }],
       tool: "debtorsLedger",
       lines: [
         "نامِ همهٔ کسانی که در سندها آمده‌اند در این دفتر است.",
@@ -273,6 +280,7 @@ export const STRINGS = {
     },
     {
       title: "رشوه",
+      figures: [{ key: "bribe-pouch_closed", caption: "کیسهٔ رشوه" }, { key: "drawer_closed", caption: "کشو" }, { key: "coin-shahi", caption: "سکهٔ پاک" }, { key: "coin-shahi_tainted", caption: "سکهٔ ناپاک" }],
       tool: "drawer",
       lines: [
         "گاهی کیسه‌ای لای کاغذها روی میز می‌ماند.",
@@ -282,6 +290,7 @@ export const STRINGS = {
     },
     {
       title: "انبار و احتکار",
+      figures: [{ key: "warrant", caption: "حکمِ بازرسی" }, { key: "stamp_order-to-sell", caption: "حکم فروش" }, { key: "wh-sack_stack", caption: "خوراکِ اصلی" }, { key: "goods-bolt_silk", caption: "کالای تجملی" }],
       tool: "warrant",
       lines: [
         "حکمِ بازرسی را باز کن و «اجرای حکمِ بازرسی» را بزن تا به انبار بروی.",
@@ -290,6 +299,7 @@ export const STRINGS = {
     },
     {
       title: "پول و خانه",
+      figures: [{ key: "purse-yusuf", caption: "کیسه" }, { key: "icon-bread_ok", caption: "نان بس است" }, { key: "icon-bread_low", caption: "گرسنگی" }, { key: "icon-health_low", caption: "بیماری" }],
       lines: [
         "کیسهٔ بالای صفحه نشان می‌دهد چه داری و امشب خانه چه لازم دارد.",
         "شب، هر هزینه را بپرداز یا نپرداز؛ زیرِ هر کدام نوشته که نپرداختنش چه می‌کند.",
@@ -297,7 +307,7 @@ export const STRINGS = {
         "اگر نیازها روی هم انباشته شود، یکی از عزیزان را از دست می‌دهی.",
       ],
     },
-  ] as { title: string; lines: string[]; tool?: Tool }[],
+  ] as { title: string; lines: string[]; tool?: Tool; figures: { key: string; caption: string }[] }[],
 
   // The prologue, before the first morning
   prologue: [
