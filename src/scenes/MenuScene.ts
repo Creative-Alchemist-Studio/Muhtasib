@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import { PRESETS, type PresetName } from "../core/presets";
+import { toolsUnlockedOn } from "../core/unlocks";
 import { STRINGS } from "../strings/fa";
+import { openGuide } from "../view/guide";
 import { session } from "../view/session";
 import { HEADER_FONT } from "../view/text";
 import { button, modal } from "../view/ui";
@@ -29,9 +31,12 @@ export class MenuScene extends Phaser.Scene {
       s.newGame();
       this.scene.start("prologue");
     }, { fontSize: "38px" });
+    y += 110;
+    // On the title screen no day is running: show the pages up to the saved day, or Day 1's basics.
+    button(this, 960, y, STRINGS.guide, () => openGuide(this, toolsUnlockedOn(saved ?? 1)), { fontSize: "32px" });
     // The day-select stays for playtesters, behind ?debug in the address, off the title screen.
     if (new URLSearchParams(location.search).has("debug")) {
-      button(this, 960, y + 110, STRINGS.debug, () => this.openDaySelect(), { fontSize: "28px" });
+      button(this, 960, y + 100, STRINGS.debug, () => this.openDaySelect(), { fontSize: "28px" });
     }
   }
 

@@ -1,6 +1,7 @@
 // The gameplay guide: an optional reference the player opens from the corner. It shows only the
 // pages for tools already on the desk, so it never spoils a later day.
 import type Phaser from "phaser";
+import type { Tool } from "../core/types";
 import { STRINGS } from "../strings/fa";
 import { session } from "./session";
 import { bodyText, headerText } from "./text";
@@ -12,8 +13,8 @@ const SHEET = { x: 330, y: 120, width: 1260, height: 820 };
 const FIGURE = { columns: [700, 480], top: 330, rowHeight: 250, box: { w: 190, h: 160 } };
 const TEXT = { right: SHEET.x + SHEET.width - 70, width: 640 };
 
-export function openGuide(scene: Phaser.Scene) {
-  const tools = session().campaign.state.unlocked.tools;
+/** Opens the guide with pages for the given tools (by default, those on today's desk). */
+export function openGuide(scene: Phaser.Scene, tools: readonly Tool[] = session().campaign.state.unlocked.tools) {
   const pages = STRINGS.guidePages.filter((page) => !page.tool || tools.includes(page.tool));
   const panel = modal(scene, 210, () => panel.destroy());
   panel.add(parchment(scene, SHEET.x, SHEET.y, SHEET.width, SHEET.height).setInteractive());
