@@ -94,5 +94,13 @@ describe("Content validation", () => {
     const reads = { ...day1, visitors: [{ case: "1-3", ifFlag: "abbasHumbled" }] };
     expect(() => parseContent({ cases: [abbas], days: [reads], officialWeights, rules })).toThrow(/day 1.*abbasHumbled.*never set/);
   });
+
+  it("refuses a case that cannot say why its verdict is right: it needs a tell or an explanation", () => {
+    expect(() => parseContent(withCase((c) => delete (c as any).tell))).toThrow(/1-3.*explanation/);
+    expect(() => parseContent(withCase((c) => {
+      delete (c as any).tell;
+      (c as any).explanation = "سنگ درست است.";
+    }))).not.toThrow();
+  });
 });
 

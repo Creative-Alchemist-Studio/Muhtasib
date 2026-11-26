@@ -179,6 +179,11 @@ function checkCase(c: unknown, where: string, ctx: CaseContext, errors: string[]
     if (typeof c[field] !== "string") errors.push(`${where}: missing ${field}`);
   }
   if (c.tell !== undefined && typeof c.tell !== "string") errors.push(`${where}: tell must be text`);
+  if (c.explanation !== undefined && typeof c.explanation !== "string") errors.push(`${where}: explanation must be text`);
+  // The sunset report explains every wrong verdict, so each case must say why its verdict is right.
+  if (typeof c.tell !== "string" && typeof c.explanation !== "string") {
+    errors.push(`${where}: needs a tell or an explanation of why its verdict is right`);
+  }
   const day = typeof c.day === "number" ? c.day : NaN;
   if (Number.isNaN(day)) errors.push(`${where}: missing day`);
   const needs = (tool: Tool, why: string) => {

@@ -148,6 +148,8 @@ export interface CaseDef {
   claim: string;
   /** The discrepancy that reveals the cheat; absent for honest cases. */
   tell?: string;
+  /** Why the correct verdict is right, for the sunset report; needed when there is no tell. */
+  explanation?: string;
   reactions?: Reaction[];
   /** A merchant's own hand balance, with its arm lengths. */
   scale?: ScaleDef;
@@ -221,6 +223,13 @@ export interface CurrentCase {
   visitor: Person;
   companion?: Person;
   claim: string;
+}
+
+/** A wrong verdict, as the supervisor's sunset report lists it. */
+export interface Mistake {
+  caseId: string;
+  verdict: Verdict;
+  correct: Verdict[];
 }
 
 export interface Ruling {
@@ -354,7 +363,7 @@ export type CampaignEvent =
   | { type: "timeAdvanced"; time: number }
   | { type: "noonBreak" }
   | { type: "sentHome"; caseIds: string[] }
-  | { type: "dayEnded"; day: number; wages: number; citations: string[]; docked: number }
+  | { type: "dayEnded"; day: number; wages: number; citations: string[]; docked: number; mistakes: Mistake[] }
   | { type: "eveningBegan"; day: number }
   | { type: "expenseChanged"; expense: ExpenseId; paid: boolean }
   | { type: "loanGranted"; to: string; amount: number }

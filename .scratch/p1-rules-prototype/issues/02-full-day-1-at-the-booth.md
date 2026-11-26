@@ -17,3 +17,4 @@
 ## Comments
 
 - 2026-10-27 — Implemented. Daylight is 120 units; each action's cost is in `TUNING.actionCost` (the qadi and advice add `verdictCost`). Sunset sends the visitor at the window home too, not only the queue. The noon break comes after half the day's visitors or half the daylight, whichever is first, so it still happens with time pressure off. Day 1 has seven cases, three honest; the grocer Mash Rahim (1-1) teaches the scale through `reactions` (lines tied to the nth use of an action).
+- 2026-11-26 — Decision (user): mistakes are explained at day's end. The sunset report (the supervisor's) lists every wrong verdict of the day, cited or not: the case, what was stamped, the correct verdict(s), and why (the case's `explanation`, or its `tell`). The loader requires every case to have one or the other. Crier consequences still arrive on later days.

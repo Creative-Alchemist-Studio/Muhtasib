@@ -78,6 +78,17 @@ describe("A booth day", () => {
     expect(campaign.state.crierSchedule).toContainEqual(expect.objectContaining({ day: 3 }));
   });
 
+  it("the day's wrong verdicts are reported at sunset with the verdicts that were correct", () => {
+    const campaign = atBooth(1);
+
+    const events = playBooth(campaign, (id) => (id === "1-1" ? "fine" : id === "1-3" ? "reject" : undefined));
+
+    expect(ofType(events, "dayEnded")[0]?.mistakes).toEqual([
+      { caseId: "1-1", verdict: "fine", correct: ["approve"] },
+      { caseId: "1-3", verdict: "reject", correct: ["fine"] },
+    ]);
+  });
+
   it("three citations in one day dock the day's wage", () => {
     const campaign = atBooth(1);
     const start = campaign.state.purse.clean;

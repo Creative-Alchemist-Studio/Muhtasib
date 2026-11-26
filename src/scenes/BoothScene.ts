@@ -791,20 +791,74 @@ export class BoothScene extends Phaser.Scene {
     this.noonLayer = layer;
   }
 
+  /**
+   * The supervisor's sunset report: wages, citations, and every wrong verdict of the day with the
+   * verdict that was right and why. Long reports turn over onto further pages.
+   */
   private showDayEnd(event: Extract<CampaignEvent, { type: "dayEnded" }>, sentHome?: CampaignEvent) {
     this.clearCase();
+    const ink = "#2a1a10";
     const panel = modal(this, 120);
-    panel.add(this.add.image(960, 540, "menu-panel").setDisplaySize(900, 860));
-    panel.add(this.add.text(960, 250, STRINGS.dayEnded(event.day), headerText({ fontSize: "46px", color: "#2a1a10" })).setOrigin(0.5));
-    const lines = [
+    panel.add(this.add.image(960, 540, "menu-panel").setDisplaySize(980, 1000));
+    panel.add(this.add.text(960, 215, STRINGS.dayEnded(event.day), headerText({ fontSize: "44px", color: ink })).setOrigin(0.5));
+
+    const summary = [
       ...(sentHome?.type === "sentHome" ? [STRINGS.sentHome(sentHome.caseIds.length)] : []),
       STRINGS.dayWages(event.wages),
       STRINGS.citations(event.citations.length),
-      ...event.citations.map((id) => `• ${this.content.cases[id]?.title ?? id}`),
       ...(event.docked > 0 ? [STRINGS.docked(event.docked)] : []),
+      event.mistakes.length > 0 ? STRINGS.mistakesTitle : STRINGS.noMistakes,
     ];
-    panel.add(paragraph(this, 1260, 330, lines.join("\n"), 600, { fontSize: "28px", color: "#2a1a10", lineSpacing: 10 }));
-    panel.add(button(this, 960, 880, STRINGS.goHome, () => session().route(this), { fontSize: "34px" }));
+    type Line = { text: string; size: number; color: string };
+    // Each group stays on one page: the summary, then one group per mistake.
+    const groups: Line[][] = [summary.map((text) => ({ text, size: 26, color: ink }))];
+    for (const m of event.mistakes) {
+      const def = this.content.cases[m.caseId];
+      const correct = m.correct.map((v) => STRINGS.verdict[v]).join(STRINGS.or);
+      groups.push([
+        { text: STRINGS.mistakeCase(def?.title ?? m.caseId, event.citations.includes(m.caseId)), size: 25, color: "#7a1a10" },
+        { text: STRINGS.mistakeVerdicts(STRINGS.verdict[m.verdict], correct), size: 22, color: ink },
+        { text: STRINGS.why(def?.explanation ?? def?.tell ?? ""), size: 21, color: "#4a3020" },
+      ]);
+    }
+
+    // Lay the groups into pages that fit the parchment.
+    const top = 285;
+    const bottom = 880;
+    const pages: Phaser.GameObjects.Container[] = [];
+    let page = this.add.container(0, 0);
+    let y = top;
+    for (const group of groups) {
+      const texts = group.map((line) =>
+        paragraph(this, 1300, 0, line.text, 640, { fontSize: `${line.size}px`, color: line.color, lineSpacing: 6 }),
+      );
+      const height = texts.reduce((sum, t) => sum + t.height + 6, 0);
+      if (y + height > bottom && page.length > 0) {
+        pages.push(page);
+        page = this.add.container(0, 0);
+        y = top;
+      }
+      for (const text of texts) {
+        text.setY(y);
+        y += text.height + 6;
+      }
+      page.add(texts);
+      y += 14;
+    }
+    pages.push(page);
+    panel.add(pages);
+
+    let current = 0;
+    const prev = button(this, 1180, 960, STRINGS.prevPage, () => show(current - 1), { fontSize: "24px" });
+    const next = button(this, 740, 960, STRINGS.nextPage, () => show(current + 1), { fontSize: "24px" });
+    const show = (index: number) => {
+      current = Phaser.Math.Clamp(index, 0, pages.length - 1);
+      pages.forEach((p, i) => p.setVisible(i === current));
+      prev.setVisible(current > 0);
+      next.setVisible(current < pages.length - 1);
+    };
+    panel.add([prev, next, button(this, 960, 960, STRINGS.goHome, () => session().route(this), { fontSize: "32px" })]);
+    show(0);
   }
 }
 

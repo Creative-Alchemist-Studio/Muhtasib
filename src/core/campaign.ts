@@ -172,7 +172,10 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
       docked = Math.min(state.purse.clean, Math.floor(state.wagesToday * TUNING.citations.dockShare));
       state.purse.clean -= docked;
     }
-    out.push({ type: "dayEnded", day: state.day, wages: state.wagesToday, citations: [...state.citationsToday], docked });
+    const mistakes = state.rulings
+      .filter((r) => r.day === state.day && !r.correct)
+      .map((r) => ({ caseId: r.caseId, verdict: r.verdict, correct: [...caseDef(r.caseId).correctVerdicts] }));
+    out.push({ type: "dayEnded", day: state.day, wages: state.wagesToday, citations: [...state.citationsToday], docked, mistakes });
     if (state.citations >= TUNING.citations.toDismissal) return reachEnding("dismissed", out);
     beginEvening(out);
   }
