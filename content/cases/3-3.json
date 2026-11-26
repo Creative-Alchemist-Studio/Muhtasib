@@ -15,8 +15,7 @@
       "texture": "goods-sack_barley",
       "panTexture": "goods-heap_barley",
       "nominalMass": 0.5,
-      "trueMass": 0.5,
-      "startsOn": "left"
+      "trueMass": 0.5
     },
     {
       "id": "golin-stone",
@@ -25,11 +24,10 @@
       "texture": "weight-stone",
       "nominalMass": 0.5,
       "trueMass": 0.5,
-      "knock": "solid",
-      "startsOn": "right"
+      "knock": "solid"
     }
   ],
-  "claim": "ترازوی شوهر خدابیامرزم است. هر چه می‌خواهی امتحانش کن، پسرم؛ من وقت دارم.",
+  "claim": "ترازوی شوهر خدابیامرزم است. جو را در کفهٔ چپ بگذار و سنگ را در کفهٔ راست، پسرم؛ بعد هر چه می‌خواهی امتحانش کن.",
   "scale": {
     "leftArm": 1,
     "rightArm": 1

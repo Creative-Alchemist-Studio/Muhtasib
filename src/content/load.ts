@@ -377,9 +377,6 @@ function checkItem(item: unknown, where: string, errors: string[]) {
   if (item.kind === "weight" && item.knock !== "solid" && item.knock !== "hollow") {
     errors.push(`${name}: a weight needs a knock (solid or hollow)`);
   }
-  if (item.startsOn !== undefined && item.startsOn !== "left" && item.startsOn !== "right") {
-    errors.push(`${name}: startsOn must be left or right`);
-  }
   if (item.bleed !== undefined && item.bleed !== "slow" && item.bleed !== "fast") errors.push(`${name}: bleed must be slow or fast`);
   if (item.drop !== undefined && item.drop !== "holding" && item.drop !== "running") {
     errors.push(`${name}: drop must be holding or running`);

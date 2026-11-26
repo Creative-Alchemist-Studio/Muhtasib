@@ -15,8 +15,7 @@
       "texture": "weight-stone",
       "nominalMass": 0.5,
       "trueMass": 0.5,
-      "knock": "solid",
-      "startsOn": "left"
+      "knock": "solid"
     },
     {
       "id": "safar-barley",
@@ -25,11 +24,10 @@
       "texture": "goods-sack_barley",
       "panTexture": "goods-heap_barley",
       "nominalMass": 0.5,
-      "trueMass": 0.46,
-      "startsOn": "right"
+      "trueMass": 0.46
     }
   ],
-  "claim": "ترازوی تازه خریدم، آقا! این یکی از خودِ مسگرخانه است. ببینید، صافِ صاف.",
+  "claim": "ترازوی تازه خریدم، آقا، از خودِ مسگرخانه! سنگ را در کفهٔ چپ بگذارید و جو را در کفهٔ راست؛ صافِ صاف.",
   "tell": "این بار بازوی راست بلندتر است و جو را در کفهٔ راست گذاشته. جابه‌جایی رازش را فاش می‌کند.",
   "scale": {
     "leftArm": 1,

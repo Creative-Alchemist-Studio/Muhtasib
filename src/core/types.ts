@@ -77,8 +77,6 @@ export interface ItemDef {
   nominalMass?: number;
   /** What it really weighs; the scale only ever sees this. */
   trueMass?: number;
-  /** A pan the item already sits in when the visitor arrives (a merchant's loaded scale). */
-  startsOn?: Pan;
   /** Weights only: how the item sounds when tapped. */
   knock?: Knock;
   /** Water-bowl profile (saffron): genuine threads bleed slowly, dyed ones at once. */

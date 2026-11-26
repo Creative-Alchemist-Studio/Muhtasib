@@ -15,8 +15,7 @@
       "texture": "goods-sack_wheat",
       "panTexture": "goods-heap_wheat",
       "nominalMass": 1,
-      "trueMass": 0.91,
-      "startsOn": "left"
+      "trueMass": 0.91
     },
     {
       "id": "safar-stone",
@@ -25,11 +24,10 @@
       "texture": "weight-stone",
       "nominalMass": 1,
       "trueMass": 1,
-      "knock": "solid",
-      "startsOn": "right"
+      "knock": "solid"
     }
   ],
-  "claim": "ببینید، آقا: یک من گندم، با ترازوی خودم. شاهینش مثل خط کش صاف است!",
+  "claim": "ترازوی خودم است، آقا: یک من گندم. گندم را در کفهٔ چپ بگذارید و سنگ را در کفهٔ راست؛ شاهینش مثل خط‌کش صاف می‌ماند!",
   "tell": "بازوی چپِ ترازویش بلندتر است. کالا و سنگ را جابه‌جا کن: ترازو به سوی سنگ کج می‌شود.",
   "scale": {
     "leftArm": 1.1,

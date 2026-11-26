@@ -117,9 +117,18 @@ describe("Day 3 loans", () => {
 });
 
 describe("Merchant scale and pan swap", () => {
-  it("the rigged scale reads balanced as the merchant loaded it, tips after the swap, and Fine & confiscate is correct", () => {
+  it("a merchant's scale arrives empty, with his goods and stone on the desk", () => {
     const campaign = atCase(3, "3-2");
+
     expect(campaign.state.scale).toEqual({ leftArm: 1.1, rightArm: 1 });
+    expect(campaign.state.desk.every((i) => i.location === "desk")).toBe(true);
+    expect(campaign.state.tilt).toBe(0);
+  });
+
+  it("loaded the way the merchant says, the rigged scale reads balanced; it tips after the swap, and Fine & confiscate is correct", () => {
+    const campaign = atCase(3, "3-2");
+    campaign.send({ type: "placeOnPan", item: "safar-wheat", pan: "left" });
+    campaign.send({ type: "placeOnPan", item: "safar-stone", pan: "right" });
     expect(Math.abs(campaign.state.tilt)).toBeLessThan(0.5);
 
     const events = campaign.send({ type: "swapPans" });
@@ -132,6 +141,8 @@ describe("Merchant scale and pan swap", () => {
 
   it("an honest merchant scale stays balanced after the swap", () => {
     const campaign = atCase(3, "3-3");
+    campaign.send({ type: "placeOnPan", item: "golin-barley", pan: "left" });
+    campaign.send({ type: "placeOnPan", item: "golin-stone", pan: "right" });
 
     campaign.send({ type: "swapPans" });
 

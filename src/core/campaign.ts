@@ -122,12 +122,9 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
     state.queue = rest;
     state.currentCase = { id: def.id, visitor: { ...def.visitor }, claim: def.claim };
     if (def.companion) state.currentCase.companion = { ...def.companion };
-    state.desk = [...def.presents, ...content.officialWeights].map((item) => ({
-      ...structuredClone(item),
-      location: item.startsOn ?? "desk",
-    }));
+    state.desk = [...def.presents, ...content.officialWeights].map((item) => ({ ...structuredClone(item), location: "desk" }));
     state.scale = def.scale ? { ...def.scale } : { leftArm: 1, rightArm: 1 };
-    state.tilt = computeTilt(state.scale, state.desk);
+    state.tilt = 0;
     recordParties(state, def);
     state.revealed = [];
     state.questioned = [];
