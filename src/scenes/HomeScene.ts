@@ -4,7 +4,7 @@ import type { FamilyId, FamilyMember } from "../core/types";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
 import { bodyText, headerText } from "../view/text";
-import { addSettings, button, modal, paragraph } from "../view/ui";
+import { addCornerButtons, button, modal, paragraph } from "../view/ui";
 
 const FIGURES: { id: FamilyId; x: number }[] = [
   { id: "soraya", x: 640 },
@@ -39,7 +39,7 @@ export class HomeScene extends Phaser.Scene {
       s.campaign.send({ type: "advance" });
       s.route(this);
     }, { fontSize: "34px" });
-    addSettings(this, () => this.scene.restart());
+    addCornerButtons(this, () => this.scene.restart());
 
     const request = state.evening?.request;
     if (request && !state.evening!.requestAnswered) this.showRequest();

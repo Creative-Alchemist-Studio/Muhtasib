@@ -19,6 +19,8 @@ Each day runs **morning → booth → noon → booth → evening**.
 | ![Sunset report](docs/screenshots/10-sunset-report.jpg) **Sunset.** The supervisor's report: wages, citations, and every wrong verdict with the correct one and why. | ![Home](docs/screenshots/11-home.jpg) **Evening.** Pay or skip each bill; each line says what skipping it does to the family. |
 | ![Warehouse](docs/screenshots/12-warehouse.jpg) **Day 9: warrants.** Inspect a storehouse and decide whether its owner is hoarding staple food. | ![End of Act I](docs/screenshots/14-ending.jpg) **Endings.** Dismissed, The Empty Table, or the End of Act I. |
 
+A **Guide** (راهنما) in the top-right corner of every scene explains the goal, the scale, the stamps and each tool, showing only the pages for tools already on the desk.
+
 New tools arrive day by day: the water bowl and drop slate (Day 2), pan swap, compare and the qadi (Day 3), the magnifier and seal registry (Day 4), Reject with advice (Day 5), the debtors' ledger (Day 7), bribes and tainted coins (Day 8), warehouse warrants and Order to sell (Day 9), and Mirza Hasan's notebook (Day 10).
 
 ## Run it

@@ -10,7 +10,7 @@ import { startBlinking } from "../view/portraits";
 import { session } from "../view/session";
 import { playKnock, playStamp } from "../view/sfx";
 import { bodyText, headerText } from "../view/text";
-import { Button, Plaque, addSettings, button, modal, paragraph, parchment } from "../view/ui";
+import { Button, Plaque, addCornerButtons, button, modal, paragraph, parchment } from "../view/ui";
 
 // Layout follows AssetsTODO §2: window zone 0–470 with visitors bottom-anchored
 // at the counter line, desk 470–1080 below.
@@ -158,7 +158,7 @@ export class BoothScene extends Phaser.Scene {
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.subtitle)
       .setVisible(false);
-    addSettings(this, () => this.scene.restart());
+    addCornerButtons(this, () => this.scene.restart());
     // Day 3+: everything on one pan moves to the other, exposing a scale with unequal arms.
     if (this.has("panSwap")) {
       const swap = () => {

@@ -211,14 +211,27 @@ export function openRulebook(scene: Phaser.Scene, content: Content, unlocked: re
     if (spread > 0) page.add(button(scene, 1300, 770, `› ${STRINGS.prevPage}`, () => show(topic, spread - 1), { fontSize: "22px" }));
   };
 
-  topics.forEach((topic, i) => {
-    const y = 220 + i * 66;
-    const tab = scene.add.image(1560, y, "rulebook-tab").setTint(TAB_TINT[topic]).setInteractive({ useHandCursor: true });
-    const label = scene.add.text(1560, y, STRINGS.topic[topic], bodyText({ fontSize: "17px", color: INK })).setOrigin(0.5);
-    tab.on("pointerup", () => show(topic));
+  // The tab art is a thin strip (x 5–116, y 14–41 of its 120×60 canvas), 9-sliced to read clearly.
+  const texture = scene.textures.get("rulebook-tab");
+  if (!texture.has("strip")) texture.add("strip", 0, 5, 14, 111, 28);
+  const tabs = topics.map((topic, i) => {
+    const y = 210 + i * 62;
+    const tab = scene.add.nineslice(1640, y, "rulebook-tab", "strip", 210, 54, 18, 18, 9, 9).setTint(TAB_TINT[topic]);
+    tab.setInteractive({ useHandCursor: true }).on("pointerup", () => select(topic));
+    const label = scene.add.text(1650, y, STRINGS.topic[topic], bodyText({ fontSize: "22px", color: INK })).setOrigin(0.5);
     panel.add([tab, label]);
+    return { topic, tab, label };
   });
-  if (topics[0]) show(topics[0]);
+  // The open topic's tab stands out further from the book and its label is bold.
+  const select = (topic: RuleTopic) => {
+    for (const t of tabs) {
+      const open = t.topic === topic;
+      t.tab.setX(open ? 1660 : 1640);
+      t.label.setX(open ? 1670 : 1650).setFontStyle(open ? "bold" : "normal");
+    }
+    show(topic);
+  };
+  if (topics[0]) select(topics[0]);
   panel.add(button(scene, 960, 1000, STRINGS.close, () => panel.destroy(), { fontSize: "24px" }));
   return panel;
 }

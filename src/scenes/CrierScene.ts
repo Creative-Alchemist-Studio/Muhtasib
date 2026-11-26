@@ -3,7 +3,7 @@ import { tonightsBills } from "../core/home";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
 import { bodyText, headerText } from "../view/text";
-import { addSettings, button, paragraph, parchment } from "../view/ui";
+import { addCornerButtons, button, paragraph, parchment } from "../view/ui";
 
 const PORTRAIT_BY_KIND = { consequence: "jarchi_gossiping", decree: "jarchi_proclaiming", news: "jarchi_laughing" } as const;
 
@@ -66,6 +66,6 @@ export class CrierScene extends Phaser.Scene {
       .text(1740, 1000, STRINGS.moneyPicture(clean + tainted, need), bodyText({ fontSize: "26px", color: "#ffe6a8", backgroundColor: "#000000b0", padding: { x: 14, y: 8 } }))
       .setOrigin(1, 0.5);
 
-    addSettings(this, () => this.scene.restart());
+    addCornerButtons(this, () => this.scene.restart());
   }
 }

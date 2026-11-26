@@ -1,6 +1,7 @@
 // Small shared widgets: buttons, modal panels and the settings overlay.
 import Phaser from "phaser";
 import { STRINGS } from "../strings/fa";
+import { openGuide } from "./guide";
 import { session } from "./session";
 import { TEXT_SCALES, bodyText, headerText, setTextScale, textScale } from "./text";
 
@@ -109,12 +110,16 @@ export function modal(scene: Phaser.Scene, depth: number, onBackdrop?: () => voi
 }
 
 /**
- * The settings button and its overlay (time pressure, text size), in the same top-right corner of
- * every scene. A labelled plaque: the kit's rosette icon alone did not read as "settings".
+ * The corner buttons, in the same top-right place in every scene: Settings (time pressure, text
+ * size) and the Guide beside it. Labelled plaques: the kit's rosette icon alone did not read as
+ * "settings".
  */
-export function addSettings(scene: Phaser.Scene, onTextSize: () => void) {
-  const settings = button(scene, 0, 34, STRINGS.settings, () => openSettings(scene, onTextSize), { fontSize: "20px", padding: { x: 12, y: 4 } });
-  return settings.setX(1900 - settings.width / 2).setDepth(80);
+export function addCornerButtons(scene: Phaser.Scene, onTextSize: () => void) {
+  const style = { fontSize: "20px", padding: { x: 12, y: 4 } };
+  const settings = button(scene, 0, 34, STRINGS.settings, () => openSettings(scene, onTextSize), style);
+  settings.setX(1900 - settings.width / 2).setDepth(80);
+  const guide = button(scene, 0, 34, STRINGS.guide, () => openGuide(scene), style);
+  guide.setX(settings.x - settings.width / 2 - 10 - guide.width / 2).setDepth(80);
 }
 
 function openSettings(scene: Phaser.Scene, onTextSize: () => void) {
