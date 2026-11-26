@@ -10,7 +10,7 @@ import { startBlinking } from "../view/portraits";
 import { session } from "../view/session";
 import { playKnock, playStamp } from "../view/sfx";
 import { bodyText, headerText } from "../view/text";
-import { addSettings, button, modal, paragraph } from "../view/ui";
+import { Button, addSettings, button, modal, paragraph, parchment } from "../view/ui";
 
 // Layout follows AssetsTODO §2: window zone 0–470 with visitors bottom-anchored
 // at the counter line, desk 470–1080 below.
@@ -28,24 +28,28 @@ const PRESENT_SLOTS = [
 // Right of the right pan's reach (it hangs at x≈1250 and takes drops within PAN_DROP_RADIUS),
 // so a weight at rest never looks loaded; spaced so each label reads clear of its neighbour's.
 const OFFICIAL_SLOTS = [
-  { x: 1465, y: 770 },
-  { x: 1590, y: 780 },
-  { x: 1705, y: 785 },
-  { x: 1815, y: 790 },
+  { x: 1440, y: 770 },
+  { x: 1580, y: 780 },
+  { x: 1715, y: 785 },
+  { x: 1845, y: 790 },
 ];
 const BOOKS = { rulebook: { x: 80, y: 595 }, registry: { x: 190, y: 595 }, ledger: { x: 300, y: 595 } };
-/** The purse card: what Yusuf has, what home needs tonight, today's wages. */
-const PURSE = { x: 360, y: 492, width: 380 };
+/** The window's free top-left corner holds the HUD: the purse card, then findings below it. */
+const HUD = { x: 16, y: 14, width: 520 };
+const PURSE_HEIGHT = 190;
+/** Portraits shrink to stand under the window's arch, which narrows toward its peak. */
+const PORTRAIT = { single: { scale: 0.78, xs: [960] }, pair: { scale: 0.72, xs: [800, 1120] }, bottom: 474 };
 const BOWL = { x: 1200, y: 600 };
 const SLATE = { x: 1400, y: 600 };
 const MAGNIFIER = { x: 1580, y: 610 };
-const DRAWER = { x: 760, y: 1020 };
-const POUCH = { x: 800, y: 560 };
+const DRAWER = { x: 760, y: 1030 };
+const POUCH = { x: 520, y: 600 };
 const STAMP_Y = 950;
 const STAMP_DROP_DISTANCE = 120;
 const CASE_END_PAUSE = 1600;
 const SPEECH_RIGHT = 1840;
 const DOC_DESK_SCALE = 0.25;
+const INK = "#2a1a10";
 const DEPTH = { item: 10, dragged: 30, ui: 40, speech: 45, subtitle: 50 };
 
 /** The booth: visitors one at a time, every desk tool, the noon break and the day's end. */
@@ -66,9 +70,15 @@ export class BoothScene extends Phaser.Scene {
   private findings?: Phaser.GameObjects.Container;
   private labels = new Map<string, Phaser.GameObjects.Text>();
   private books: Phaser.GameObjects.Image[] = [];
-  private compareButton?: Phaser.GameObjects.Text;
+  private compareButton?: Button;
   private compareMarks: { mark: Phaser.GameObjects.Rectangle; target: Phaser.GameObjects.Image }[] = [];
-  private purseCard!: { have: Phaser.GameObjects.Text; need: Phaser.GameObjects.Text; status: Phaser.GameObjects.Text; wages: Phaser.GameObjects.Text };
+  private purseCard!: {
+    layer: Phaser.GameObjects.Container;
+    have: Phaser.GameObjects.Text;
+    need: Phaser.GameObjects.Text;
+    status: Phaser.GameObjects.Text;
+    wages: Phaser.GameObjects.Text;
+  };
   private subtitle!: Phaser.GameObjects.Text;
   private subtitleTimer?: Phaser.Time.TimerEvent;
   private drawLight!: (t: number) => void;
@@ -125,6 +135,7 @@ export class BoothScene extends Phaser.Scene {
       this.portraits.push(this.add.image(960, COUNTER_LINE, "__DEFAULT").setOrigin(0.5, 1).setDepth(1).setVisible(false));
     }
     this.add.image(0, 0, "booth-window-frame").setOrigin(0).setDepth(2);
+    this.addDayCartouche();
     this.add.image(0, COUNTER_LINE, "desk-surface").setOrigin(0).setDepth(3);
     this.add.image(0, 430, "booth-counter").setOrigin(0).setDepth(4);
     this.drawLight = lightBeam(this, 3.5);
@@ -231,9 +242,10 @@ export class BoothScene extends Phaser.Scene {
     if (this.has("drawer")) {
       const notebookDay = notebookHere(this.content, this.campaign.state);
       const key = this.campaign.state.notebook !== "hidden" ? "drawer_hidden-compartment" : "drawer_closed";
-      this.drawer = this.add.image(DRAWER.x, DRAWER.y, key).setDisplaySize(300, 110).setDepth(4.5);
+      this.drawer = this.add.image(DRAWER.x, DRAWER.y, key).setScale(0.5).setDepth(4.5);
       if (notebookDay) {
         this.drawer.setInteractive({ useHandCursor: true }).on("pointerup", () => this.openCompartment());
+        this.drawer.on("pointerover", () => this.drawer?.setTint(0xfff0c0)).on("pointerout", () => this.drawer?.clearTint());
         if (this.campaign.state.notebook !== "hidden") this.showNotebook();
       }
     }
@@ -288,7 +300,7 @@ export class BoothScene extends Phaser.Scene {
     this.labels.set(
       item.id,
       this.add
-        .text(home.x, home.y, this.itemLabel(item), bodyText({ fontSize: "17px", align: "center", backgroundColor: "#000000a8", padding: { x: 6, y: 2 }, wordWrap: { width: 210 } }))
+        .text(home.x, home.y, this.itemLabel(item), bodyText({ fontSize: "19px", align: "center", backgroundColor: "#000000b8", padding: { x: 8, y: 3 }, wordWrap: { width: 220 } }))
         .setOrigin(0.5, 0),
     );
     this.homes.set(item.id, home);
@@ -372,7 +384,7 @@ export class BoothScene extends Phaser.Scene {
   }
 
   private showNotebook() {
-    const notebook = this.add.image(DRAWER.x, DRAWER.y - 70, "notebook_closed").setDisplaySize(104, 136).setDepth(DEPTH.item + 1);
+    const notebook = this.add.image(DRAWER.x, DRAWER.y - 80, "notebook_closed").setDisplaySize(104, 136).setDepth(DEPTH.item + 1);
     notebook.setInteractive({ useHandCursor: true }).on("pointerup", () => {
       const events = this.campaign.send({ type: "readNotebook" });
       const read = events.find((e) => e.type === "notebookRead");
@@ -435,6 +447,24 @@ export class BoothScene extends Phaser.Scene {
   }
 
   /** The tray explains what to pick and shows the picks; what can be picked is outlined in gold. */
+  /**
+   * Stacks texts and buttons right-aligned on a parchment in the HUD column, starting at `top`.
+   * Returns the container, already sized to its contents.
+   */
+  private hudPanel(top: number, parts: (Phaser.GameObjects.Text | Button)[], depth: number) {
+    const right = HUD.x + HUD.width - 26;
+    const panel = this.add.container(0, 0).setDepth(depth);
+    let y = top + 20;
+    for (const part of parts) {
+      if (part instanceof Button) part.setPosition(right - part.width / 2, y + part.height / 2);
+      else part.setOrigin(1, 0).setPosition(right, y);
+      y += part.height + 8;
+    }
+    panel.add(parchment(this, HUD.x, top, HUD.width, y - top + 14));
+    panel.add(parts);
+    return panel;
+  }
+
   private drawCompareTray() {
     this.compareTray?.destroy();
     this.compareTray = undefined;
@@ -442,25 +472,19 @@ export class BoothScene extends Phaser.Scene {
     this.compareMarks = [];
     this.compareButton?.setText(this.comparing ? STRINGS.comparing : STRINGS.compare);
     this.findings?.setVisible(!this.comparing);
+    this.purseCard.layer.setVisible(true);
     if (!this.comparing) return;
 
-    // Above the reading overlays, in the window's free left corner, so picks stay visible.
-    const tray = this.add.container(0, 0).setDepth(300);
-    const blocks = [
-      this.add.text(700, 0, STRINGS.compareTitle, headerText({ fontSize: "30px", padding: { top: 12, bottom: 8 } })),
-      this.add.text(700, 0, STRINGS.compareHint, bodyText({ fontSize: "19px", wordWrap: { width: 640 } })),
-      this.add.text(700, 0, this.picks.length === 0 ? STRINGS.compareStep1 : STRINGS.compareStep2, bodyText({ fontSize: "21px", color: "#ffd98a", wordWrap: { width: 640 } })),
-      ...this.picks.map((p, i) => this.add.text(700, 0, `${i + 1}. ${p.label}`, bodyText({ fontSize: "20px", wordWrap: { width: 640 } }))),
-    ];
-    let y = 16;
-    for (const text of blocks) {
-      text.setOrigin(1, 0).setY(y);
-      y += text.height + 8;
-    }
-    tray.add(this.add.rectangle(40, 6, 680, y + 46, 0x1a2a40, 0.95).setOrigin(0).setStrokeStyle(3, 0xffd54a));
-    tray.add(blocks);
-    tray.add(button(this, 100, y + 20, STRINGS.compareCancel, () => this.toggleCompare(), { fontSize: "20px", padding: { x: 10, y: 4 } }));
-    this.compareTray = tray;
+    // Over the purse card and above the reading overlays, so the picks stay visible.
+    const wrap = { wordWrap: { width: HUD.width - 52 } };
+    this.purseCard.layer.setVisible(false);
+    this.compareTray = this.hudPanel(HUD.y, [
+      this.add.text(0, 0, STRINGS.compareTitle, headerText({ fontSize: "30px", color: INK, padding: { top: 12, bottom: 8 } })),
+      this.add.text(0, 0, STRINGS.compareHint, bodyText({ fontSize: "19px", color: INK, ...wrap })),
+      this.add.text(0, 0, this.picks.length === 0 ? STRINGS.compareStep1 : STRINGS.compareStep2, bodyText({ fontSize: "21px", color: "#7a3a10", ...wrap })),
+      ...this.picks.map((p, i) => this.add.text(0, 0, `${i + 1}. ${p.label}`, bodyText({ fontSize: "20px", color: INK, ...wrap }))),
+      button(this, 0, 0, STRINGS.compareCancel, () => this.toggleCompare(), { fontSize: "20px", padding: { x: 10, y: 4 } }),
+    ], 300);
 
     const picked = new Set(this.picks.map((p) => p.id));
     const targets = [...this.books, ...[...this.items].filter(([id]) => !picked.has(id)).map(([, sprite]) => sprite)];
@@ -597,15 +621,15 @@ export class BoothScene extends Phaser.Scene {
     const current = state.currentCase;
     if (!current) return;
     const people = [current.visitor, ...(current.companion ? [current.companion] : [])];
-    const xs = people.length === 2 ? [760, 1160] : [960];
+    const fit = people.length === 2 ? PORTRAIT.pair : PORTRAIT.single;
     this.stopBlinking.forEach((stop) => stop());
     this.stopBlinking = [];
     this.portraits.forEach((portrait, i) => {
       const person = people[i];
       portrait.setVisible(!!person);
       if (!person) return;
-      portrait.setTexture(person.portrait).setX(xs[i]!).setAlpha(0).setY(COUNTER_LINE + 40);
-      this.tweens.add({ targets: portrait, alpha: 1, y: COUNTER_LINE, duration: 450, ease: "Sine.Out" });
+      portrait.setTexture(person.portrait).setScale(fit.scale).setX(fit.xs[i]!).setAlpha(0).setY(PORTRAIT.bottom + 40);
+      this.tweens.add({ targets: portrait, alpha: 1, y: PORTRAIT.bottom, duration: 450, ease: "Sine.Out" });
       this.stopBlinking.push(startBlinking(this, portrait, person.portrait));
     });
     this.speechText.setWordWrapWidth(people.length === 2 ? 420 : 520);
@@ -651,29 +675,23 @@ export class BoothScene extends Phaser.Scene {
     const def = this.content.cases[state.currentCase?.id ?? ""];
     if (!def || state.revealed.length === 0) return;
     const open = new Set(openQuestions(this.content, state).map((d) => d.id));
-    const panel = this.add.container(0, 0).setDepth(DEPTH.speech);
-    const parts: Phaser.GameObjects.Text[] = [
-      this.add.text(700, 0, STRINGS.findings, headerText({ fontSize: "30px", padding: { top: 12, bottom: 8 } })),
-      this.add.text(700, 0, STRINGS.findingsHint, bodyText({ fontSize: "19px", color: "#ffd98a", wordWrap: { width: 640 } })),
+    const wrap = { wordWrap: { width: HUD.width - 52 } };
+    const parts: (Phaser.GameObjects.Text | Button)[] = [
+      this.add.text(0, 0, STRINGS.findings, headerText({ fontSize: "30px", color: INK, padding: { top: 12, bottom: 8 } })),
+      this.add.text(0, 0, STRINGS.findingsHint, bodyText({ fontSize: "19px", color: "#7a3a10", ...wrap })),
     ];
     for (const id of state.revealed) {
       const note = id.startsWith("forged-seal:") ? STRINGS.forgedSeal : (def.discrepancies ?? []).find((d) => d.id === id)?.note ?? id;
-      parts.push(this.add.text(700, 0, `• ${STRINGS.discrepancy(note)}`, bodyText({ fontSize: "21px", wordWrap: { width: 640 } })));
+      parts.push(this.add.text(0, 0, `• ${STRINGS.discrepancy(note)}`, bodyText({ fontSize: "21px", color: "#7a1a10", ...wrap })));
       if (open.has(id)) {
         const ask = () => {
           this.send({ type: "question", discrepancy: id });
           this.drawFindings();
         };
-        parts.push(button(this, 0, 0, STRINGS.ask, ask, { fontSize: "20px", padding: { x: 14, y: 4 } }).setX(690));
+        parts.push(button(this, 0, 0, STRINGS.ask, ask, { fontSize: "21px", padding: { x: 16, y: 4 } }));
       }
     }
-    let y = 16;
-    for (const part of parts) {
-      part.setOrigin(1, 0).setY(y);
-      y += part.height + 8;
-    }
-    panel.add(this.add.rectangle(40, 6, 680, y + 10, 0x3a1010, 0.92).setOrigin(0).setStrokeStyle(3, 0xd9a040));
-    panel.add(parts);
+    const panel = this.hudPanel(HUD.y + PURSE_HEIGHT + 12, parts, DEPTH.speech);
     panel.setVisible(!this.comparing);
     this.findings = panel;
   }
@@ -700,7 +718,7 @@ export class BoothScene extends Phaser.Scene {
   private clearCase() {
     this.stopBlinking.forEach((stop) => stop());
     this.stopBlinking = [];
-    for (const portrait of this.portraits) this.tweens.add({ targets: portrait, alpha: 0, y: COUNTER_LINE + 40, duration: 350 });
+    for (const portrait of this.portraits) this.tweens.add({ targets: portrait, alpha: 0, y: PORTRAIT.bottom + 40, duration: 350 });
     this.speechQueue = [];
     this.speechTimer?.remove();
     this.speechTimer = undefined;
@@ -770,15 +788,30 @@ export class BoothScene extends Phaser.Scene {
     }
   }
 
+  /** The purse card in the screen's top-left: coins against tonight's bills, today's wages. */
   private buildPurseCard() {
-    const { x, y, width } = PURSE;
-    const right = x + width - 14;
-    this.add.rectangle(x, y, width, 172, 0x1a1008, 0.86).setOrigin(0).setStrokeStyle(3, 0xd9a040).setDepth(5);
-    this.add.image(x + 44, y + 52, "purse-yusuf").setDisplaySize(72, 72).setDepth(5.1);
-    const line = (dy: number, size: number, color = "#fff4dc") =>
-      this.add.text(right, y + dy, "", bodyText({ fontSize: `${size}px`, color })).setOrigin(1, 0).setDepth(5.1);
-    this.purseCard = { have: line(8, 26), need: line(46, 19), status: line(74, 19), wages: line(104, 17, "#e8d8b8") };
-    line(134, 15, "#ffe6a8").setText(STRINGS.wageHint(TUNING.wagePerCorrectVerdict));
+    const { x, y, width } = HUD;
+    const right = x + width - 26;
+    // Above the noon shutters too: the purse matters all day.
+    const layer = this.add.container(0, 0).setDepth(DEPTH.speech + 2);
+    layer.add(parchment(this, x, y, width, PURSE_HEIGHT));
+    layer.add(this.add.image(x + 58, y + 62, "purse-yusuf").setDisplaySize(84, 84));
+    const line = (dy: number, size: number, color = INK) => {
+      const text = this.add.text(right, y + dy, "", bodyText({ fontSize: `${size}px`, color })).setOrigin(1, 0);
+      layer.add(text);
+      return text;
+    };
+    this.purseCard = { layer, have: line(16, 30), need: line(60, 22), status: line(92, 22), wages: line(124, 19, "#5a3a20") };
+    line(152, 18, "#7a4a10").setText(STRINGS.wageHint(TUNING.wagePerCorrectVerdict));
+  }
+
+  /** The day's number on the gilt cartouche, hung on the window frame's top beam. */
+  private addDayCartouche() {
+    this.add.image(960, 44, "ui-day-cartouche").setScale(0.72).setDepth(2.1);
+    this.add
+      .text(960, 44, STRINGS.debugDay(this.campaign.state.day), bodyText({ fontSize: "24px", color: INK }))
+      .setOrigin(0.5)
+      .setDepth(2.2);
   }
 
   /** Coins in the purse against tonight's bills, so every ruling can be weighed in shahi. */
@@ -791,18 +824,18 @@ export class BoothScene extends Phaser.Scene {
     this.purseCard.need.setText(STRINGS.tonightNeed(need));
     this.purseCard.status
       .setText(have >= need ? STRINGS.enough : STRINGS.shortBy(need - have))
-      .setColor(have >= need ? "#a8e0a0" : "#ffb070");
+      .setColor(have >= need ? "#2a6a20" : "#a83a10");
     this.purseCard.wages.setText(STRINGS.wagesSoFar(state.wagesToday));
   }
 
   /** A coin amount that rises off the purse card and fades: the effect of the last decision. */
   private coinPopup(text: string, color: string) {
     const popup = this.add
-      .text(PURSE.x + PURSE.width / 2, PURSE.y - 6, text, bodyText({ fontSize: "34px", color }))
+      .text(HUD.x + HUD.width / 2, HUD.y + PURSE_HEIGHT + 24, text, bodyText({ fontSize: "36px", color }))
       .setOrigin(0.5)
       .setDepth(DEPTH.subtitle)
       .setShadow(2, 2, "#000", 6);
-    this.tweens.add({ targets: popup, y: popup.y - 60, alpha: { from: 1, to: 0 }, delay: 500, duration: 1500, onComplete: () => popup.destroy() });
+    this.tweens.add({ targets: popup, y: popup.y + 50, alpha: { from: 1, to: 0 }, delay: 600, duration: 1500, onComplete: () => popup.destroy() });
   }
 
   private showSubtitle(text: string, ms = 2000) {
@@ -837,8 +870,8 @@ export class BoothScene extends Phaser.Scene {
     this.clearCase();
     const ink = "#2a1a10";
     const panel = modal(this, 120);
-    panel.add(this.add.image(960, 540, "menu-panel").setDisplaySize(980, 1000));
-    panel.add(this.add.text(960, 215, STRINGS.dayEnded(event.day), headerText({ fontSize: "44px", color: ink })).setOrigin(0.5));
+    panel.add(this.add.image(960, 510, "menu-panel").setScale(920 / 860));
+    panel.add(this.add.text(960, 205, STRINGS.dayEnded(event.day), headerText({ fontSize: "44px", color: ink })).setOrigin(0.5));
 
     const summary = [
       ...(sentHome?.type === "sentHome" ? [STRINGS.sentHome(sentHome.caseIds.length)] : []),
@@ -865,14 +898,14 @@ export class BoothScene extends Phaser.Scene {
     }
 
     // Lay the groups into pages that fit the parchment.
-    const top = 285;
-    const bottom = 880;
+    const top = 270;
+    const bottom = 830;
     const pages: Phaser.GameObjects.Container[] = [];
     let page = this.add.container(0, 0);
     let y = top;
     for (const group of groups) {
       const texts = group.map((line) =>
-        paragraph(this, 1300, 0, line.text, 640, { fontSize: `${line.size}px`, color: line.color, lineSpacing: 6 }),
+        paragraph(this, 1225, 0, line.text, 520, { fontSize: `${line.size}px`, color: line.color, lineSpacing: 6 }),
       );
       const height = texts.reduce((sum, t) => sum + t.height + 6, 0);
       if (y + height > bottom && page.length > 0) {
@@ -891,15 +924,16 @@ export class BoothScene extends Phaser.Scene {
     panel.add(pages);
 
     let current = 0;
-    const prev = button(this, 1180, 960, STRINGS.prevPage, () => show(current - 1), { fontSize: "24px" });
-    const next = button(this, 740, 960, STRINGS.nextPage, () => show(current + 1), { fontSize: "24px" });
+    // Below the parchment, right to left: previous, go home, next.
+    const prev = button(this, 1240, 1030, STRINGS.prevPage, () => show(current - 1), { fontSize: "24px" });
+    const next = button(this, 680, 1030, STRINGS.nextPage, () => show(current + 1), { fontSize: "24px" });
     const show = (index: number) => {
       current = Phaser.Math.Clamp(index, 0, pages.length - 1);
       pages.forEach((p, i) => p.setVisible(i === current));
       prev.setVisible(current > 0);
       next.setVisible(current < pages.length - 1);
     };
-    panel.add([prev, next, button(this, 960, 960, STRINGS.goHome, () => session().route(this), { fontSize: "32px" })]);
+    panel.add([prev, next, button(this, 960, 1030, STRINGS.goHome, () => session().route(this), { fontSize: "30px" })]);
     show(0);
   }
 }

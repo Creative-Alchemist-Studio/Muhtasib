@@ -11,7 +11,7 @@ const FIGURES: { id: FamilyId; x: number }[] = [
   { id: "golnar", x: 400 },
   { id: "bibi", x: 160 },
 ];
-const LEDGER = { x: 800, y: 150 };
+const LEDGER = { x: 800, y: 172 };
 const NEEDS = [
   { key: "hunger", ok: "icon-bread_ok", low: "icon-bread_low" },
   { key: "cold", ok: "icon-warmth_ok", low: "icon-warmth_low" },
@@ -30,12 +30,12 @@ export class HomeScene extends Phaser.Scene {
     const s = session();
     const state = s.campaign.state;
     this.add.image(0, 0, "bg-home_act1").setOrigin(0).setDisplaySize(1920, 1080);
-    this.add.text(1350, 20, STRINGS.homeTitle(state.day), headerText({ fontSize: "52px" })).setOrigin(0.5, 0).setShadow(2, 2, "#000", 6);
+    this.add.text(1350, 0, STRINGS.homeTitle(state.day), headerText({ fontSize: "46px" })).setOrigin(0.5, 0).setShadow(2, 2, "#000", 6);
 
     this.drawFamily();
     this.drawLedger();
 
-    button(this, 1350, 1010, STRINGS.nextMorning, () => {
+    button(this, 1350, 1032, STRINGS.nextMorning, () => {
       s.campaign.send({ type: "advance" });
       s.route(this);
     }, { fontSize: "34px" });
@@ -58,7 +58,9 @@ export class HomeScene extends Phaser.Scene {
       const m: FamilyMember = family[id];
       const figure = this.add.image(x, 700, figureTexture(id, m, bibiIll)).setOrigin(0.5, 1);
       if (figure.width > 400) figure.setScale(0.6);
-      this.add.text(x, 712, STRINGS.family[id], bodyText({ fontSize: "28px" })).setOrigin(0.5, 0).setShadow(2, 2, "#000", 4);
+      this.add
+        .text(x, 712, STRINGS.family[id], bodyText({ fontSize: "28px", backgroundColor: "#1a1008b8", padding: { x: 12, y: 2 } }))
+        .setOrigin(0.5, 0);
       NEEDS.forEach(({ key, ok, low }, row) => {
         const level = m[key];
         if (key === "sickness" && id !== "bibi" && level === 0) return;
@@ -66,7 +68,7 @@ export class HomeScene extends Phaser.Scene {
         // Icons differ in shape (whole loaf vs crumbs, flame vs smoke), not only colour.
         this.add.image(x + 80, y, level > 0 ? low : ok).setDisplaySize(52, 52);
         this.add
-          .text(x + 48, y, `${STRINGS.need[key]}: ${STRINGS.needLevel[Math.min(level, 4)]}`, bodyText({ fontSize: "19px" }))
+          .text(x + 48, y, `${STRINGS.need[key]}: ${STRINGS.needLevel[Math.min(level, 4)]}`, bodyText({ fontSize: "21px", backgroundColor: "#1a1008b8", padding: { x: 8, y: 2 } }))
           .setOrigin(1, 0.5)
           .setShadow(1, 1, "#000", 3);
       });
@@ -97,7 +99,7 @@ export class HomeScene extends Phaser.Scene {
     const paidSoFar = bills.reduce((sum, e) => sum + (e.paidWith ? e.paidWith.clean + e.paidWith.tainted : 0), 0);
     const have = state.purse.clean + state.purse.tainted + paidSoFar;
     this.add
-      .text(LEDGER.x + 550, LEDGER.y - 22, STRINGS.homeBudget(have, need), bodyText({ fontSize: "24px", color: have >= need ? "#d8f0c8" : "#ffc890" }))
+      .text(LEDGER.x + 550, LEDGER.y - 14, STRINGS.homeBudget(have, need), bodyText({ fontSize: "24px", color: have >= need ? "#d8f0c8" : "#ffc890", backgroundColor: "#1a1008cc", padding: { x: 14, y: 6 } }))
       .setOrigin(0.5, 1)
       .setShadow(2, 2, "#000", 5);
 
@@ -105,7 +107,7 @@ export class HomeScene extends Phaser.Scene {
     let row = at(0, 240).y;
     for (const expense of bills) {
       this.add.text(at(1045, 0).x, row - 12, STRINGS.expense[expense.id], bodyText({ fontSize: "23px", color: INK })).setOrigin(1, 0.5);
-      this.add.text(at(1045, 0).x, row + 16, STRINGS.skipEffect[expense.id], bodyText({ fontSize: "14px", color: "#8a3a20" })).setOrigin(1, 0.5);
+      this.add.text(at(1045, 0).x, row + 16, STRINGS.skipEffect[expense.id], bodyText({ fontSize: "17px", color: "#8a3a20" })).setOrigin(1, 0.5);
       this.add.text(at(741, 0).x, row, STRINGS.coins(expense.cost), bodyText({ fontSize: "24px", color: INK })).setOrigin(0.5);
       const current = () => s.campaign.state.evening!.expenses.find((e) => e.id === expense.id)!;
       const toggle = button(this, at(540, 0).x, row, "", () => {
@@ -141,7 +143,7 @@ export class HomeScene extends Phaser.Scene {
       ...(state.purse.tainted > 0 ? [STRINGS.taintedNote] : []),
     ];
     for (const note of notes) {
-      const text = paragraph(this, at(228, 0).x, y, note, 180, { fontSize: "17px", color: "#5a2a10" });
+      const text = paragraph(this, at(228, 0).x, y, note, 180, { fontSize: "18px", color: "#5a2a10" });
       y += text.height + 10;
     }
     for (const bribe of returnableBribes(state)) {
@@ -149,7 +151,7 @@ export class HomeScene extends Phaser.Scene {
         const events = s.campaign.send({ type: "returnPocketed", caseId: bribe.caseId });
         if (events[0]?.type !== "actionRefused") b.destroy();
         updatePurse();
-      }, { fontSize: "17px", padding: { x: 8, y: 4 }, wordWrap: { width: 170 } });
+      }, { fontSize: "18px", padding: { x: 8, y: 4 }, wordWrap: { width: 160 } });
       y += b.height + 12;
     }
   }

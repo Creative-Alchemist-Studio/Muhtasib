@@ -28,7 +28,10 @@ export class MenuScene extends Phaser.Scene {
       s.newGame();
       this.scene.start("prologue");
     }, { fontSize: "38px" });
-    button(this, 960, y + 110, STRINGS.debug, () => this.openDaySelect(), { fontSize: "28px" });
+    // The day-select stays for playtesters, behind ?debug in the address, off the title screen.
+    if (new URLSearchParams(location.search).has("debug")) {
+      button(this, 960, y + 110, STRINGS.debug, () => this.openDaySelect(), { fontSize: "28px" });
+    }
   }
 
   private openDaySelect() {
