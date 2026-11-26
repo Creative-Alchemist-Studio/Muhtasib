@@ -24,12 +24,13 @@ const PRESENT_SLOTS = [
   { x: 240, y: 1000 },
   { x: 470, y: 1000 },
 ];
-// Spaced so each weight's label (۱ مَن … یک‌هشتم مَن) reads clear of its neighbour's.
+// Right of the right pan's reach (it hangs at x≈1250 and takes drops within PAN_DROP_RADIUS),
+// so a weight at rest never looks loaded; spaced so each label reads clear of its neighbour's.
 const OFFICIAL_SLOTS = [
-  { x: 1245, y: 770 },
-  { x: 1390, y: 780 },
-  { x: 1535, y: 785 },
-  { x: 1680, y: 790 },
+  { x: 1465, y: 770 },
+  { x: 1590, y: 780 },
+  { x: 1705, y: 785 },
+  { x: 1815, y: 790 },
 ];
 const BOOKS = { rulebook: { x: 80, y: 595 }, registry: { x: 190, y: 595 }, ledger: { x: 300, y: 595 } };
 const PURSE = { x: 410, y: 570 };
@@ -144,6 +145,13 @@ export class BoothScene extends Phaser.Scene {
       .setDepth(DEPTH.subtitle)
       .setVisible(false);
     addSettings(this, 1870, 545, () => this.scene.restart());
+    // Day 3+: everything on one pan moves to the other, exposing a scale with unequal arms.
+    if (this.has("panSwap")) {
+      const swap = () => {
+        if (!this.busy) this.send({ type: "swapPans" });
+      };
+      button(this, PIVOT.x, 545, STRINGS.swapPans, swap, { fontSize: "22px", padding: { x: 12, y: 5 } }).setDepth(DEPTH.ui);
+    }
     if (this.has("compare")) {
       this.compareButton = button(this, 1720, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } });
       this.compareButton.setDepth(DEPTH.ui);

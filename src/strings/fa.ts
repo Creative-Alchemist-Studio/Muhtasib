@@ -53,6 +53,7 @@ export const STRINGS = {
   claimed: (man: number) => `ادعا: ${MASS_WORDS[man] ?? `${faNum(man)} مَن`}`,
 
   // Tools and compare mode
+  swapPans: "⇄ جابه‌جاییِ کفه‌ها",
   compare: "مقایسه",
   comparing: "مقایسه: روشن ✓",
   compareTitle: "مقایسه: دنبالِ تعارض بگرد",
