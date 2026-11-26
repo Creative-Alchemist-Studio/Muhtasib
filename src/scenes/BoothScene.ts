@@ -10,7 +10,7 @@ import { startBlinking } from "../view/portraits";
 import { session } from "../view/session";
 import { playKnock, playStamp } from "../view/sfx";
 import { bodyText, headerText } from "../view/text";
-import { Button, addSettings, button, modal, paragraph, parchment } from "../view/ui";
+import { Button, Plaque, addSettings, button, modal, paragraph, parchment } from "../view/ui";
 
 // Layout follows AssetsTODO §2: window zone 0–470 with visitors bottom-anchored
 // at the counter line, desk 470–1080 below.
@@ -47,7 +47,8 @@ const POUCH = { x: 520, y: 600 };
 const STAMP_Y = 950;
 const STAMP_DROP_DISTANCE = 120;
 const CASE_END_PAUSE = 1600;
-const SPEECH_RIGHT = 1840;
+/** The speech card in the window's right side, clear of the portraits under the arch. */
+const SPEECH = { right: 1886, top: 96, width: 580, inset: 30 };
 const DOC_DESK_SCALE = 0.25;
 const INK = "#2a1a10";
 const DEPTH = { item: 10, dragged: 30, ui: 40, speech: 45, subtitle: 50 };
@@ -56,8 +57,13 @@ const DEPTH = { item: 10, dragged: 30, ui: 40, speech: 45, subtitle: 50 };
 export class BoothScene extends Phaser.Scene {
   private portraits: Phaser.GameObjects.Image[] = [];
   private stopBlinking: (() => void)[] = [];
-  private speakerText!: Phaser.GameObjects.Text;
-  private speechText!: Phaser.GameObjects.Text;
+  private speech!: {
+    card: Phaser.GameObjects.Container;
+    sheet: Phaser.GameObjects.NineSlice;
+    name: Plaque;
+    text: Phaser.GameObjects.Text;
+    more: Phaser.GameObjects.Text;
+  };
   private speechQueue: { speaker: string; line: string; portrait?: string }[] = [];
   private speechTimer?: Phaser.Time.TimerEvent;
   private beam!: Phaser.GameObjects.Image;
@@ -140,14 +146,7 @@ export class BoothScene extends Phaser.Scene {
     this.add.image(0, 430, "booth-counter").setOrigin(0).setDepth(4);
     this.drawLight = lightBeam(this, 3.5);
 
-    this.speakerText = this.add.text(SPEECH_RIGHT, 30, "", headerText({ fontSize: "38px" })).setOrigin(1, 0).setDepth(DEPTH.speech).setShadow(2, 2, "#000", 4);
-    this.speechText = this.add
-      .text(SPEECH_RIGHT, 175, "", bodyText({ fontSize: "30px", backgroundColor: "#2a1a10dd", padding: { x: 18, y: 12 }, wordWrap: { width: 520 } }))
-      .setOrigin(1, 0)
-      .setDepth(DEPTH.speech)
-      .setVisible(false)
-      .setInteractive({ useHandCursor: true });
-    this.speechText.on("pointerup", () => this.nextSpeech());
+    this.buildSpeechCard();
 
     this.buildScale();
     this.buildTools();
@@ -632,7 +631,6 @@ export class BoothScene extends Phaser.Scene {
       this.tweens.add({ targets: portrait, alpha: 1, y: PORTRAIT.bottom, duration: 450, ease: "Sine.Out" });
       this.stopBlinking.push(startBlinking(this, portrait, person.portrait));
     });
-    this.speechText.setWordWrapWidth(people.length === 2 ? 420 : 520);
 
     this.dressScale();
     const official = new Set(this.content.officialWeights.map((item) => item.id));
@@ -709,10 +707,38 @@ export class BoothScene extends Phaser.Scene {
     const state = this.campaign.state.currentCase;
     const people = state ? [state.visitor, ...(state.companion ? [state.companion] : [])] : [];
     const person = people.find((p) => p.name === next.speaker);
-    this.speakerText.setText(person ? STRINGS.speaker(person.name, person.role) : next.speaker);
-    this.speechText.setText(STRINGS.quote(next.line)).setVisible(true);
+    this.showSpeech(person ? STRINGS.speaker(person.name, person.role) : next.speaker, next.line, this.speechQueue.length > 0);
     if (next.portrait && person) this.portraits[people.indexOf(person)]?.setTexture(next.portrait);
     if (this.speechQueue.length > 0) this.speechTimer = this.time.delayedCall(Math.max(2600, next.line.length * 70), () => this.nextSpeech());
+  }
+
+  /**
+   * The visitor's words on a parchment card in dark ink, with the speaker on a lapis nameplate
+   * set on its top edge. Clicking the card moves on to the next line.
+   */
+  private buildSpeechCard() {
+    const { right, top, width, inset } = SPEECH;
+    const card = this.add.container(0, 0).setDepth(DEPTH.speech).setVisible(false);
+    const sheet = parchment(this, right - width, top, width, 120).setInteractive({ useHandCursor: true });
+    sheet.on("pointerup", () => this.nextSpeech());
+    const text = paragraph(this, right - inset, top + 48, "", width - inset * 2, { fontSize: "29px", color: INK, lineSpacing: 8 });
+    const more = this.add.text(right - width + inset, 0, STRINGS.speechMore, bodyText({ fontSize: "18px", color: "#7a4a10" })).setOrigin(0, 1);
+    this.tweens.add({ targets: more, alpha: { from: 1, to: 0.35 }, duration: 650, yoyo: true, repeat: -1 });
+    const name = new Plaque(this, 0, top, "", { fontSize: "22px", padding: { x: 18, y: 8 } });
+    card.add([sheet, text, more, name]);
+    this.speech = { card, sheet, name, text, more };
+  }
+
+  private showSpeech(speaker: string, line: string, more: boolean) {
+    const { right, top, width, inset } = SPEECH;
+    const s = this.speech;
+    s.name.setText(speaker);
+    s.name.setX(right - inset - s.name.width / 2);
+    s.text.setText(STRINGS.quote(line));
+    const bottom = s.text.y + s.text.height + (more ? 40 : 22);
+    s.more.setVisible(more).setY(bottom - 10);
+    s.sheet.setSize(width, bottom - top + 8);
+    s.card.setVisible(true);
   }
 
   private clearCase() {
@@ -722,8 +748,7 @@ export class BoothScene extends Phaser.Scene {
     this.speechQueue = [];
     this.speechTimer?.remove();
     this.speechTimer = undefined;
-    this.speakerText.setText("");
-    this.speechText.setVisible(false);
+    this.speech.card.setVisible(false);
     for (const sprite of this.items.values()) sprite.destroy();
     for (const label of this.labels.values()) label.destroy();
     this.items.clear();

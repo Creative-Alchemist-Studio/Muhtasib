@@ -22,17 +22,14 @@ function plaqueFrame(scene: Phaser.Scene): string {
   return "plaque";
 }
 
-/**
- * A lapis plaque button (the UI kit's `ui-button_normal`) that grows to fit its label.
- * Works the same with mouse and touch.
- */
-export class Button extends Phaser.GameObjects.Container {
-  private readonly plaque: Phaser.GameObjects.NineSlice;
+/** A lapis plaque (the UI kit's `ui-button_normal`) that grows to fit its label: buttons and nameplates. */
+export class Plaque extends Phaser.GameObjects.Container {
+  protected readonly plaque: Phaser.GameObjects.NineSlice;
   private readonly label: Phaser.GameObjects.Text;
   private readonly padX: number;
   private readonly padY: number;
 
-  constructor(scene: Phaser.Scene, x: number, y: number, text: string, onClick: () => void, style: Style = {}) {
+  constructor(scene: Phaser.Scene, x: number, y: number, text: string, style: Style = {}) {
     super(scene, x, y);
     const pad = typeof style.padding === "object" ? style.padding : {};
     this.padX = pad.x ?? pad.left ?? 16;
@@ -45,7 +42,30 @@ export class Button extends Phaser.GameObjects.Container {
     this.add([this.plaque, this.label]);
     this.fit();
     scene.add.existing(this);
+  }
 
+  setText(text: string): this {
+    this.label.setText(text);
+    return this.fit();
+  }
+
+  /** Sizes the plaque so the label sits on the blue band; the ends and rim keep a fixed scale. */
+  protected fit(): this {
+    const k = PLAQUE.corner;
+    const bandHeight = this.label.height + this.padY * 2;
+    const bandWidth = this.label.width + this.padX * 2;
+    const width = PLAQUE.end * 2 + bandWidth / k;
+    const height = PLAQUE.rim * 2 + bandHeight / k;
+    this.plaque.setSize(width, height).setScale(k);
+    this.setSize(width * k, height * k);
+    return this;
+  }
+}
+
+/** A lapis plaque button. Works the same with mouse and touch. */
+export class Button extends Plaque {
+  constructor(scene: Phaser.Scene, x: number, y: number, text: string, onClick: () => void, style: Style = {}) {
+    super(scene, x, y, text, style);
     this.on("pointerover", () => this.plaque.setTint(0xd8e8ff));
     this.on("pointerout", () => this.plaque.clearTint());
     this.on("pointerdown", () => this.plaque.setTint(0x9ab0d8));
@@ -56,20 +76,9 @@ export class Button extends Phaser.GameObjects.Container {
     });
   }
 
-  setText(text: string): this {
-    this.label.setText(text);
-    return this.fit();
-  }
-
-  /** Sizes the plaque so the label sits on the blue band; the ends and rim keep a fixed scale. */
-  private fit(): this {
-    const k = PLAQUE.corner;
-    const bandHeight = this.label.height + this.padY * 2;
-    const bandWidth = this.label.width + this.padX * 2;
-    const width = PLAQUE.end * 2 + bandWidth / k;
-    const height = PLAQUE.rim * 2 + bandHeight / k;
-    this.plaque.setSize(width, height).setScale(k);
-    this.setSize(width * k, height * k);
+  /** Re-sizing also resets the hit area to the new plaque. */
+  protected override fit(): this {
+    super.fit();
     this.removeInteractive();
     this.setInteractive({ useHandCursor: true });
     return this;
