@@ -68,6 +68,9 @@ export const STRINGS = {
 
   // Tools and compare mode
   swapPans: "⇄ جابه‌جاییِ کفه‌ها",
+  officialScale: "ترازوی رسمیِ محتسب",
+  merchantScale: (name: string) => `ترازوی خودِ ${name}، نه ترازوی رسمی`,
+  merchantScaleArrived: (name: string) => `${name} ترازوی خودش را روی میز گذاشته؛ ترازوی رسمی کنار رفت.`,
   compare: "مقایسه",
   comparing: "مقایسه: روشن ✓",
   compareTitle: "مقایسه: دنبالِ تعارض بگرد",

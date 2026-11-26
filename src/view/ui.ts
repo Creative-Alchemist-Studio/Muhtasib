@@ -50,6 +50,13 @@ export class Plaque extends Phaser.GameObjects.Container {
     return this.fit();
   }
 
+  /** Re-tints the lapis (e.g. copper for something that is not the muhtasib's own); none restores it. */
+  setPlaqueTint(tint?: number): this {
+    if (tint === undefined) this.plaque.clearTint();
+    else this.plaque.setTint(tint);
+    return this;
+  }
+
   /** Sizes the plaque so the label sits on the blue band; the ends and rim keep a fixed scale. */
   protected fit(): this {
     const k = PLAQUE.corner;

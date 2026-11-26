@@ -68,6 +68,7 @@ export class BoothScene extends Phaser.Scene {
   private speechTimer?: Phaser.Time.TimerEvent;
   private beam!: Phaser.GameObjects.Image;
   private pans!: Record<Pan, Phaser.GameObjects.Image>;
+  private scaleTag!: Plaque;
   private beamAngle = 0;
   private items = new Map<string, Phaser.GameObjects.Image>();
   private homes = new Map<string, { x: number; y: number }>();
@@ -199,15 +200,23 @@ export class BoothScene extends Phaser.Scene {
       right: this.add.image(0, 0, "scale-pan").setOrigin(0.5, 0).setDepth(6),
     };
     this.beam = this.add.image(PIVOT.x, PIVOT.y, "scale-beam").setDepth(8);
+    // Whose scale this is, hung on the post below the beam.
+    this.scaleTag = new Plaque(this, PIVOT.x, 905, STRINGS.officialScale, { fontSize: "20px", padding: { x: 12, y: 4 } }).setDepth(7);
     this.positionPans();
   }
 
-  /** The merchant's own balance replaces the official one while their case lasts. */
+  /**
+   * The merchant's own balance (copper) replaces the official one (brass) while their case lasts,
+   * and the tag on the post says whose scale it is.
+   */
   private dressScale() {
-    const merchant = !!this.content.cases[this.campaign.state.currentCase?.id ?? ""]?.scale;
+    const current = this.campaign.state.currentCase;
+    const merchant = !!this.content.cases[current?.id ?? ""]?.scale;
     this.beam.setTexture(merchant ? "merchant-scale-beam" : "scale-beam");
     this.pans.left.setTexture(merchant ? "merchant-scale-pan" : "scale-pan");
     this.pans.right.setTexture(merchant ? "merchant-scale-pan" : "scale-pan");
+    this.scaleTag.setText(merchant && current ? STRINGS.merchantScale(current.visitor.name) : STRINGS.officialScale);
+    this.scaleTag.setPlaqueTint(merchant ? 0xe0905a : undefined);
   }
 
   private buildTools() {
@@ -634,6 +643,7 @@ export class BoothScene extends Phaser.Scene {
     });
 
     this.dressScale();
+    if (this.content.cases[current.id]?.scale) this.showSubtitle(STRINGS.merchantScaleArrived(current.visitor.name), 4500);
     const official = new Set(this.content.officialWeights.map((item) => item.id));
     const presents = state.desk.filter((item) => !official.has(item.id));
     const officials = state.desk.filter((item) => official.has(item.id));
@@ -780,10 +790,12 @@ export class BoothScene extends Phaser.Scene {
   private positionPans() {
     this.beam.setAngle(this.beamAngle);
     const rad = Phaser.Math.DegToRad(this.beamAngle);
-    const dx = Math.cos(rad) * BEAM_HALF;
-    const dy = Math.sin(rad) * BEAM_HALF;
-    this.pans.left.setPosition(PIVOT.x - dx, PIVOT.y - dy);
-    this.pans.right.setPosition(PIVOT.x + dx, PIVOT.y + dy);
+    // Each pan hangs at its arm's true length, so a rigged arm sits a little off to an attentive eye.
+    const { leftArm, rightArm } = this.campaign.state.scale;
+    const mean = (leftArm + rightArm) / 2;
+    const reach = (arm: number) => (BEAM_HALF * arm) / mean;
+    this.pans.left.setPosition(PIVOT.x - Math.cos(rad) * reach(leftArm), PIVOT.y - Math.sin(rad) * reach(leftArm));
+    this.pans.right.setPosition(PIVOT.x + Math.cos(rad) * reach(rightArm), PIVOT.y + Math.sin(rad) * reach(rightArm));
     this.layoutPanItems();
   }
 
