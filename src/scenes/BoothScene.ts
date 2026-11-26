@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { canInspectWarehouse, hasTool, notebookHere, openQuestions } from "../core/affordances";
+import { tonightsBills } from "../core/home";
 import { TUNING } from "../core/tuning";
 import type { Action, CampaignEvent, DeskItem, Pan, Tool, Verdict } from "../core/types";
 import { STRINGS } from "../strings/fa";
@@ -20,7 +21,7 @@ const PAN_DROP_RADIUS = 190;
 const PAN_FLOOR = 178; // from the pan's hanging ring down to where goods rest
 const PRESENT_SLOTS = [
   { x: 210, y: 800 },
-  { x: 440, y: 790 },
+  { x: 440, y: 805 },
   { x: 240, y: 1000 },
   { x: 470, y: 1000 },
 ];
@@ -33,12 +34,13 @@ const OFFICIAL_SLOTS = [
   { x: 1815, y: 790 },
 ];
 const BOOKS = { rulebook: { x: 80, y: 595 }, registry: { x: 190, y: 595 }, ledger: { x: 300, y: 595 } };
-const PURSE = { x: 410, y: 570 };
+/** The purse card: what Yusuf has, what home needs tonight, today's wages. */
+const PURSE = { x: 360, y: 492, width: 380 };
 const BOWL = { x: 1200, y: 600 };
 const SLATE = { x: 1400, y: 600 };
 const MAGNIFIER = { x: 1580, y: 610 };
 const DRAWER = { x: 760, y: 1020 };
-const POUCH = { x: 640, y: 585 };
+const POUCH = { x: 800, y: 560 };
 const STAMP_Y = 950;
 const STAMP_DROP_DISTANCE = 120;
 const CASE_END_PAUSE = 1600;
@@ -66,7 +68,7 @@ export class BoothScene extends Phaser.Scene {
   private books: Phaser.GameObjects.Image[] = [];
   private compareButton?: Phaser.GameObjects.Text;
   private compareMarks: { mark: Phaser.GameObjects.Rectangle; target: Phaser.GameObjects.Image }[] = [];
-  private purseText!: Phaser.GameObjects.Text;
+  private purseCard!: { have: Phaser.GameObjects.Text; need: Phaser.GameObjects.Text; status: Phaser.GameObjects.Text; wages: Phaser.GameObjects.Text };
   private subtitle!: Phaser.GameObjects.Text;
   private subtitleTimer?: Phaser.Time.TimerEvent;
   private drawLight!: (t: number) => void;
@@ -96,6 +98,7 @@ export class BoothScene extends Phaser.Scene {
   }
 
   create() {
+    this.cameras.main.fadeIn(350);
     this.items = new Map();
     this.homes = new Map();
     this.impressions = [];
@@ -138,6 +141,7 @@ export class BoothScene extends Phaser.Scene {
     this.buildScale();
     this.buildTools();
     this.campaign.state.unlocked.verdicts.forEach((verdict, i) => this.addStamp(verdict, i));
+
 
     this.subtitle = this.add
       .text(960, 1070, "", bodyText({ fontSize: "28px", color: "#ffffff", backgroundColor: "#000000c0", padding: { x: 14, y: 6 } }))
@@ -210,8 +214,7 @@ export class BoothScene extends Phaser.Scene {
       );
     }
 
-    this.add.image(PURSE.x, PURSE.y, "purse-yusuf").setDisplaySize(84, 84).setDepth(5);
-    this.purseText = this.add.text(PURSE.x, PURSE.y + 44, "", bodyText({ fontSize: "22px" })).setOrigin(0.5, 0).setDepth(5).setShadow(2, 2, "#000", 4);
+    this.buildPurseCard();
 
     if (this.has("waterBowl")) this.add.image(BOWL.x, BOWL.y, "water-bowl").setDisplaySize(196, 140).setDepth(5);
     if (this.has("dropSlate")) this.add.image(SLATE.x, SLATE.y, "drop-slate").setDisplaySize(182, 140).setDepth(5);
@@ -531,6 +534,7 @@ export class BoothScene extends Phaser.Scene {
         case "bribePocketed":
           this.pouch?.destroy();
           this.updatePurse();
+          this.coinPopup(STRINGS.taintedGain(event.amount), "#c8a0ff");
           this.showSubtitle(STRINGS.pocketed(event.amount), 2500);
           break;
         case "bribeReturned":
@@ -548,13 +552,17 @@ export class BoothScene extends Phaser.Scene {
         case "wageEarned":
           earned = true;
           this.updatePurse();
+          this.coinPopup(STRINGS.coinGain(event.amount), "#a8f0a0");
           this.showSubtitle(STRINGS.wageEarned(event.amount), 1500);
           break;
         case "timeAdvanced":
           this.drawLight(event.time / TUNING.daylight);
           break;
         case "caseEnded": {
-          if (!earned) this.showSubtitle(STRINGS.noWage, 1500);
+          if (!earned) {
+            this.showSubtitle(STRINGS.noWage, 1500);
+            this.coinPopup(STRINGS.coinNone, "#d0c8c0");
+          }
           this.busy = true;
           this.comparing = false;
           this.drawCompareTray();
@@ -762,9 +770,39 @@ export class BoothScene extends Phaser.Scene {
     }
   }
 
+  private buildPurseCard() {
+    const { x, y, width } = PURSE;
+    const right = x + width - 14;
+    this.add.rectangle(x, y, width, 172, 0x1a1008, 0.86).setOrigin(0).setStrokeStyle(3, 0xd9a040).setDepth(5);
+    this.add.image(x + 44, y + 52, "purse-yusuf").setDisplaySize(72, 72).setDepth(5.1);
+    const line = (dy: number, size: number, color = "#fff4dc") =>
+      this.add.text(right, y + dy, "", bodyText({ fontSize: `${size}px`, color })).setOrigin(1, 0).setDepth(5.1);
+    this.purseCard = { have: line(8, 26), need: line(46, 19), status: line(74, 19), wages: line(104, 17, "#e8d8b8") };
+    line(134, 15, "#ffe6a8").setText(STRINGS.wageHint(TUNING.wagePerCorrectVerdict));
+  }
+
+  /** Coins in the purse against tonight's bills, so every ruling can be weighed in shahi. */
   private updatePurse() {
-    const { clean, tainted } = this.campaign.state.purse;
-    this.purseText.setText(STRINGS.purseSplit(clean, tainted));
+    const state = this.campaign.state;
+    const { clean, tainted } = state.purse;
+    const have = clean + tainted;
+    const need = tonightsBills(state).reduce((sum, bill) => sum + bill.cost, 0);
+    this.purseCard.have.setText(tainted > 0 ? STRINGS.purseSplit(clean, tainted) : STRINGS.purseHave(have));
+    this.purseCard.need.setText(STRINGS.tonightNeed(need));
+    this.purseCard.status
+      .setText(have >= need ? STRINGS.enough : STRINGS.shortBy(need - have))
+      .setColor(have >= need ? "#a8e0a0" : "#ffb070");
+    this.purseCard.wages.setText(STRINGS.wagesSoFar(state.wagesToday));
+  }
+
+  /** A coin amount that rises off the purse card and fades: the effect of the last decision. */
+  private coinPopup(text: string, color: string) {
+    const popup = this.add
+      .text(PURSE.x + PURSE.width / 2, PURSE.y - 6, text, bodyText({ fontSize: "34px", color }))
+      .setOrigin(0.5)
+      .setDepth(DEPTH.subtitle)
+      .setShadow(2, 2, "#000", 6);
+    this.tweens.add({ targets: popup, y: popup.y - 60, alpha: { from: 1, to: 0 }, delay: 500, duration: 1500, onComplete: () => popup.destroy() });
   }
 
   private showSubtitle(text: string, ms = 2000) {
@@ -805,6 +843,10 @@ export class BoothScene extends Phaser.Scene {
     const summary = [
       ...(sentHome?.type === "sentHome" ? [STRINGS.sentHome(sentHome.caseIds.length)] : []),
       STRINGS.dayWages(event.wages),
+      STRINGS.moneyPicture(
+        this.campaign.state.purse.clean + this.campaign.state.purse.tainted,
+        (this.campaign.state.evening?.expenses ?? []).reduce((sum, e) => sum + e.cost, 0),
+      ),
       STRINGS.citations(event.citations.length),
       ...(event.docked > 0 ? [STRINGS.docked(event.docked)] : []),
       event.mistakes.length > 0 ? STRINGS.mistakesTitle : STRINGS.noMistakes,

@@ -26,6 +26,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   create(data: { reply?: string } = {}) {
+    this.cameras.main.fadeIn(350);
     const s = session();
     const state = s.campaign.state;
     this.add.image(0, 0, "bg-home_act1").setOrigin(0).setDisplaySize(1920, 1080);
@@ -90,10 +91,21 @@ export class HomeScene extends Phaser.Scene {
     header(331, STRINGS.income);
     header(140, STRINGS.notes);
 
-    // Expenses: name | cost | pay toggle, one row each.
-    let row = at(0, 238).y;
-    for (const expense of evening?.expenses ?? []) {
-      this.add.text(at(1045, 0).x, row, STRINGS.expense[expense.id], bodyText({ fontSize: "24px", color: INK })).setOrigin(1, 0.5);
+    // What there is against what everything costs, so each bill is a choice in shahi.
+    const bills = evening?.expenses ?? [];
+    const need = bills.reduce((sum, e) => sum + e.cost, 0);
+    const paidSoFar = bills.reduce((sum, e) => sum + (e.paidWith ? e.paidWith.clean + e.paidWith.tainted : 0), 0);
+    const have = state.purse.clean + state.purse.tainted + paidSoFar;
+    this.add
+      .text(LEDGER.x + 550, LEDGER.y - 22, STRINGS.homeBudget(have, need), bodyText({ fontSize: "24px", color: have >= need ? "#d8f0c8" : "#ffc890" }))
+      .setOrigin(0.5, 1)
+      .setShadow(2, 2, "#000", 5);
+
+    // Expenses: name and what skipping it does | cost | pay toggle, one row each.
+    let row = at(0, 240).y;
+    for (const expense of bills) {
+      this.add.text(at(1045, 0).x, row - 12, STRINGS.expense[expense.id], bodyText({ fontSize: "23px", color: INK })).setOrigin(1, 0.5);
+      this.add.text(at(1045, 0).x, row + 16, STRINGS.skipEffect[expense.id], bodyText({ fontSize: "14px", color: "#8a3a20" })).setOrigin(1, 0.5);
       this.add.text(at(741, 0).x, row, STRINGS.coins(expense.cost), bodyText({ fontSize: "24px", color: INK })).setOrigin(0.5);
       const current = () => s.campaign.state.evening!.expenses.find((e) => e.id === expense.id)!;
       const toggle = button(this, at(540, 0).x, row, "", () => {
@@ -104,7 +116,7 @@ export class HomeScene extends Phaser.Scene {
       }, { fontSize: "22px", padding: { x: 14, y: 6 } });
       const refresh = () => toggle.setText(current().paid ? STRINGS.paid : STRINGS.pay);
       refresh();
-      row += 64;
+      row += 80;
     }
 
     // Income: today's wages and what is in the purse, clean and tainted apart.

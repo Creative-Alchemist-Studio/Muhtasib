@@ -1,16 +1,20 @@
 // The evening home ledger: expenses, the family's needs and The Empty Table.
+import type { DeepReadonly } from "./affordances";
 import { TUNING } from "./tuning";
 import type { CampaignEvent, CampaignState, Expense, ExpenseId, FamilyMember } from "./types";
 
-/** Tonight's bills. Bread follows the Bread Price Index; unpaid rent is carried over. */
-export function eveningExpenses(state: CampaignState): Expense[] {
+/**
+ * Tonight's bills, known from the morning on, so the booth can show what home needs. Bread
+ * follows the Bread Price Index; unpaid rent is carried over; medicine while Bibi Khanom is ill.
+ */
+export function tonightsBills(state: DeepReadonly<CampaignState>): Expense[] {
   const { expenses } = TUNING;
   const bills: [ExpenseId, number][] = [
     ["rent", expenses.rent + Number(state.flags.rentOwed ?? 0)],
     ["bread", Math.max(1, expenses.breadBase + state.hidden.breadPriceIndex * expenses.breadPerIndexPoint)],
     ["oil", expenses.oil],
   ];
-  if (state.bibiIll) bills.push(["medicine", expenses.medicine]);
+  if (isIllOn(state.day)) bills.push(["medicine", expenses.medicine]);
   if (!state.flags.golnarOutOfSchool) bills.push(["school", expenses.school]);
   return bills.map(([id, cost]) => ({ id, cost, paid: false }));
 }

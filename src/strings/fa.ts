@@ -48,6 +48,19 @@ export const STRINGS = {
   purseSplit: (clean: number, tainted: number) =>
     tainted > 0 ? `${faNum(clean)} شاهی پاک · ${faNum(tainted)} شاهی ناپاک ✕` : `${faNum(clean)} شاهی`,
 
+  // Money at the booth: what Yusuf has, what home needs tonight, what each ruling brings.
+  purseHave: (n: number) => `در کیسه: ${faNum(n)} شاهی`,
+  tonightNeed: (n: number) => `امشب خانه لازم دارد: ${faNum(n)} شاهی`,
+  shortBy: (n: number) => `هنوز ${faNum(n)} شاهی کم داری`,
+  enough: "برای امشب بس است ✓",
+  moneyPicture: (have: number, need: number) =>
+    `در کیسه ${faNum(have)} شاهی داری؛ امشب خانه ${faNum(need)} شاهی لازم دارد.`,
+  wagesSoFar: (n: number) => `مزدِ امروز تا اینجا: ${faNum(n)} شاهی`,
+  coinGain: (n: number) => `+${faNum(n)} شاهی`,
+  coinNone: "۰ شاهی",
+  taintedGain: (n: number) => `+${faNum(n)} شاهی ناپاک ✕`,
+  wageHint: (n: number) => `هر حکمِ درست ${faNum(n)} شاهی مزد دارد؛ حکمِ نادرست هیچ.`,
+
   // Weights on the desk. True weights are never shown: the scale is how the player finds them.
   mass: (man: number) => MASS_WORDS[man] ?? `${faNum(man)} مَن`,
   claimed: (man: number) => `ادعا: ${MASS_WORDS[man] ?? `${faNum(man)} مَن`}`,
@@ -145,6 +158,15 @@ export const STRINGS = {
     school: "شهریهٔ مکتبِ گلنار",
   } satisfies Record<ExpenseId, string>,
   pay: "پرداخت",
+  skipEffect: {
+    rent: "نپردازی: فردا بدهیِ اجاره بیشتر",
+    bread: "نپردازی: همه گرسنه‌تر",
+    oil: "نپردازی: خانه سردتر",
+    medicine: "نپردازی: بی‌بی‌خانم بدحال‌تر",
+    school: "نپردازی: گلنار از مکتب جا می‌ماند",
+  } satisfies Record<ExpenseId, string>,
+  homeBudget: (have: number, need: number) =>
+    have >= need ? `${faNum(have)} شاهی داری و همهٔ هزینه‌ها ${faNum(need)} شاهی است.` : `${faNum(have)} شاهی داری اما همهٔ هزینه‌ها ${faNum(need)} شاهی است: باید انتخاب کنی.`,
   cost: "بها",
   notes: "یادداشت",
   paid: "پرداخت شد ✓",
@@ -177,6 +199,29 @@ export const STRINGS = {
   } satisfies Record<Ending, { title: string; text: string }>,
   endingStats: (accuracy: number, citations: number) => `درستیِ احکام: ${faNum(accuracy)} · خطاهای ثبت‌شده: ${faNum(citations)}`,
   toMenu: "بازگشت به آغاز",
+
+  // The prologue, before the first morning
+  prologue: [
+    {
+      title: "اصفهان، پاییز",
+      text: "میرزا یوسف، دبیرِ کم‌درآمدی از دیوان، امروز محتسبِ بازار شده است: کسی که سنگ و ترازو و قراردادهای بازار را می‌سنجد، و حکم می‌دهد که چه رواست و چه نه.",
+    },
+    {
+      title: "خانهٔ یوسف",
+      text: "در خانه‌ای کوچک سه نفر چشم به راهِ او هستند: ثریا، همسرش، که حسابِ خانه را نگه می‌دارد؛ گلنار، دخترِ هشت‌ساله‌اش، که عاشقِ مکتب است؛ و بی‌بی‌خانم، مادرِ پیرش، که این روزها زیاد سرفه می‌کند.",
+    },
+    {
+      title: "حسابِ هر شب",
+      text: "هر حکمِ درست {wage} شاهی مزد دارد و حکمِ نادرست هیچ. هر شب خانه دست‌کم {need} شاهی لازم دارد: اجاره، نان، روغنِ چراغ و شهریهٔ مکتب. هر چه نپردازی، خانواده گرسنه‌تر یا سردتر می‌شود؛ و اگر کار به جای باریک بکشد، سفره خالی می‌ماند.",
+    },
+    {
+      title: "حجرهٔ میرزا حسن",
+      text: "محتسبِ پیشین، میرزا حسن، بی‌خبر ناپدید شد. حجره‌اش حالا مالِ یوسف است، با ترازویش و دفترِ احکامش. جارچی هر صبح خبرهای بازار را می‌گوید. ترازو را باور کن، نه آدم‌ها را.",
+    },
+  ],
+  prologueNext: "ادامه",
+  prologueBegin: "آغازِ روزِ نخست",
+  prologueSkip: "رد شدن",
 
   // Menu and settings
   title: "محتسب",

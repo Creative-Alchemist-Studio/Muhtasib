@@ -12,6 +12,7 @@ export class MenuScene extends Phaser.Scene {
   }
 
   create() {
+    this.cameras.main.fadeIn(350);
     this.add.image(0, 0, "bg-title").setOrigin(0).setDisplaySize(1920, 1080);
     this.add.image(960, 260, "logo-cartouche").setDisplaySize(800, 288);
     this.add.text(960, 250, STRINGS.title, headerText({ fontSize: "96px", color: "#2a1a10" })).setOrigin(0.5);
@@ -25,7 +26,7 @@ export class MenuScene extends Phaser.Scene {
     }
     button(this, 960, y, STRINGS.newGame, () => {
       s.newGame();
-      s.route(this);
+      this.scene.start("prologue");
     }, { fontSize: "38px" });
     button(this, 960, y + 110, STRINGS.debug, () => this.openDaySelect(), { fontSize: "28px" });
   }

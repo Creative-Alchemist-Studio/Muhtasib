@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { tonightsBills } from "../core/home";
 import { STRINGS } from "../strings/fa";
 import { session } from "../view/session";
 import { bodyText, headerText } from "../view/text";
@@ -13,6 +14,7 @@ export class CrierScene extends Phaser.Scene {
   }
 
   create() {
+    this.cameras.main.fadeIn(350);
     const s = session();
     s.save();
     const { day, morning } = s.campaign.state;
@@ -49,6 +51,13 @@ export class CrierScene extends Phaser.Scene {
       this.tweens.add({ targets: jarchi, y: { from: 1075, to: 1060 }, duration: 260, ease: "Sine.Out" });
     };
     show(0);
+
+    // The day's stakes in shahi, before the booth opens.
+    const need = tonightsBills(s.campaign.state).reduce((sum, bill) => sum + bill.cost, 0);
+    const { clean, tainted } = s.campaign.state.purse;
+    this.add
+      .text(1740, 1000, STRINGS.moneyPicture(clean + tainted, need), bodyText({ fontSize: "26px", color: "#ffe6a8", backgroundColor: "#000000b0", padding: { x: 14, y: 8 } }))
+      .setOrigin(1, 0.5);
 
     addSettings(this, 1860, 60, () => this.scene.restart());
   }

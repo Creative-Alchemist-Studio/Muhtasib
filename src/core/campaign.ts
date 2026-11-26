@@ -1,6 +1,6 @@
 import { canInspectWarehouse, hasTool, notebookHere, openQuestions, returnableBribes, stampableVerdicts, type DeepReadonly } from "./affordances";
 import { compareEvidence, evidenceAvailable, recordParties } from "./evidence";
-import { eveningExpenses, isIllOn, payFromPurse, settleEvening } from "./home";
+import { isIllOn, payFromPurse, settleEvening, tonightsBills } from "./home";
 import { computeTilt } from "./scale";
 import { TUNING } from "./tuning";
 import { toolsUnlockedOn, verdictsUnlockedOn } from "./unlocks";
@@ -195,7 +195,7 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
     }
     state.bibiIll = ill;
     const request = content.days[state.day]?.eveningRequest;
-    state.evening = { expenses: eveningExpenses(state), request: request ? structuredClone(request) : null, requestAnswered: false };
+    state.evening = { expenses: tonightsBills(state), request: request ? structuredClone(request) : null, requestAnswered: false };
     out.push({ type: "eveningBegan", day: state.day });
   }
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { tonightsBills } from "./home";
 import { presetSnapshot } from "./presets";
 import { atBooth, newCampaign, openBooth, payWhatYouCan, playBooth } from "../test/play";
 import type { Campaign } from "./campaign";
@@ -12,6 +13,34 @@ function toEvening(campaign: Campaign) {
   playBooth(campaign);
   expect(campaign.state.phase).toBe("evening");
 }
+
+describe("Tonight's bills, known during the day", () => {
+  it("the booth can show what home will need tonight: rent, bread, oil and school on Day 1", () => {
+    const campaign = atBooth(1);
+
+    expect(tonightsBills(campaign.state).map((b) => [b.id, b.cost])).toEqual([
+      ["rent", 8],
+      ["bread", 4],
+      ["oil", 2],
+      ["school", 2],
+    ]);
+  });
+
+  it("include Bibi Khanom's medicine on the days she is ill, before the evening comes", () => {
+    const campaign = atBooth(5);
+
+    expect(tonightsBills(campaign.state).find((b) => b.id === "medicine")?.cost).toBe(6);
+  });
+
+  it("match the ledger the evening then presents", () => {
+    const campaign = atBooth(5);
+    const forecast = tonightsBills(campaign.state);
+
+    playBooth(campaign);
+
+    expect(campaign.state.evening?.expenses).toEqual(forecast);
+  });
+});
 
 describe("The evening home ledger", () => {
   it("lists rent, bread, lamp oil and the school fee from the tuning table", () => {

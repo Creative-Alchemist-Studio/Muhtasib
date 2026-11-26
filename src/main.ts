@@ -6,6 +6,7 @@ import { EndingScene } from "./scenes/EndingScene";
 import { HomeScene } from "./scenes/HomeScene";
 import { MenuScene } from "./scenes/MenuScene";
 import { PreloadScene } from "./scenes/PreloadScene";
+import { PrologueScene } from "./scenes/PrologueScene";
 import { WarehouseScene } from "./scenes/WarehouseScene";
 import { initSession, session } from "./view/session";
 
@@ -37,7 +38,7 @@ async function boot() {
     backgroundColor: "#000000",
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, width: 1920, height: 1080 },
     input: { activePointers: 2 },
-    scene: [PreloadScene, MenuScene, CrierScene, BoothScene, WarehouseScene, HomeScene, EndingScene],
+    scene: [PreloadScene, MenuScene, PrologueScene, CrierScene, BoothScene, WarehouseScene, HomeScene, EndingScene],
   });
   if (import.meta.env.DEV) Object.assign(window, { game, session });
 }

@@ -13,6 +13,7 @@ export class EndingScene extends Phaser.Scene {
   }
 
   create() {
+    this.cameras.main.fadeIn(350);
     const s = session();
     const { ending, hidden, citations } = s.campaign.state;
     const kind = ending ?? "act1-end";

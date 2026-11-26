@@ -16,6 +16,7 @@ export class WarehouseScene extends Phaser.Scene {
   }
 
   create() {
+    this.cameras.main.fadeIn(350);
     const s = session();
     const id = s.campaign.state.currentCase!.id;
     const warehouse = s.content.cases[id]!.warehouse!;
