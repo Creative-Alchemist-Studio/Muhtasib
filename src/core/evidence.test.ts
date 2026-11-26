@@ -73,6 +73,13 @@ describe("Case 3-4, the Kind Landlord: compare and questioning", () => {
   });
 });
 
+describe("Compare mode", () => {
+  it("arrives on Day 3 with the first documents; before that it is not on the desk", () => {
+    expect(atBooth(2).send({ type: "compare", a: "official-1-man", b: "rule:ghish" })[0]?.type).toBe("actionRefused");
+    expect(atBooth(3).state.unlocked.tools).toContain("compare");
+  });
+});
+
 describe("Referral to the qadi", () => {
   it("is available from Day 3, always counted as acceptable, and spends a large slice of daylight", () => {
     const campaign = atCase(3, "3-4");

@@ -261,6 +261,7 @@ function checkCase(c: unknown, where: string, ctx: CaseContext, errors: string[]
       errors.push(`${at}: needs an id, a note and two evidence ids`);
       continue;
     }
+    needs("compare", "a discrepancy");
     d.between.forEach((e: unknown) => checkEvidence(e, at));
     for (const line of Array.isArray(d.exchange) ? d.exchange : []) checkLine(line, `${at} exchange`, errors);
   }

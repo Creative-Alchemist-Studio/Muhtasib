@@ -3,6 +3,15 @@ import type { Bleed, Drop, Ending, ExpenseId, FamilyId, Knock, RuleTopic, StoryB
 /** Persian digits for numbers shown to the player. */
 export const faNum = (n: number) => n.toLocaleString("fa-IR");
 
+/** The weights in Act I, in words: the official set is 1, ½, ¼ and ⅛ man. */
+const MASS_WORDS: Record<number, string> = {
+  0.125: "یک‌هشتم مَن",
+  0.25: "یک‌چهارم مَن",
+  0.5: "نیم مَن",
+  1: "۱ مَن",
+  1.5: "یک مَن و نیم",
+};
+
 // Every player-facing string the view sets itself. Case text lives in content/.
 export const STRINGS = {
   verdict: {
@@ -39,13 +48,24 @@ export const STRINGS = {
   purseSplit: (clean: number, tainted: number) =>
     tainted > 0 ? `${faNum(clean)} شاهی پاک · ${faNum(tainted)} شاهی ناپاک ✕` : `${faNum(clean)} شاهی`,
 
+  // Weights on the desk. True weights are never shown: the scale is how the player finds them.
+  mass: (man: number) => MASS_WORDS[man] ?? `${faNum(man)} مَن`,
+  claimed: (man: number) => `ادعا: ${MASS_WORDS[man] ?? `${faNum(man)} مَن`}`,
+
   // Tools and compare mode
   compare: "مقایسه",
-  compareHint: "دو مدرک را برگزین: کالا، سند، بند، برگِ دفتر، مُهر یا نام.",
+  comparing: "مقایسه: روشن ✓",
+  compareTitle: "مقایسه: دنبالِ تعارض بگرد",
+  compareHint:
+    "دو چیز را برگزین که باید با هم بخوانند: یک بند از سند و یک برگ از دفتر احکام، مُهرِ یک سند و دفتر مُهرها، یا دو نام در دفتر بدهکاران. اگر با هم نخوانند، تعارض آشکار می‌شود و می‌توانی از مراجعه‌کننده بپرسی.",
+  compareStep1: "گامِ ۱ از ۲: نخستین مدرک را برگزین. چیزهای زرد را می‌شود برگزید؛ برای یک بند، سند را باز کن و برای یک حکم، دفتر احکام را.",
+  compareStep2: "گامِ ۲ از ۲: حالا مدرکِ دوم را برگزین.",
   compareCancel: "لغو",
-  noConflict: "تعارضی نیست.",
-  sealMatched: "مُهر با دفتر مُهرها یکی است.",
+  noConflict: "این دو با هم تعارضی ندارند. اگر هنوز شک داری، جفتِ دیگری را بیازما.",
+  sealMatched: "مُهر اصل است: با مُهرِ صنف در دفتر مُهرها یکی است.",
   forgedSeal: "مُهر با مُهرِ اصلیِ صنف یکی نیست: جعلی است!",
+  findings: "یافته‌ها",
+  findingsHint: "این مدرک‌ها با هم نمی‌خوانند. می‌توانی بپرسی، یا یکراست حکم بدهی.",
   discrepancy: (note: string) => `تعارض: ${note}`,
   ask: "بپرس",
   magnifierNothing: "چیزِ غیرعادی‌ای دیده نمی‌شود.",

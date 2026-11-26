@@ -309,6 +309,7 @@ export function createCampaign(content: Content, from?: Snapshot): Campaign {
   }
 
   function compare(a: string, b: string, out: CampaignEvent[]): Refusal | void {
+    if (!has("compare")) return new Refusal("Compare mode arrives with the first documents, on Day 3");
     if (a === b) return new Refusal("Compare needs two different pieces of evidence");
     for (const id of [a, b]) if (!evidenceAvailable(state, id)) return new Refusal(`No evidence ${id} to hand`);
     const result = compareEvidence(state, currentDef(), a, b);

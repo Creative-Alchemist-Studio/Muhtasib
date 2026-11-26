@@ -24,11 +24,12 @@ const PRESENT_SLOTS = [
   { x: 240, y: 1000 },
   { x: 470, y: 1000 },
 ];
+// Spaced so each weight's label (۱ مَن … یک‌هشتم مَن) reads clear of its neighbour's.
 const OFFICIAL_SLOTS = [
-  { x: 1300, y: 770 },
-  { x: 1440, y: 780 },
-  { x: 1560, y: 785 },
-  { x: 1660, y: 790 },
+  { x: 1245, y: 770 },
+  { x: 1390, y: 780 },
+  { x: 1535, y: 785 },
+  { x: 1680, y: 790 },
 ];
 const BOOKS = { rulebook: { x: 80, y: 595 }, registry: { x: 190, y: 595 }, ledger: { x: 300, y: 595 } };
 const PURSE = { x: 410, y: 570 };
@@ -59,7 +60,11 @@ export class BoothScene extends Phaser.Scene {
   private homes = new Map<string, { x: number; y: number }>();
   private impressions: Phaser.GameObjects.GameObject[] = [];
   private caseObjects: Phaser.GameObjects.GameObject[] = [];
-  private askButtons: Phaser.GameObjects.GameObject[] = [];
+  private findings?: Phaser.GameObjects.Container;
+  private labels = new Map<string, Phaser.GameObjects.Text>();
+  private books: Phaser.GameObjects.Image[] = [];
+  private compareButton?: Phaser.GameObjects.Text;
+  private compareMarks: { mark: Phaser.GameObjects.Rectangle; target: Phaser.GameObjects.Image }[] = [];
   private purseText!: Phaser.GameObjects.Text;
   private subtitle!: Phaser.GameObjects.Text;
   private subtitleTimer?: Phaser.Time.TimerEvent;
@@ -94,7 +99,10 @@ export class BoothScene extends Phaser.Scene {
     this.homes = new Map();
     this.impressions = [];
     this.caseObjects = [];
-    this.askButtons = [];
+    this.findings = undefined;
+    this.labels = new Map();
+    this.books = [];
+    this.compareMarks = [];
     this.speechQueue = [];
     this.portraits = [];
     this.stopBlinking = [];
@@ -136,7 +144,10 @@ export class BoothScene extends Phaser.Scene {
       .setDepth(DEPTH.subtitle)
       .setVisible(false);
     addSettings(this, 1870, 545, () => this.scene.restart());
-    button(this, 1720, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } }).setDepth(DEPTH.ui);
+    if (this.has("compare")) {
+      this.compareButton = button(this, 1720, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } });
+      this.compareButton.setDepth(DEPTH.ui);
+    }
 
     this.events.off("wake");
     this.events.on("wake", (_sys: unknown, data?: { events?: CampaignEvent[] }) => this.play(data?.events ?? []));
@@ -177,8 +188,11 @@ export class BoothScene extends Phaser.Scene {
   }
 
   private buildTools() {
-    const book = (key: string, at: { x: number; y: number }, open: () => void) =>
-      this.add.image(at.x, at.y, key).setDisplaySize(100, 133).setDepth(5).setInteractive({ useHandCursor: true }).on("pointerup", open);
+    const book = (key: string, at: { x: number; y: number }, open: () => void) => {
+      const image = this.add.image(at.x, at.y, key).setDisplaySize(100, 133).setDepth(5).setInteractive({ useHandCursor: true });
+      image.on("pointerup", open);
+      this.books.push(image);
+    };
 
     book("rulebook_closed", BOOKS.rulebook, () => this.openOverlay(openRulebook(this, this.content, this.campaign.state.unlocked.rules, this.picker())));
     if (this.has("sealRegistry")) book("seal-registry_closed", BOOKS.registry, () => this.openOverlay(openRegistry(this, this.picker())));
@@ -260,6 +274,12 @@ export class BoothScene extends Phaser.Scene {
     const sprite = this.add.image(home.x, home.y, item.texture).setDepth(DEPTH.item).setInteractive({ draggable: true });
     if (item.kind === "document") sprite.setScale(DOC_DESK_SCALE);
     this.items.set(item.id, sprite);
+    this.labels.set(
+      item.id,
+      this.add
+        .text(home.x, home.y, this.itemLabel(item), bodyText({ fontSize: "17px", align: "center", backgroundColor: "#000000a8", padding: { x: 6, y: 2 }, wordWrap: { width: 210 } }))
+        .setOrigin(0.5, 0),
+    );
     this.homes.set(item.id, home);
 
     let dragged = false;
@@ -289,6 +309,28 @@ export class BoothScene extends Phaser.Scene {
       if (item.kind === "document") return this.readDocument(item.id);
       this.send({ type: "tap", item: item.id });
     });
+  }
+
+  /**
+   * Official weights show their value; a visitor's weights and goods show their name and what the
+   * visitor claims they weigh. The true weight is never shown: the scale is how the player finds it.
+   */
+  private itemLabel(item: DeskItem): string {
+    if (item.nominalMass === undefined) return item.label;
+    const official = this.content.officialWeights.some((w) => w.id === item.id);
+    return official ? STRINGS.mass(item.nominalMass) : `${item.label}\n${STRINGS.claimed(item.nominalMass)}`;
+  }
+
+  /** Keeps each label under its item, wherever the item is dragged or weighed. */
+  update() {
+    for (const [id, label] of this.labels) {
+      const sprite = this.items.get(id);
+      if (!sprite) continue;
+      label.setPosition(sprite.x, sprite.y + sprite.displayHeight / 2 + 2).setDepth(sprite.depth + 0.5);
+    }
+    for (const { mark, target } of this.compareMarks) {
+      mark.setPosition(target.x, target.y).setSize(target.displayWidth + 14, target.displayHeight + 14);
+    }
   }
 
   private readDocument(id: string) {
@@ -381,26 +423,41 @@ export class BoothScene extends Phaser.Scene {
     this.send({ type: "compare", a: a.id, b: b.id });
   }
 
+  /** The tray explains what to pick and shows the picks; what can be picked is outlined in gold. */
   private drawCompareTray() {
     this.compareTray?.destroy();
     this.compareTray = undefined;
+    this.compareMarks.forEach(({ mark }) => mark.destroy());
+    this.compareMarks = [];
+    this.compareButton?.setText(this.comparing ? STRINGS.comparing : STRINGS.compare);
+    this.findings?.setVisible(!this.comparing);
     if (!this.comparing) return;
+
     // Above the reading overlays, in the window's free left corner, so picks stay visible.
     const tray = this.add.container(0, 0).setDepth(300);
-    const lines = [STRINGS.compareHint, ...this.picks.map((p, i) => `${i + 1}. ${p.label}`)];
-    const texts = lines.map((line, i) =>
-      this.add.text(700, 22 + i * 36, line, bodyText({ fontSize: "22px", wordWrap: { width: 640 } })).setOrigin(1, 0),
-    );
-    const height = texts.reduce((sum, t) => sum + t.height, 0) + 70;
-    tray.add(this.add.rectangle(40, 10, 680, height, 0x1a2a40, 0.94).setOrigin(0));
-    let y = 22;
-    for (const t of texts) {
-      t.setY(y);
-      y += t.height + 4;
+    const blocks = [
+      this.add.text(700, 0, STRINGS.compareTitle, headerText({ fontSize: "30px", padding: { top: 12, bottom: 8 } })),
+      this.add.text(700, 0, STRINGS.compareHint, bodyText({ fontSize: "19px", wordWrap: { width: 640 } })),
+      this.add.text(700, 0, this.picks.length === 0 ? STRINGS.compareStep1 : STRINGS.compareStep2, bodyText({ fontSize: "21px", color: "#ffd98a", wordWrap: { width: 640 } })),
+      ...this.picks.map((p, i) => this.add.text(700, 0, `${i + 1}. ${p.label}`, bodyText({ fontSize: "20px", wordWrap: { width: 640 } }))),
+    ];
+    let y = 16;
+    for (const text of blocks) {
+      text.setOrigin(1, 0).setY(y);
+      y += text.height + 8;
     }
-    tray.add(texts);
-    tray.add(button(this, 100, height - 12, STRINGS.compareCancel, () => this.toggleCompare(), { fontSize: "20px", padding: { x: 10, y: 4 } }));
+    tray.add(this.add.rectangle(40, 6, 680, y + 46, 0x1a2a40, 0.95).setOrigin(0).setStrokeStyle(3, 0xffd54a));
+    tray.add(blocks);
+    tray.add(button(this, 100, y + 20, STRINGS.compareCancel, () => this.toggleCompare(), { fontSize: "20px", padding: { x: 10, y: 4 } }));
     this.compareTray = tray;
+
+    const picked = new Set(this.picks.map((p) => p.id));
+    const targets = [...this.books, ...[...this.items].filter(([id]) => !picked.has(id)).map(([, sprite]) => sprite)];
+    for (const target of targets) {
+      const mark = this.add.rectangle(target.x, target.y, 10, 10).setStrokeStyle(4, 0xffd54a).setDepth(DEPTH.dragged - 1);
+      this.tweens.add({ targets: mark, alpha: { from: 1, to: 0.35 }, duration: 700, yoyo: true, repeat: -1 });
+      this.compareMarks.push({ mark, target });
+    }
   }
 
   private openOverlay(panel: Phaser.GameObjects.Container) {
@@ -450,17 +507,15 @@ export class BoothScene extends Phaser.Scene {
           this.openOverlay(openLens(this, texture, event.note));
           break;
         }
-        case "discrepancyRevealed": {
-          const forged = event.id.startsWith("forged-seal:");
-          this.showSubtitle(forged ? STRINGS.forgedSeal : STRINGS.discrepancy(event.note), 4500);
-          this.drawAskButtons();
+        case "discrepancyRevealed":
+          this.drawFindings();
+          this.tweens.add({ targets: this.findings, scale: { from: 1.06, to: 1 }, duration: 400, ease: "Back.Out" });
           break;
-        }
         case "sealMatched":
-          this.showSubtitle(STRINGS.sealMatched, 3000);
+          this.showSubtitle(STRINGS.sealMatched, 4500);
           break;
         case "noConflict":
-          this.showSubtitle(STRINGS.noConflict, 2500);
+          this.showSubtitle(STRINGS.noConflict, 4500);
           break;
         case "bribeOffered":
           this.showPouch();
@@ -549,7 +604,7 @@ export class BoothScene extends Phaser.Scene {
     this.positionPans();
     this.layoutItems();
     if (state.pouch) this.showPouch();
-    this.drawAskButtons();
+    this.drawFindings();
   }
 
   private showPouch() {
@@ -569,17 +624,42 @@ export class BoothScene extends Phaser.Scene {
     this.pouch = pouch;
   }
 
-  /** One button per revealed discrepancy that has an exchange not yet asked about. */
-  private drawAskButtons() {
-    this.askButtons.forEach((b) => b.destroy());
-    this.askButtons = [];
-    openQuestions(this.content, this.campaign.state).forEach((d, i) => {
-      const b = button(this, 330, 90 + i * 70, `${STRINGS.ask}: ${d.note}`, () => {
-        this.send({ type: "question", discrepancy: d.id });
-        this.drawAskButtons();
-      }, { fontSize: "20px", padding: { x: 12, y: 6 }, wordWrap: { width: 480 } });
-      this.askButtons.push(b.setDepth(DEPTH.speech));
-    });
+  /**
+   * Every discrepancy revealed on this case stays listed in the window's left corner, each with
+   * an Ask button while its exchange has not been heard.
+   */
+  private drawFindings() {
+    this.findings?.destroy();
+    this.findings = undefined;
+    const state = this.campaign.state;
+    const def = this.content.cases[state.currentCase?.id ?? ""];
+    if (!def || state.revealed.length === 0) return;
+    const open = new Set(openQuestions(this.content, state).map((d) => d.id));
+    const panel = this.add.container(0, 0).setDepth(DEPTH.speech);
+    const parts: Phaser.GameObjects.Text[] = [
+      this.add.text(700, 0, STRINGS.findings, headerText({ fontSize: "30px", padding: { top: 12, bottom: 8 } })),
+      this.add.text(700, 0, STRINGS.findingsHint, bodyText({ fontSize: "19px", color: "#ffd98a", wordWrap: { width: 640 } })),
+    ];
+    for (const id of state.revealed) {
+      const note = id.startsWith("forged-seal:") ? STRINGS.forgedSeal : (def.discrepancies ?? []).find((d) => d.id === id)?.note ?? id;
+      parts.push(this.add.text(700, 0, `• ${STRINGS.discrepancy(note)}`, bodyText({ fontSize: "21px", wordWrap: { width: 640 } })));
+      if (open.has(id)) {
+        const ask = () => {
+          this.send({ type: "question", discrepancy: id });
+          this.drawFindings();
+        };
+        parts.push(button(this, 0, 0, STRINGS.ask, ask, { fontSize: "20px", padding: { x: 14, y: 4 } }).setX(690));
+      }
+    }
+    let y = 16;
+    for (const part of parts) {
+      part.setOrigin(1, 0).setY(y);
+      y += part.height + 8;
+    }
+    panel.add(this.add.rectangle(40, 6, 680, y + 10, 0x3a1010, 0.92).setOrigin(0).setStrokeStyle(3, 0xd9a040));
+    panel.add(parts);
+    panel.setVisible(!this.comparing);
+    this.findings = panel;
   }
 
   private say(speaker: string, line: string, portrait?: string) {
@@ -611,12 +691,15 @@ export class BoothScene extends Phaser.Scene {
     this.speakerText.setText("");
     this.speechText.setVisible(false);
     for (const sprite of this.items.values()) sprite.destroy();
+    for (const label of this.labels.values()) label.destroy();
     this.items.clear();
+    this.labels.clear();
+    this.findings?.destroy();
+    this.findings = undefined;
     this.homes.clear();
-    [...this.impressions, ...this.caseObjects, ...this.askButtons].forEach((obj) => obj.destroy());
+    [...this.impressions, ...this.caseObjects].forEach((obj) => obj.destroy());
     this.impressions = [];
     this.caseObjects = [];
-    this.askButtons = [];
     this.pouch?.destroy();
     this.closeOverlay();
     this.tiltBeam(0);

@@ -17,6 +17,7 @@ export const TOOL_UNLOCK_DAY: Record<Tool, number> = {
   waterBowl: 2,
   dropSlate: 2,
   panSwap: 3,
+  compare: 3,
   magnifier: 4,
   sealRegistry: 4,
   debtorsLedger: 7,

@@ -9,6 +9,7 @@ export type Tool =
   | "waterBowl"
   | "dropSlate"
   | "panSwap"
+  | "compare"
   | "magnifier"
   | "sealRegistry"
   | "debtorsLedger"

@@ -14,14 +14,17 @@ export interface EvidencePicker {
   pick(id: string, label: string): void;
 }
 
-/** Makes a text object selectable as evidence while compare mode is on. */
+/** Makes a text object selectable as evidence while compare mode is on, marked so the player sees it. */
 function selectable(text: Phaser.GameObjects.Text, picker: EvidencePicker, id: string, label: string) {
   if (!picker.active) return;
-  text.setInteractive({ useHandCursor: true });
-  text.on("pointerover", () => text.setBackgroundColor("#ffe7a8"));
-  text.on("pointerout", () => text.setBackgroundColor("#00000000"));
+  text.setBackgroundColor(PICKABLE).setInteractive({ useHandCursor: true });
+  text.on("pointerover", () => text.setBackgroundColor(PICKABLE_HOVER));
+  text.on("pointerout", () => text.setBackgroundColor(PICKABLE));
   text.on("pointerup", () => picker.pick(id, label));
 }
+
+const PICKABLE = "#ffe98acc";
+const PICKABLE_HOVER = "#ffc94a";
 
 interface Box {
   x0: number;
