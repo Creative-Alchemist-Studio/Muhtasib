@@ -39,7 +39,7 @@ export class HomeScene extends Phaser.Scene {
       s.campaign.send({ type: "advance" });
       s.route(this);
     }, { fontSize: "34px" });
-    addSettings(this, 1860, 60, () => this.scene.restart());
+    addSettings(this, () => this.scene.restart());
 
     const request = state.evening?.request;
     if (request && !state.evening!.requestAnswered) this.showRequest();

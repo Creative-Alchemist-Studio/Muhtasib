@@ -43,12 +43,12 @@ const BOWL = { x: 1200, y: 600 };
 const SLATE = { x: 1400, y: 600 };
 const MAGNIFIER = { x: 1580, y: 610 };
 const DRAWER = { x: 760, y: 1030 };
-const POUCH = { x: 520, y: 600 };
+const POUCH = { x: 420, y: 610 };
 const STAMP_Y = 950;
 const STAMP_DROP_DISTANCE = 120;
 const CASE_END_PAUSE = 1600;
 /** The speech card in the window's right side, clear of the portraits under the arch. */
-const SPEECH = { right: 1886, top: 96, width: 580, inset: 30 };
+const SPEECH = { right: 1886, top: 122, width: 580, inset: 30 };
 const DOC_DESK_SCALE = 0.25;
 const INK = "#2a1a10";
 const DEPTH = { item: 10, dragged: 30, ui: 40, speech: 45, subtitle: 50 };
@@ -158,7 +158,7 @@ export class BoothScene extends Phaser.Scene {
       .setOrigin(0.5, 1)
       .setDepth(DEPTH.subtitle)
       .setVisible(false);
-    addSettings(this, 1870, 545, () => this.scene.restart());
+    addSettings(this, () => this.scene.restart());
     // Day 3+: everything on one pan moves to the other, exposing a scale with unequal arms.
     if (this.has("panSwap")) {
       const swap = () => {
@@ -167,7 +167,8 @@ export class BoothScene extends Phaser.Scene {
       button(this, PIVOT.x, 545, STRINGS.swapPans, swap, { fontSize: "22px", padding: { x: 12, y: 5 } }).setDepth(DEPTH.ui);
     }
     if (this.has("compare")) {
-      this.compareButton = button(this, 1720, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } });
+      // Beside the pan swap, off the desk's painted inkwell (decoration, top right).
+      this.compareButton = button(this, 640, 545, STRINGS.compare, () => this.toggleCompare(), { fontSize: "24px", padding: { x: 14, y: 6 } });
       this.compareButton.setDepth(DEPTH.ui);
     }
 

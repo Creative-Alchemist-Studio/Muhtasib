@@ -66,6 +66,6 @@ export class CrierScene extends Phaser.Scene {
       .text(1740, 1000, STRINGS.moneyPicture(clean + tainted, need), bodyText({ fontSize: "26px", color: "#ffe6a8", backgroundColor: "#000000b0", padding: { x: 14, y: 8 } }))
       .setOrigin(1, 0.5);
 
-    addSettings(this, 1860, 60, () => this.scene.restart());
+    addSettings(this, () => this.scene.restart());
   }
 }

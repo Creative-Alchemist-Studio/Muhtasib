@@ -108,11 +108,13 @@ export function modal(scene: Phaser.Scene, depth: number, onBackdrop?: () => voi
   return container;
 }
 
-/** The gear button and its overlay: time pressure and text size, available in every phase. */
-export function addSettings(scene: Phaser.Scene, x: number, y: number, onTextSize: () => void) {
-  const gear = scene.add.image(x, y, "ui-icon-settings").setDisplaySize(64, 64).setDepth(80).setInteractive({ useHandCursor: true });
-  gear.on("pointerup", () => openSettings(scene, onTextSize));
-  return gear;
+/**
+ * The settings button and its overlay (time pressure, text size), in the same top-right corner of
+ * every scene. A labelled plaque: the kit's rosette icon alone did not read as "settings".
+ */
+export function addSettings(scene: Phaser.Scene, onTextSize: () => void) {
+  const settings = button(scene, 0, 34, STRINGS.settings, () => openSettings(scene, onTextSize), { fontSize: "20px", padding: { x: 12, y: 4 } });
+  return settings.setX(1900 - settings.width / 2).setDepth(80);
 }
 
 function openSettings(scene: Phaser.Scene, onTextSize: () => void) {
