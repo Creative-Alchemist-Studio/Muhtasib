@@ -333,6 +333,7 @@ export const STRINGS = {
   prologueSkip: "رد شدن",
 
   // Menu and settings
+  loading: (percent: number) => `در حالِ آوردنِ بازار… ${faNum(percent)}٪`,
   title: "محتسب",
   continueGame: (day: number) => `ادامه، روز ${faNum(day)}`,
   newGame: "بازیِ تازه",

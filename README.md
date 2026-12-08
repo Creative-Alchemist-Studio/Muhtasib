@@ -1,5 +1,9 @@
 # محتسب · Muhtasib
 
+### ▶ [Play in your browser](https://creative-alchemist-studio.github.io/Muhtasib/)
+
+https://creative-alchemist-studio.github.io/Muhtasib/ (the game itself: [/play/](https://creative-alchemist-studio.github.io/Muhtasib/play/))
+
 A narrative inspection game set in a Safavid-inspired bazaar. You are Yusuf, the new *muhtasib*, the market inspector. Weigh the merchants' stones, test their saffron and milk, read their contracts against the rulebook, and stamp a verdict. Every correct verdict pays a few shahi, and every night your family needs bread, oil, rent and a school fee. Honesty should cost something.
 
 The game is in Persian and reads right to left. This build is the **P1 rules prototype**: Act I, Days 1–10, playable from the first morning to the end of the act.
@@ -32,14 +36,23 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The game saves at the start of each day; **Continue** resumes from there.
+Open http://localhost:5173 for the presentation page, or http://localhost:5173/play/ for the game itself. The game saves at the start of each day; **Continue** resumes from there.
 
-For playtesting, open http://localhost:5173/?debug to show a day-select on the title screen that starts any day from a preset state (fresh, comfortable, struggling, corrupt).
+For playtesting, open http://localhost:5173/play/?debug to show a day-select on the title screen that starts any day from a preset state (fresh, comfortable, struggling, corrupt).
 
 ```bash
 npm test           # core and content tests (Vitest)
 npm run typecheck  # TypeScript
 npm run build      # production build into dist/
+```
+
+## The website
+
+Every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which tests, builds with `--base /Muhtasib/`, and deploys `dist/` to GitHub Pages. The presentation page is `index.html` with its styles, script and images in `site/`; the game page is `play/index.html`. To check the Pages build locally:
+
+```bash
+npx vite build --base /Muhtasib/
+npx vite preview --base /Muhtasib/   # http://localhost:4173/Muhtasib/
 ```
 
 ## How it is built
@@ -50,8 +63,6 @@ npm run build      # production build into dist/
 - **`src/strings/fa.ts`**: every Persian string the interface sets itself.
 - **`assets/`**: the 2D art. Any missing PNG is drawn as a labelled placeholder, so the game always runs.
 
-Design documents: [`GDD.md`](GDD.md) (game design), [`AssetsTODO.md`](AssetsTODO.md) (art list and prompts), [`CONTEXT.md`](CONTEXT.md) (glossary), and the P1 spec and tickets in [`.scratch/p1-rules-prototype/`](.scratch/p1-rules-prototype/).
-
 ## Status
 
-This is a prototype for answering design questions (GDD §15): do the twists land, can players learn the rules unaided, does the Crier make the "why" clear. Every case's ruling is marked **pending review** until a qualified fiqh consultant signs it off (GDD §13).
+This is a prototype for answering design questions: do the twists land, can players learn the rules unaided, does the Crier make the "why" clear. Every case's ruling is marked **pending review** until a qualified fiqh consultant signs it off.

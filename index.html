@@ -1,20 +1,153 @@
 <!doctype html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhtasib</title>
+    <title>محتسب · Muhtasib</title>
+    <meta name="description" content="محتسب: بازیِ روایی بازرسی در بازارِ اصفهان. سنگ‌ها را بسنج، سندها را بخوان، حکم بده؛ و نانِ خانواده را هم فراهم کن. در مرورگر بازی کن." />
+    <meta property="og:title" content="محتسب · Muhtasib" />
+    <meta property="og:description" content="بازیِ روایی بازرسی در بازارِ اصفهان. در مرورگر بازی کن." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0f1838" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet" />
-    <style>
-      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-      #game { width: 100%; height: 100%; }
-      #content-error { color: #f4d9a8; font: 16px/1.5 monospace; white-space: pre-wrap; padding: 24px; }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./site/site.css" />
   </head>
   <body>
-    <div id="game"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <header class="hero">
+      <img class="hero-bg" src="./site/hero.webp" alt="" fetchpriority="high" />
+      <div class="hero-inner">
+        <p class="eyebrow">بازیِ روایی بازرسی · نمونهٔ نخست</p>
+        <div class="cartouche">
+          <img src="./site/cartouche.webp" alt="" width="640" height="230" />
+          <h1>محتسب</h1>
+        </div>
+        <p class="lede">
+          تو یوسفی، محتسبِ تازهٔ بازارِ اصفهان. سنگِ ترازوی بازاریان را بسنج، زعفران و شیرشان را بیازما، قراردادهایشان را با دفترِ احکام بخوان و مُهرِ حکم را بزن.
+          هر حکمِ درست چند شاهی مزد دارد، و هر شب خانواده‌ات نان و روغن و اجاره و شهریهٔ مکتب می‌خواهد. <strong>درستکاری بهایی دارد.</strong>
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#play" data-start>▶ بازی کن</a>
+          <a class="btn btn-ghost" href="./play/">در صفحهٔ جدا</a>
+        </div>
+        <ul class="facts">
+          <li>رایگان، در مرورگر</li>
+          <li>پردهٔ نخست: ده روز</li>
+          <li>فارسی</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section id="play" class="section section-dark" aria-labelledby="play-title">
+        <h2 id="play-title" class="section-title">حجرهٔ محتسب</h2>
+        <div class="player" id="player">
+          <button class="player-poster" type="button" data-start aria-label="آغازِ بازی">
+            <img src="./docs/screenshots/01-title.jpg" alt="صفحهٔ آغازِ بازیِ محتسب" loading="lazy" />
+            <span class="player-play"><span aria-hidden="true">▶</span> آغازِ بازی</span>
+          </button>
+        </div>
+        <div class="player-bar">
+          <button class="btn btn-small" type="button" id="fullscreen" hidden>⛶ تمام‌صفحه</button>
+          <a class="btn btn-small btn-ghost" href="./play/">در صفحهٔ جدا باز کن</a>
+        </div>
+        <p class="note">
+          بهتر است با رایانه و در حالتِ تمام‌صفحه بازی کنی؛ با تلفن، آن را افقی نگه دار. بار نخست، آوردنِ نقش‌های بازار کمی طول می‌کشد.
+          بازی در آغازِ هر روز در همین مرورگر ذخیره می‌شود و «ادامه» از همان‌جا پیش می‌رود.
+        </p>
+      </section>
+
+      <section class="section section-parchment story" aria-labelledby="story-title">
+        <div class="story-text">
+          <h2 id="story-title" class="section-title">اصفهان، پاییز</h2>
+          <p>میرزا یوسف، دبیرِ کم‌درآمدی از دیوان، امروز محتسبِ بازار شده است: کسی که سنگ و ترازو و قراردادهای بازار را می‌سنجد و حکم می‌دهد که چه رواست و چه نه.</p>
+          <p>در خانه‌ای کوچک سه نفر چشم به راهِ او هستند: <b>ثریا</b>، همسرش، که حسابِ خانه را نگه می‌دارد؛ <b>گلنار</b>، دخترِ هشت‌ساله‌اش، که عاشقِ مکتب است؛ و <b>بی‌بی‌خانم</b>، مادرِ پیرش، که این روزها زیاد سرفه می‌کند.</p>
+          <p>محتسبِ پیشین، میرزا حسن، بی‌خبر ناپدید شد. حجره‌اش حالا مالِ یوسف است، با ترازویش و دفترِ احکامش.</p>
+          <p class="motto">ترازو را باور کن، نه آدم‌ها را.</p>
+        </div>
+        <figure class="story-shot">
+          <img src="./docs/screenshots/02-prologue.jpg" alt="پیش‌درآمد: خانوادهٔ یوسف" loading="lazy" data-zoom />
+        </figure>
+      </section>
+
+      <section class="section section-dark" aria-labelledby="day-title">
+        <h2 id="day-title" class="section-title">یک روز در بازار</h2>
+        <ol class="day-loop" aria-label="مراحلِ هر روز">
+          <li>صبح</li><li>حجره</li><li>ظهر</li><li>حجره</li><li>شب</li>
+        </ol>
+        <div class="gallery">
+          <figure>
+            <img src="./docs/screenshots/03-crier.jpg" alt="جارچی در میدان" loading="lazy" data-zoom />
+            <figcaption><b>صبح.</b> جارچی پیامدهای دیروز و فرمان‌های تازه را جار می‌زند؛ هر فرمان برگی به دفترِ احکام می‌افزاید.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/04-booth-scale.jpg" alt="ترازو در حجره" loading="lazy" data-zoom />
+            <figcaption><b>ترازو.</b> سنگِ بازاری و سنگِ رسمی را روی کفه‌ها بگذار؛ شاهین به وزنِ راستین خم می‌شود. روی سنگ بزن تا بشنوی توخالی است یا نه.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/06-document.jpg" alt="یک وام‌نامه" loading="lazy" data-zoom />
+            <figcaption><b>سندها.</b> وام‌نامه‌ها و قباله‌ها به اندازهٔ خواندن باز می‌شوند؛ بندهای حاشیه را از قلم نینداز.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/08-compare.jpg" alt="حالتِ مقایسه" loading="lazy" data-zoom />
+            <figcaption><b>مقایسه.</b> بندی از سند و حکمی از دفتر، مُهری و دفترِ مُهرها، یا دو نام در دفترِ بدهکاران را کنار هم بگذار. اگر با هم نخوانند، تعارض آشکار می‌شود.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/07-rulebook.jpg" alt="دفترِ احکام" loading="lazy" data-zoom />
+            <figcaption><b>دفترِ احکام.</b> با هر فرمان بزرگ‌تر می‌شود و برای هر مُهرِ حکم برگه‌ای دارد.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/10-sunset-report.jpg" alt="گزارشِ غروب" loading="lazy" data-zoom />
+            <figcaption><b>غروب.</b> گزارشِ ناظر: مزد، خطاهای ثبت‌شده، و هر حکمِ نادرست با حکمِ درست و چراییِ آن.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/11-home.jpg" alt="خانهٔ یوسف در شب" loading="lazy" data-zoom />
+            <figcaption><b>شب.</b> هر قبض را بپرداز یا از آن بگذر؛ هر سطر می‌گوید نپرداختنش با خانواده چه می‌کند.</figcaption>
+          </figure>
+          <figure>
+            <img src="./docs/screenshots/12-warehouse.jpg" alt="بازرسیِ انبار" loading="lazy" data-zoom />
+            <figcaption><b>انبار.</b> از روزِ نهم با حکمِ بازرسی به انبارها می‌روی تا ببینی کسی خوراکِ مردم را احتکار کرده یا نه.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-parchment" aria-labelledby="tools-title">
+        <h2 id="tools-title" class="section-title">ابزارها، روز به روز</h2>
+        <p class="section-lede">هر روز چیزی تازه روی میز می‌آید، و پرونده‌ها پیچیده‌تر می‌شوند.</p>
+        <ol class="timeline">
+          <li><span class="day">روز ۱</span>ترازو و سنگ‌های رسمی؛ مُهرهای تأیید، رد، و جریمه و ضبط</li>
+          <li><span class="day">روز ۲</span>کاسهٔ آب و لوحِ قطره برای آزمودنِ زعفران و شیر</li>
+          <li><span class="day">روز ۳</span>جابه‌جاییِ کفه‌ها، مقایسه، و ارجاع به قاضی</li>
+          <li><span class="day">روز ۴</span>ذره‌بین و دفترِ مُهرها</li>
+          <li><span class="day">روز ۵</span>ردِ همراه با راهنمایی</li>
+          <li><span class="day">روز ۷</span>دفترِ بدهکاران</li>
+          <li><span class="day">روز ۸</span>رشوه و سکه‌های ناپاک</li>
+          <li><span class="day">روز ۹</span>حکمِ بازرسیِ انبار و حکمِ فروش</li>
+          <li><span class="day">روز ۱۰</span>دفترچهٔ میرزا حسن</li>
+        </ol>
+        <div class="cta">
+          <a class="btn btn-primary" href="#play" data-start>▶ به حجره برو</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        این نسخه نمونهٔ قواعدِ بازی است: پردهٔ نخست، روزهای ۱ تا ۱۰. حکمِ هر پرونده تا بازبینیِ کارشناسِ فقه «در انتظارِ بازبینی» است.
+      </p>
+      <p class="footer-links">
+        <span lang="en" dir="ltr">Creative Alchemist Studio</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Creative-Alchemist-Studio/Muhtasib">کدِ منبع در گیت‌هاب</a>
+      </p>
+    </footer>
+
+    <dialog class="zoom" id="zoom" aria-label="تصویرِ بزرگ">
+      <img alt="" />
+      <form method="dialog"><button class="zoom-close" aria-label="بستن">✕</button></form>
+    </dialog>
+
+    <script type="module" src="./site/site.ts"></script>
   </body>
 </html>
