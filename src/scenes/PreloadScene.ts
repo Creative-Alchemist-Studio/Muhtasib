@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { artUrl } from "../assets/artUrl";
 import { ASSET_MANIFEST } from "../assets/manifest";
 import { STRINGS } from "../strings/fa";
 import { makePlaceholder } from "../view/placeholders";
@@ -11,11 +12,11 @@ export class PreloadScene extends Phaser.Scene {
 
   preload() {
     this.drawProgress();
-    // Vite serves assets/ as the public root, under the site's base folder ("/" locally,
-    // "/Muhtasib/" on GitHub Pages), whichever page the game itself is on.
+    // Art URLs are relative to the site's base folder ("/" locally, "/Muhtasib/" on
+    // GitHub Pages), whichever page the game itself is on.
     this.load.setPath(import.meta.env.BASE_URL);
     for (const [key, { path }] of Object.entries(ASSET_MANIFEST)) {
-      this.load.image(key, path.replace(/^assets\//, ""));
+      this.load.image(key, artUrl(path));
     }
   }
 
