@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { artUrl } from "../assets/artUrl";
 import { ASSET_MANIFEST } from "../assets/manifest";
 import { makePlaceholder } from "../view/placeholders";
 
@@ -10,8 +11,7 @@ export class PreloadScene extends Phaser.Scene {
 
   preload() {
     for (const [key, { path }] of Object.entries(ASSET_MANIFEST)) {
-      // Vite serves assets/ as the public root.
-      this.load.image(key, path.replace(/^assets\//, ""));
+      this.load.image(key, artUrl(path));
     }
   }
 
